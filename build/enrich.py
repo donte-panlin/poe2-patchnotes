@@ -18,9 +18,24 @@ DAY = 24 * 3600
 NOW = time.time()
 model = json.load(open(MODEL, encoding='utf-8'))
 names = dict(model['names'])  # name -> kind hint
-# renamed uniques ("Has been renamed to X") also need their new name looked up
-for new in re.findall(r'renamed to ([A-Z][^.<]+?)\.', json.dumps(model, ensure_ascii=False)):
-    names.setdefault(new.strip(), 'Unique item')
+# renamed uniques / gems ("Has been renamed to X") also need their new name looked up
+for sec in model['sections']:
+    kind = 'Unique item' if 'Unique' in sec['title'] else 'any'
+    for new in re.findall(r'renamed to ([A-Z][^.<]+?)\.', json.dumps(sec, ensure_ascii=False)):
+        names.setdefault(new.strip(), kind)
+
+def gem_variants(n):
+    """'Armour Break I, II, III' -> each gem; 'Ambush Support' -> 'Ambush'."""
+    m = re.match(r'^(.*?) ((?:I|II|III|IV|V)(?:(?:,\s*|\s+and\s+|,\s*and\s+)(?:I|II|III|IV|V))+)$', n)
+    if m:
+        return ['%s %s' % (m.group(1), r) for r in re.findall(r'\b(?:IV|V|III|II|I)\b', m.group(2))]
+    if n.endswith(' Support'):
+        return [n[:-8]]
+    return []
+for n, k in list(names.items()):
+    if 'unique' not in k.lower():
+        for v in gem_variants(n):
+            names.setdefault(v, 'Support')
 
 def jload(p, d):
     try:
@@ -54,7 +69,7 @@ if lists_age > DAY * 0.9:
     A_IMG = re.compile(r'<a class="([^"]*)"[^>]*href="(?:/us/)?([^"]+)"[^>]*><img[^>]*src="(https://cdn\.poe2db\.tw/[^"]+)"')
     A_NAME = re.compile(r'<a class="([^"]*)"[^>]*href="(?:/us/)?([^"#?]+)"[^>]*>(?:<span class="uniqueName">)?([^<]{2,60})<')
     UNI = re.compile(r'<span class="uniqueName">([^<]+)</span>\s*<span class="uniqueTypeLine">([^<]*)</span></a></div><div>([^<]+)</div>')
-    slug_img, slug_col, name_slug, uni_cls, uni_tip = {}, {}, {}, {}, {}
+    slug_img, slug_col, name_slug, uni_cls, uni_tip, gem_tip = {}, {}, {}, {}, {}, {}
     for page in ('Skill_Gems', 'Support_Gems', 'Spirit_Gems', 'Unique_item'):
         try:
             c = get('https://poe2db.tw/us/' + page).decode('utf-8', 'replace')
@@ -73,6 +88,10 @@ if lists_age > DAY * 0.9:
             uni_cls.setdefault(norm(nm), cl.strip())
         for tip, nm in re.findall(r'<a class="UniqueItem" data-hover="(https://cdn\.poe2db\.tw/cache2/[^"]+)" href="/us/[^"]+"><span class="uniqueName">([^<]+)</span>', c):
             uni_tip.setdefault(norm(nm), tip)
+        for tip, nm in re.findall(r'<a class="gem_\w+" data-hover="([^"]+)" href="/us/[^"]+">([^<]+)</a>', c):
+            gem_tip.setdefault(norm(nm), html.unescape(tip))
+        for tip, nm in re.findall(r'<a class="GemItem" href="[^"]+" data-hover="([^"]+)">([^<]+)</a>', c):
+            gem_tip.setdefault(norm(nm), html.unescape(tip))
     hits = 0
     for name in names:
         k = norm(name)
@@ -82,6 +101,8 @@ if lists_age > DAY * 0.9:
         if src:
             e['src'], e['color'] = src, slug_col.get(sl) or slug_col.get(k)
             hits += 1
+        if 'unique' not in names[name].lower() and (gem_tip.get(k) or gem_tip.get(sl)):
+            e['gem_hover'] = gem_tip.get(k) or gem_tip.get(sl)
         for cand in (k, 'the' + k, k[3:] if k.startswith('the') else None,
                      norm(name.replace("'s ", ' ')) if "'s " in name else None):
             if cand and cand in uni_cls:
@@ -194,6 +215,86 @@ for name, kind in names.items():
         print('  tooltip failed', name, ex)
 print('  unique tooltips fetched', tips)
 
+# ------------------- 2g. official gem tooltips (skills / supports), refreshed weekly
+def nkey_eq(a, b):
+    return norm(a) == norm(b)
+
+def gdivs(h, cls):
+    out = []
+    for m in re.finditer(r'<div class="%s">' % cls, h):
+        i, depth, j = m.end(), 1, m.end()
+        while depth and j < len(h):
+            a, b = h.find('<div', j), h.find('</div>', j)
+            if b < 0: break
+            if 0 <= a < b: depth += 1; j = a + 4
+            else: depth -= 1; j = b + 6
+        out.append(h[i:j - 6])
+    return out
+
+def parse_gem(h):
+    name = re.search(r'<div class="itemName">\s*<span class="lc">(.*?)</span>', h, re.S)
+    typ = re.search(r'<div class="itemName typeLine">\s*<span class="lc">(.*?)</span>\s*</div>', h, re.S)
+    first = h.split('<div class="hybridHeader gemTabs">')[0]
+    props = [tip_text(p) for p in gdivs(first, 'property')] + [tip_text(p) for p in gdivs(first, 'requirements')]
+    tags = props[0] if props and ':' not in props[0] else ''
+    sections = []
+    # single-part gems keep their stats before any tab header
+    s0 = [t for t in (tip_text(d) for d in gdivs(first, 'explicitMod')) if t]
+    q0 = [t for t in (tip_text(d) for d in gdivs(first, 'qualityMod')) if t]
+    if s0 or q0:
+        sections.append({'title': '', 'stats': s0, 'quality': q0})
+    for part in h.split('<div class="hybridHeader gemTabs">')[1:]:
+        title = re.search(r'<span class="ItemType[^"]*">(.*?)</span>', part, re.S)
+        stats = [t for t in (tip_text(d) for d in gdivs(part, 'explicitMod')) if t]
+        quality = [t for t in (tip_text(d) for d in gdivs(part, 'qualityMod')) if t]
+        if stats or quality:
+            sections.append({'title': tip_text(title.group(1)) if title else '', 'stats': stats, 'quality': quality})
+    return {'name': tip_text(name.group(1)) if name else '', 'type': tip_text(typ.group(1)) if typ else '',
+            'tags': tags, 'meta': [p for p in props if p != tags],
+            'desc': ' '.join(tip_text(d) for d in gdivs(first, 'secDescrText')), 'sections': sections}
+
+gems_done = 0
+for name in names:
+    e = cache.get(name) or {}
+    key = e.get('gem_hover')
+    if not key or (e.get('gem_from') == key and NOW - e.get('gem_ts', 0) < 7 * DAY):
+        continue
+    try:
+        url = key if key.startswith('http') else 'https://poe2db.tw/us/hover' + key
+        e['gem'] = parse_gem(get(url).decode('utf-8', 'replace'))
+        e['gem_from'], e['gem_ts'] = key, NOW
+        gems_done += 1
+    except Exception as ex:
+        print('  gem tooltip failed', name, ex)
+print('  gem tooltips fetched', gems_done)
+
+# gems not on the list pages (e.g. the new Duelist / Shadow skills): read the tooltip from the gem's own page
+page_done = 0
+for name, kind in names.items():
+    e = entry(name)
+    if 'unique' in kind.lower() or e.get('gem') or ',' in name or len(name) > 40:
+        continue
+    if NOW - e.get('gem_page_ts', 0) < 7 * DAY:
+        continue
+    e['gem_page_ts'] = NOW
+    try:
+        v = get('https://poe2db.tw/us/' + urllib.parse.quote(slug(name))).decode('utf-8', 'replace')
+    except Exception:
+        continue
+    i = v.find('<div class="newItemPopup GemPopup')
+    if i < 0:
+        continue
+    end = v.find('<div class="itemboximage">', i)
+    pop = v[i:end if end > 0 else i + 60000]
+    g = parse_gem(pop)
+    if nkey_eq(g.get('name', ''), name):
+        e['gem'] = g
+        ic = re.search(r'class="gemSkill" src="([^"]+)"', v[i:i + 600])
+        if ic and not e.get('src'):
+            e['src'] = ic.group(1)
+        page_done += 1
+print('  gem tooltips from gem pages', page_done)
+
 # ------------------------- 2b. unique requirements (item pages are 1.0-current)
 REQ = re.compile(r'Requires: (Level \d+(?: , \d+ (?:Str|Dex|Int))*)')
 req_asked = 0
@@ -242,11 +343,13 @@ json.dump(cache, open(cache_p, 'w', encoding='utf-8'), ensure_ascii=False, inden
 json.dump(uris, open(uris_p, 'w', encoding='utf-8'), sort_keys=True)
 
 # ------------------------------------------------ 4. outputs for render.py
-icons, slots, reqs, utips = {}, {}, {}, {}
+icons, slots, reqs, utips, gems = {}, {}, {}, {}, {}
 for name in names:
     e = cache.get(name, {})
     if e.get('tip'):
         utips[name] = e['tip']
+    if e.get('gem') and e['gem'].get('name'):
+        gems[name] = e['gem']
     if e.get('req'):
         reqs[name] = {'req': e['req'], 'current': e.get('req_current', False)}
     if e.get('src') in uris:
@@ -258,6 +361,8 @@ json.dump(icons, open(os.path.join(OUTDIR, 'icons.json'), 'w', encoding='utf-8')
 json.dump(slots, open(os.path.join(OUTDIR, 'slots.json'), 'w', encoding='utf-8'))
 json.dump(reqs, open(os.path.join(OUTDIR, 'reqs.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 json.dump(utips, open(os.path.join(OUTDIR, 'utips.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(gems, open(os.path.join(OUTDIR, 'gems.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+print('  gem tooltips available', len(gems))
 print('  unique tooltips available', len(utips))
 print('  unique requirements known', len(reqs))
 print('  icons', len(icons), 'of', len(names), '| unique slots', len(slots))

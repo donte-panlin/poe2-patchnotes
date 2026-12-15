@@ -237,6 +237,46 @@ def skill_box(sk):
             '<div class="sk-in">%s<div class="sk-meta">%s</div><p class="sk-desc">%s</p>%s</div></details>'
             % (ic, E(sk.get('type') or 'Skill'), E(sk['name']), tags, meta, deco(E(sk.get('desc', ''))), secs))
 
+GEMS = jload(os.path.join(SRC, 'gems.json'), {})  # official gem tooltips (poe2db)
+
+def gem_variants(n):
+    """'Armour Break I, II, III' -> each gem; 'Ambush Support' -> 'Ambush' (same rule as enrich.py)."""
+    m = re.match(r'^(.*?) ((?:I|II|III|IV|V)(?:(?:,\s*|\s+and\s+|,\s*and\s+)(?:I|II|III|IV|V))+)$', n)
+    if m:
+        return ['%s %s' % (m.group(1), r) for r in re.findall(r'\b(?:IV|V|III|II|I)\b', m.group(2))]
+    if n.endswith(' Support'):
+        return [n[:-8]]
+    return []
+
+def gem_details(name, lines=None):
+    """Expandable official gem tooltip(s), like the unique item details.
+    Follows a rename stated in the patch (the tooltip is the 1.0 gem)."""
+    if name not in GEMS:
+        rn = renamed_to(lines)
+        if rn and rn in GEMS:
+            return gem_details_one(rn, label=True)
+        vs = [v for v in gem_variants(name) if v in GEMS]
+        return ''.join(gem_details_one(v, label=len(vs) > 1) for v in vs)
+    return gem_details_one(name)
+
+def gem_details_one(name, label=False):
+    g = GEMS.get(name)
+    if not g:
+        return ''
+    meta = ''.join('<div>%s</div>' % deco(E(m)) for m in g.get('meta', []))
+    secs = ''
+    many = len([s for s in g.get('sections', []) if s['stats']]) > 1
+    for s in g.get('sections', []):
+        head = '<div class="sk-sec">%s</div>' % E(s['title']) if many and s['title'] else ''
+        qual = ('<div class="sk-q">Additional effects from quality:</div><ul class="bl">%s</ul>' % lines_html(s['quality'])
+                if s['quality'] else '')
+        secs += head + ('<ul class="bl">%s</ul>' % lines_html(s['stats']) if s['stats'] else '') + qual
+    return ('<details class="itip"><summary>Gem details' + (': ' + E(name) if label else '') + '</summary><div class="gbox">'
+            '<div class="gb-h"><span class="sk-k">%s</span> %s</div>%s<div class="sk-meta">%s</div>%s%s</div></details>'
+            % (E(g.get('type') or 'Gem'), E(g['name']),
+               '<div class="sk-tags">%s</div>' % E(g['tags']) if g.get('tags') else '', meta,
+               '<p class="sk-desc">%s</p>' % deco(E(g['desc'])) if g.get('desc') else '', secs))
+
 def asc_svg(a, tid):
     """The ascendancy tree as poe2db/the game draws it: art, connections, framed node icons."""
     vb = ' '.join('%g' % v for v in a['viewBox'])
@@ -456,15 +496,22 @@ def render_blocks(blocks, section):
         elif t == 'ul':
             out.append('<div class="general">%s</div>' % li_html(b['items']))
         elif t == 'new':
-            tiles = []
+            cards = []
             for it in b['items']:
                 kind = it['kind']
+                uniq = 'unique' in kind.lower()
                 label = it.get('label') or re.sub(r'\bitem\b', '', kind, flags=re.I).strip()
-                extra = '<em>%s</em>' % E(it['extra']) if it.get('extra') else ''
-                rq = req_html(it['name']) if 'unique' in kind.lower() else ''
-                tiles.append('<a class="tile ent-s" href="%s" target="_blank" rel="noopener" title="Open on poe2wiki">%s<div class="tn">%s</div><div class="tk">%s</div>%s%s</a>'
-                             % (wiki(it['name']), icon(it['name'], kind, 'xl'), E(it['name']), E(label), rq, extra))
-            out.append('<div class="newgrid">%s</div>' % ''.join(tiles))
+                g = GEMS.get(it['name'])
+                typ = label + (' · ' + g['tags'] if g and g.get('tags') else '')
+                extra = '<div class="uprev">%s</div>' % E(it['extra']) if it.get('extra') else ''
+                det = itip(it['name']) if uniq else (gem_details(it['name']) or
+                      '<div class="uprev">poe2db hasn\'t published this gem\'s details yet.</div>')
+                cards.append('<div class="ucard ent-s"><a class="icl" href="%s" target="_blank" rel="noopener" title="Open on poe2wiki">%s</a>'
+                             '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a><span class="tag t-new">NEW</span></h4>'
+                             '<div class="utype">%s</div>%s%s%s</div></div>'
+                             % (wiki(it['name']), icon(it['name'], kind, 'lg'), wiki(it['name']), E(it['name']),
+                                E(typ), req_html(it['name']) if uniq else '', extra, det))
+            out.append('<div class="ugrid">%s</div>' % ''.join(cards))
         elif t == 'ent':
             kind = 'unique' if b.get('kind') == 'unique' else kind_for(section)
             tag = '<span class="tag t-%s">%s</span>' % (b['tag'].lower(), b['tag']) if b.get('tag') else ''
@@ -491,6 +538,8 @@ def render_blocks(blocks, section):
                 ic = icon(b['name'], 'skill' if b.get('kind') == 'asc' else kind, 'lg')
             if kind == 'unique':
                 extra = itip(b['name'], b['lines'], changed=True)
+            else:
+                extra += gem_details(b['name'], b['lines'])
             href = wiki(b['name'])
             out.append('<div class="ent ent-s" data-v="%s"%s><a class="icl" href="%s" target="_blank" rel="noopener" title="Open %s on poe2wiki">%s</a>'
                        '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a></h4>%s%s%s</div></div>'

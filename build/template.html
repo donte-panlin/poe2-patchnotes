@@ -340,6 +340,11 @@ details.itip[open]>summary{margin-bottom:8px}
 .achg .tt{text-align:left}
 .achg .tt-m{padding:2px 10px}
 .ath-hint2{font-size:12px;color:var(--dim);padding:0 2px 8px}
+.flash{animation:flashk 1.4s ease-out}
+@keyframes flashk{0%{background:rgba(255,216,138,.28);box-shadow:inset 3px 0 0 #ffd88a}100%{background:transparent}}
+svg.atree .snd{cursor:pointer}
+.gbox{background:#0b0f14;border:1px solid #26333f;padding:8px 12px 10px;max-width:720px}
+.gb-h{font:700 14px var(--sans);color:var(--hi);margin-bottom:4px}
 /* ===== base type tables ===== */
 .btab-wrap{overflow-x:auto;margin:6px 0 14px}
 .btab{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -478,10 +483,11 @@ details.itip[open]>summary{margin-bottom:8px}
     var box=tr.querySelector('.tbox'), svg=tr.querySelector('svg.atree'); if(!box||!svg) return;
     var nodes=svg.querySelectorAll('.snd'), cards=tr.querySelectorAll('.acards [data-n]'), label=box.querySelector('.tlabel');
     function ids(el){ return (el.getAttribute('data-n')||'').split(','); }
-    function set(list){ // list: array of node indexes (as strings) or null
+    function set(list, raise){ // list: array of node indexes (as strings) or null
       var hit=null;
       [].forEach.call(nodes,function(n){var on=!!list && list.indexOf(n.getAttribute('data-n'))>-1; n.classList.toggle('on',on); if(on && !hit) hit=n;});
-      [].forEach.call(nodes,function(n){ if(n.classList.contains('on')) n.parentNode.appendChild(n); }); // active nodes on top
+      // bring highlighted nodes to the front, but never the node under the pointer (moving it would swallow the click)
+      if(raise) [].forEach.call(nodes,function(n){ if(n.classList.contains('on')) n.parentNode.appendChild(n); });
       [].forEach.call(cards,function(c){c.classList.toggle('on',!!list && ids(c).some(function(x){return list.indexOf(x)>-1;}))});
       svg.classList.toggle('act',!!list);
       if(hit){
@@ -492,17 +498,27 @@ details.itip[open]>summary{margin-bottom:8px}
       } else label.classList.remove('show');
     }
     [].forEach.call(cards,function(c){
-      c.addEventListener('mouseenter',function(){set(ids(c))});
+      c.addEventListener('mouseenter',function(){set(ids(c),true)});
       c.addEventListener('mouseleave',function(){set(null)});
-      c.addEventListener('click',function(e){ if(e.target.closest('summary,a')) return; set(ids(c));
+      c.addEventListener('click',function(e){ if(e.target.closest('summary,a,details')) return; set(ids(c),true);
         var r=box.getBoundingClientRect(); if(r.bottom<60||r.top>innerHeight) box.scrollIntoView({block:'nearest'}); });
     });
+    // clicking a node on the tree brings its card into view on the right (below the sticky titles / tree)
+    function showCard(c){
+      if(!c) return;
+      for(var p=c.parentElement; p && p!==tr; p=p.parentElement){ if(p.classList.contains('closed')) p.classList.remove('closed'); }
+      var tc=tr.querySelector('.tcol'), off;
+      if(getComputedStyle(tc).position==='sticky') off=tc.getBoundingClientRect().height+(parseFloat(tr.style.getPropertyValue('--stick'))||0)+8; // phone: tree sits above
+      else off=(parseFloat(tr.style.getPropertyValue('--stick'))||0)+12;
+      window.scrollTo(0, c.getBoundingClientRect().top+scrollY-off);
+      c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    }
     [].forEach.call(nodes,function(n){
       var i=n.getAttribute('data-n');
-      n.addEventListener('mouseenter',function(){set([i])});
+      n.addEventListener('mouseenter',function(){set([i],false)});
       n.addEventListener('mouseleave',function(){set(null)});
-      n.addEventListener('click',function(){ set([i]);
-        var c=[].filter.call(cards,function(x){return ids(x).indexOf(i)>-1;})[0]; if(c) c.scrollIntoView({block:'center'}); });
+      n.addEventListener('click',function(){ set([i],false);
+        showCard([].filter.call(cards,function(x){return ids(x).indexOf(i)>-1;})[0]); });
     });
   });
   // sticky offsets: the bar, then a section title, then a subsection title, then a group title
@@ -522,12 +538,12 @@ details.itip[open]>summary{margin-bottom:8px}
   // click a title to collapse / expand it
   document.addEventListener('click',function(e){
     var h=e.target.closest('.tg-h'); if(!h || e.target.closest('a')) return;
-    var box=h.parentElement; box.classList.toggle('closed');
-    if(box.classList.contains('closed')){ // keep the collapsed title in view instead of jumping past it
-      var stickyTop=parseFloat(getComputedStyle(h).top)||0, r=box.getBoundingClientRect();
-      if(r.top<stickyTop) window.scrollTo(0, r.top+scrollY-stickyTop);
-    }
+    var box=h.parentElement, opening=box.classList.contains('closed');
+    box.classList.toggle('closed');
     layout();
+    // collapsing keeps the title in view; expanding scrolls to the start of that section
+    var stickyTop=parseFloat(getComputedStyle(h).top)||0, r=box.getBoundingClientRect();
+    if(opening || r.top<stickyTop) window.scrollTo(0, r.top+scrollY-stickyTop);
   });
   function openTo(el){ for(var p=el; p; p=p.parentElement){ if(p.classList && p.classList.contains('closed')) p.classList.remove('closed'); } }
   // section menu
