@@ -94,11 +94,64 @@ def verdict_pills(acc):
     return '<span class="vp v-balance">BALANCE</span>', 'balance'
 
 REQS = jload(os.path.join(SRC, 'reqs.json'), {})
+UTIPS = jload(os.path.join(SRC, 'utips.json'), {})          # current (1.0) unique tooltips, poe2db
+UOLD = jload(os.path.join(SRC, 'uniques_old.json'), {})     # pre-1.0 uniques, poe2db launch-day snapshot
+ASC_OLD = jload(os.path.join(SRC, 'ascendancies_old.json'), {})  # pre-1.0 passives, launch-day snapshot
+BASES = jload(os.path.join(SRC, 'bases.json'), {})          # new 1.0 weapon base types
 ATTR = {'Str': 'a-str', 'Dex': 'a-dex', 'Int': 'a-int'}
 
+def renamed_to(lines):
+    for ln in lines or []:
+        m = re.search(r'renamed to ([A-Z][^.<]+?)\.', re.sub(r'<[^>]+>', '', ln.get('html', '')))
+        if m:
+            return m.group(1).strip()
+    return None
+
+def cur_tip(name, lines=None):
+    return UTIPS.get(renamed_to(lines) or name) or UTIPS.get(name)
+
+def mnorm(s):
+    return re.sub(r'\s+', ' ', s.replace('—', '-').replace('–', '-')).strip().lower()
+
+def tip_box(t, label, other=None, side='now'):
+    """An in-game-style item tooltip. Mods missing from `other` are marked as changed."""
+    theirs = {mnorm(x) for x in (other or {}).get('implicits', []) + (other or {}).get('explicits', [])} if other else None
+    def mods(lst):
+        out = []
+        for x in lst:
+            cls = ''
+            if theirs is not None and mnorm(x) not in theirs:
+                cls = ' class="d%s" title="%s"' % (side, 'Not on the 1.0 version' if side == 'old' else 'New or changed in 1.0')
+            out.append('<div%s>%s</div>' % (cls, deco(E(x)).replace('\n', '<br>')))
+        return ''.join(out)
+    head = '<div class="tt-lab">%s</div>' % E(label) if label else ''
+    props = ''.join('<div class="tt-p">%s</div>' % deco(E(p)) for p in t.get('props', []))
+    req = '<div class="tt-r">Requires %s</div>' % deco(E(t['req'])) if t.get('req') else ''
+    imp = '<div class="tt-sep"></div><div class="tt-m tt-imp">%s</div>' % mods(t['implicits']) if t.get('implicits') else ''
+    exp = '<div class="tt-sep"></div><div class="tt-m">%s</div>' % mods(t['explicits']) if t.get('explicits') else ''
+    fl = '<div class="tt-sep"></div><div class="tt-f">%s</div>' % E(t['flavour']) if t.get('flavour') else ''
+    return ('<div class="tt">%s<div class="tt-h"><div class="tt-n">%s</div><div class="tt-b">%s</div></div>'
+            '<div class="tt-c">%s</div>%s%s%s%s%s</div>'
+            % (head, E(t.get('name', '')), E(t.get('base', '')), E(t.get('cls', '')), props, req, imp, exp, fl))
+
+def itip(name, lines=None, changed=False):
+    """Expandable full item: current tooltip, plus the pre-1.0 version for changed uniques."""
+    now = cur_tip(name, lines)
+    if not changed:
+        inner = tip_box(now, '') if now else '<p class="tt-none">poe2db hasn\'t published this item\'s details yet. The page fills it in automatically once it does.</p>'
+        return '<details class="itip"><summary>Item details</summary>%s</details>' % inner
+    old = UOLD.get(name)
+    a = tip_box(dict(old, name=name), 'Before 1.0', now, 'old') if old else '<div class="tt tt-none">No pre-1.0 record: poe2db had no entry for this item before 1.0 (it wasn\'t obtainable).</div>'
+    b = tip_box(now, 'Now (1.0)', old, 'new') if now else '<div class="tt tt-none">poe2db hasn\'t published the 1.0 version yet.</div>'
+    note = '<div class="tt-key"><span class="dnew">changed / new</span> <span class="dold">removed / old value</span></div>' if (old and now) else ''
+    return '<details class="itip"><summary>Full item: before 1.0 vs now</summary>%s<div class="cmp">%s%s</div></details>' % (note, a, b)
+
 def req_html(name, lines=None):
-    """Small 'Requires Level 52 · 31 Str · 31 Dex' line for a unique (poe2db item page,
-    with the level overridden when the patch text states a new level requirement)."""
+    """Small 'Requires Level 52 · 31 Str · 31 Dex' line for a unique. Uses the current 1.0 tooltip
+    when poe2db has it; otherwise poe2db item-page data, with the patch's stated level winning."""
+    now = cur_tip(name, lines)
+    if now is not None:
+        return req_line(now.get('req', '') or 'No requirements')
     rec = REQS.get(name) or {}
     req = rec.get('req', '')
     texts = [re.sub(r'<[^>]+>', '', ln.get('html', '')) for ln in lines or []]
@@ -110,6 +163,9 @@ def req_html(name, lines=None):
         if m:
             req = re.sub(r'^Level \d+', 'Level ' + m.group(1), req) if req else 'Level ' + m.group(1)
             break
+    return req_line(req)
+
+def req_line(req):
     if not req:
         return ''
     parts = []
@@ -258,11 +314,123 @@ def asc_tree_html(name):
             '<div class="acards">%s%s</div></div></div>'
             % (tid, E(CLASS_OF.get(name, '')), E(name), asc_svg(a, tid), ''.join(cards), small))
 
-def asc_hero(title):
+def asc_portrait(title):
     key = ASC_KEY.get(title, title)
-    rec = ASCI.get(key) or {}
-    por = '<img src="%s" alt="">' % rec['portrait'] if rec.get('portrait') else '<i>%s</i>' % E(initials(title))
-    return '<div class="ahero"><span class="apor">%s</span><h3>%s</h3></div>' % (por, E(title))
+    src = (ASC2.get(key) or {}).get('portrait') or (ASCI.get(key) or {}).get('portrait')
+    return '<span class="apor">%s</span>' % ('<img src="%s" alt="">' % src if src else '<i>%s</i>' % E(initials(title)))
+
+def node_now_lines(n):
+    """A 1.0 passive's text in the same shape as the saved pre-1.0 text (for comparison)."""
+    lines = ['Requires ' + r for r in n['requires']] + list(n['stats'])
+    lines += ['Option %d: %s' % (k, o['text'].replace('\n', ' / ')) for k, o in enumerate(n['options'], 1)]
+    return lines
+
+def nkey(s):
+    return re.sub(r'[^a-z0-9]', '', s.lower().replace('’', "'"))
+
+def asc_resolve(st, name, lines):
+    """For a change card, the passives it is about:
+    [(passive name, node index or None, pre-1.0 name or None, compare?)]. Resolution order:
+    exact name, a rename the patch states, a shortened name matching exactly one node,
+    a skill granted by a node, then 'revealed by X'. Only the first three compare passive text."""
+    key = ASC_KEY.get(st, st)
+    nodes = (ASC2.get(key) or {}).get('nodes', [])
+    old = ASC_OLD.get(key) or {}
+    oldk = {nkey(k): k for k in old}
+    text = ' '.join(re.sub(r'<[^>]+>', '', l.get('html', '')) for l in lines or [])
+    parts = re.split(r',\s*(?:and\s+)?|\s+and\s+', name) if (',' in name or ' and ' in name) else [name]
+    out = []
+    for p in (x.strip() for x in parts):
+        idx = next((i for i, n in enumerate(nodes) if nkey(n['name']) == nkey(p)), None)
+        cmp_ok = idx is not None
+        if idx is None:
+            rn = re.search(r'renamed to ["“”]([^"“”]+)["“”]|renamed to ([A-Z][^.]+?)\.', text)
+            if rn:
+                new = rn.group(1) or rn.group(2)
+                idx = next((i for i, n in enumerate(nodes) if nkey(n['name']) == nkey(new)), None)
+                cmp_ok = idx is not None
+        if idx is None and len(p.split()) >= 2:
+            pre = [i for i, n in enumerate(nodes) if nkey(n['name']).startswith(nkey(p))]
+            if len(pre) == 1:
+                idx, cmp_ok = pre[0], True
+        if idx is None:
+            sk = [i for i, n in enumerate(nodes) if any(nkey(p).startswith(nkey(s['name'])) for s in n['skills'])]
+            if len(sk) == 1:
+                idx = sk[0]
+        if idx is None:
+            rv = re.search(r'revealed by (.+?) (?:now|Ascendancy|Notable|grants|has)\b', text, re.I)
+            if rv:
+                want = {nkey(rv.group(1)), nkey('the ' + rv.group(1)), nkey(re.sub(r'^the ', '', rv.group(1), flags=re.I))}
+                idx = next((i for i, n in enumerate(nodes) if nkey(n['name']) in want), None)
+        oname = oldk.get(nkey(p)) or (oldk.get(nkey(nodes[idx]['name'])) if idx is not None and cmp_ok else None)
+        out.append((p, idx, oname, cmp_ok or (idx is None and oname is not None)))
+    return out
+
+def asc_match(st, name, lines=None):
+    """Indices of the 1.0 tree nodes a change card is about."""
+    return [i for _, i, _, _ in asc_resolve(st, name, lines) if i is not None]
+
+def asc_compare(st, name, lines=None):
+    """Before 1.0 / Now text for the passive(s) a change card names."""
+    key = ASC_KEY.get(st, st)
+    a, old = ASC2.get(key) or {}, ASC_OLD.get(key)
+    res = [r for r in asc_resolve(st, name, lines) if r[3]]
+    blocks = []
+    for p, idx, oname, _ in res:
+        node = a['nodes'][idx] if idx is not None else None
+        before = old.get(oname) if (old is not None and oname) else None
+        if node is None and before is None:
+            continue
+        now = node_now_lines(node) if node else None
+        if node and node['name'].lower() != p.lower():
+            p = '%s (now "%s")' % (p, node['name'])
+        parts = res
+        def col(lines, other, side, label):
+            if lines is None:
+                msg = ('Not in the pre-1.0 tree (new in 1.0)' if side == 'old' and old is not None else
+                       'No pre-1.0 record for this ascendancy' if side == 'old' else
+                       'Not in the 1.0 tree under this name')
+                return '<div class="tt"><div class="tt-lab">%s</div><p class="tt-none">%s</p></div>' % (label, msg)
+            theirs = {mnorm(x) for x in other} if other is not None else None
+            rows = ''.join('<div%s>%s</div>' % (' class="d%s"' % side if theirs is not None and mnorm(x) not in theirs else '',
+                                                deco(E(x))) for x in lines) or '<div class="tt-none">(no text)</div>'
+            return '<div class="tt"><div class="tt-lab">%s</div><div class="tt-m">%s</div></div>' % (label, rows)
+        head = '<div class="cmp-n">%s</div>' % E(p) if (len(parts) > 1 or '(now "' in p) else ''
+        blocks.append(head + '<div class="cmp">%s%s</div>' % (col(before, now, 'old', 'Before 1.0'), col(now, before, 'new', 'Now (1.0)')))
+    if not blocks:
+        return ''
+    return ('<details class="itip"><summary>Passive text: before 1.0 vs now</summary>'
+            '<div class="tt-key"><span class="dnew">changed / new</span> <span class="dold">removed / old value</span></div>%s</details>'
+            % ''.join(blocks))
+
+def bases_table(cls, rows):
+    """All base types of a weapon class new in 1.0, sorted by required level."""
+    seen, out = set(), []
+    is_trap = cls == 'Traps'
+    for b in rows:
+        key = json.dumps([b['name'], b['props'], b['implicits']], sort_keys=True)
+        if key in seen:
+            continue  # exact duplicate listing
+        seen.add(key)
+        p = {k.strip(): v.strip() for k, v in (x.split(':', 1) for x in b['props'] if ':' in x)}
+        dmg = [(k.replace(' Damage', ''), v) for k, v in p.items() if k.endswith('Damage')]
+        aps = p.get('Attacks per Second', '')
+        dps = ''
+        try:
+            avg = sum((float(a) + float(c)) / 2 for _, v in dmg for a, c in [v.split('-')])
+            dps = '%.1f' % (avg * float(aps)) if aps and not is_trap else ''
+        except ValueError:
+            dps = ''
+        dmg_html = '<br>'.join('<span class="dm-%s">%s</span> %s' % (E(k.lower()), E(v), E(k)) for k, v in dmg)
+        imp = '<br>'.join(deco(E(x)) for x in b['implicits']) or '<span class="dim">-</span>'
+        out.append('<tr class="ent-s"><td class="b-lv">%d</td><td class="b-n"><img src="%s" alt=""><a class="wl" href="%s" target="_blank" rel="noopener">%s</a></td>'
+                   '<td>%s</td><td>%s</td><td>%s</td>%s<td>%s</td><td>%s</td></tr>'
+                   % (b['level'], b['icon'], wiki(b['name']), E(b['name']), dmg_html, E(p.get('Critical Hit Chance', '')), E(aps),
+                      '' if is_trap else '<td>%s</td><td class="b-dps">%s</td>' % (E(p.get('Weapon Range', '')), dps),
+                      req_line(b['req'] or 'No requirements'), imp))
+    head = ('<tr><th>Lv</th><th>Base type</th><th>Damage</th><th>Crit</th><th>APS</th>%s<th>Requires</th><th>Implicit</th></tr>'
+            % ('' if is_trap else '<th>Range</th><th title="Average damage x attacks per second, before any modifiers or quality">Base DPS</th>'))
+    return '<div class="btab-wrap"><table class="btab"><thead>%s</thead><tbody>%s</tbody></table></div>' % (head, ''.join(out))
 
 def render_blocks(blocks, section):
     out = []
@@ -304,18 +472,47 @@ def render_blocks(blocks, section):
             for k in vcls.split():
                 if k in ('buff', 'nerf'): stats['v_' + k] += 1
             body = li_html(b['lines'])
-            ic = None
-            if b.get('kind') == 'asc' or CUR_ASC[0]:
-                pas = ASCI.get(ASC_KEY.get(CUR_ASC[0], CUR_ASC[0]) or '', {}).get('passives', {})
-                if b['name'] in pas and b['name'] not in icons:
-                    ic = '<span class="ic lg pas"><img src="%s" alt="" loading="lazy"></span>' % pas[b['name']]
+            ic, dn, extra = None, '', ''
+            if CUR_ASC[0]:
+                st = CUR_ASC[0]
+                idx = asc_match(st, b['name'], b['lines'])
+                a = ASC2.get(ASC_KEY.get(st, st)) or {}
+                if idx:
+                    dn = ' data-n="%s"' % ','.join(map(str, idx))
+                    n0 = a['nodes'][idx[0]]
+                    if n0.get('icon'):
+                        ic = '<span class="ic lg node"><img src="%s" alt=""></span>' % n0['icon']
+                if ic is None:
+                    pas = ASCI.get(ASC_KEY.get(st, st), {}).get('passives', {})
+                    if b['name'] in pas and b['name'] not in icons:
+                        ic = '<span class="ic lg pas"><img src="%s" alt="" loading="lazy"></span>' % pas[b['name']]
+                extra = asc_compare(st, b['name'], b['lines'])
             if ic is None:
                 ic = icon(b['name'], 'skill' if b.get('kind') == 'asc' else kind, 'lg')
+            if kind == 'unique':
+                extra = itip(b['name'], b['lines'], changed=True)
             href = wiki(b['name'])
-            out.append('<div class="ent ent-s" data-v="%s"><a class="icl" href="%s" target="_blank" rel="noopener" title="Open %s on poe2wiki">%s</a>'
-                       '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a></h4>%s%s</div></div>'
-                       % (vcls, href, E(b['name']), ic, href, E(b['name']),
-                          req_html(b['name'], b['lines']) if kind == 'unique' else '', body))
+            out.append('<div class="ent ent-s" data-v="%s"%s><a class="icl" href="%s" target="_blank" rel="noopener" title="Open %s on poe2wiki">%s</a>'
+                       '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a></h4>%s%s%s</div></div>'
+                       % (vcls, dn, href, E(b['name']), ic, href, E(b['name']),
+                          req_html(b['name'], b['lines']) if kind == 'unique' else '', body, extra))
+        elif t == 'grp':
+            out.append('<div class="grp"><h4 class="tg-h gh">%s <span class="gc">%d</span></h4><div class="gb">%s</div></div>'
+                       % (E(b['title']), b.get('count', 0), render_blocks(b['blocks'], section)))
+        elif t == 'ulist':
+            cards = []
+            for it in b['items']:
+                now = cur_tip(it['name'])
+                typ = (now['base'] + ' · ' if now and now.get('base') else '') + (it.get('label') or 'Unique')
+                extra = '<div class="uprev">%s</div>' % E(it['extra']) if it.get('extra') else ''
+                cards.append('<div class="ucard ent-s"><a class="icl" href="%s" target="_blank" rel="noopener" title="Open on poe2wiki">%s</a>'
+                             '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a><span class="tag t-new">NEW</span></h4>'
+                             '<div class="utype">%s</div>%s%s%s</div></div>'
+                             % (wiki(it['name']), icon(it['name'], 'unique', 'lg'), wiki(it['name']), E(it['name']),
+                                E(typ), req_html(it['name']), extra, itip(it['name'])))
+            out.append('<div class="ugrid">%s</div>' % ''.join(cards))
+        elif t == 'bases':
+            out.append(bases_table(b['cls'], b['rows']))
         elif t == 'ascnew':
             out.append(asc_tree_html(b['name']))
         elif t == 'spoiler':
@@ -345,8 +542,22 @@ BASE_KW = [(r'Belt|Sash|Girdle', 'Belts'), (r'Shoes|Boots|Greaves|Sandals|Slippe
 def unorm(s):
     return re.sub(r'[^a-z0-9]', '', s.lower().replace('’', "'"))
 
+KNOWN_CLS = WEAPONS | {'Body Armours', 'Helmets', 'Gloves', 'Boots', 'Belts', 'Amulets', 'Rings', 'Shields', 'Bucklers',
+                       'Foci', 'Quivers', 'Jewels', 'Charms', 'Life Flasks', 'Mana Flasks', 'Relics', 'Tablet'}
+
+def canon_cls(s):
+    """'Ezomyte Body Armours' / 'Kalguuran Crest Shields' / 'Socketless Boots' -> the item class."""
+    for k in sorted(KNOWN_CLS, key=len, reverse=True):
+        if s == k or s.endswith(' ' + k):
+            return k
+    return s
+
 def slot_cls(name, lines=None):
-    # patch text moving the unique to another base wins
+    # the current 1.0 tooltip (poe2db) is authoritative
+    now = cur_tip(name, lines)
+    if now and now.get('cls'):
+        return canon_cls(now['cls'])
+    # otherwise: patch text moving the unique to another base wins
     for ln in lines or []:
         m = re.search(r'found on the ([A-Z][\w\' ]+?) base', re.sub(r'<[^>]+>', '', ln.get('html', '')))
         if m:
@@ -385,23 +596,44 @@ for s in model['sections']:
             for it in b['items']:
                 cl = slot_cls(it['name'])
                 it['label'] = singular(cl)
-                new_g.setdefault(group_of(cl), []).append(it)
+                new_g.setdefault(group_of(cl), {}).setdefault(cl or '', []).append(it)
         elif b['t'] == 'ent':
-            chg_g.setdefault(group_of(slot_cls(b['name'], b['lines'])), []).append(b)
+            cl = slot_cls(b['name'], b['lines'])
+            chg_g.setdefault(group_of(cl), {}).setdefault(cl or '', []).append(b)
         else:
             other.append(b)
+    MIXED = ('Weapons', 'Off-hands', 'Flasks & Charms', 'Other')  # groups that hold several base types
+
+    def grouped(g, by_cls, make):
+        if g in MIXED:
+            return [{'t': 'grp', 'title': cl or 'Unknown type', 'count': len(items), 'blocks': make(items)}
+                    for cl, items in sorted(by_cls.items())]
+        return make([x for items in by_cls.values() for x in items])
     subs = []
     for g in GROUPS:
         if g in new_g:
-            subs.append({'title': 'New Uniques · ' + g,
-                         'blocks': [{'t': 'new', 'items': sorted(new_g[g], key=lambda i: i['name'])}]})
+            subs.append({'title': 'New Uniques · ' + g, 'blocks': grouped(
+                g, new_g[g], lambda items: [{'t': 'ulist', 'items': sorted(items, key=lambda i: i['name'])}])})
     for g in GROUPS:
         if g in chg_g:
-            subs.append({'title': 'Changed Uniques · ' + g, 'blocks': chg_g[g]})
+            subs.append({'title': 'Changed Uniques · ' + g, 'blocks': grouped(
+                g, chg_g[g], lambda items: sorted(items, key=lambda b: b['name']))})
     if other:
         subs.append({'title': 'Other Unique Notes', 'blocks': other})
     s['blocks'], s['subs'] = intro, subs + s['subs']
-    print('uniques new:', {g: len(v) for g, v in new_g.items()}, 'changed:', {g: len(v) for g, v in chg_g.items()})
+    print('uniques new:', {g: sum(len(x) for x in v.values()) for g, v in new_g.items()},
+          'changed:', {g: sum(len(x) for x in v.values()) for g, v in chg_g.items()})
+
+# ------------------------------------------- new weapon base types section
+if BASES:
+    pos = next((i for i, s in enumerate(model['sections']) if s['title'].replace('**', '') == 'New Class: The Shadow'), None)
+    sec = {'title': 'New Weapon Base Types', 'blocks': [{'t': 'p', 'html':
+           'Every base type of the weapon classes added in 1.0, sorted by the level you need to equip it, '
+           'so you can plan weapon upgrades while levelling. Data: poe2db (official 1.0 item data). '
+           '<b>Base DPS</b> = average damage x attacks per second, before any modifiers, runes or quality. '
+           'Traps don\'t attack directly; their damage is used by Trap skills.'}],
+           'subs': [{'title': cls, 'blocks': [{'t': 'bases', 'cls': cls, 'rows': rows}]} for cls, rows in BASES.items()]}
+    model['sections'].insert(pos + 1 if pos is not None else len(model['sections']), sec)
 
 COLLAPSE = ('Bug Fixes',)
 nav, body = [], []
@@ -409,13 +641,15 @@ stats = {'new_skill': 0, 'new_unique': 0, 'new_support': 0, 'cards': 0, 'lines':
 
 def count(blocks):
     for b in blocks:
-        if b['t'] == 'new':
+        if b['t'] in ('new', 'ulist'):
             for it in b['items']:
                 k = it['kind'].lower()
                 key = 'new_unique' if 'unique' in k else 'new_support' if 'support' in k else 'new_skill'
                 stats[key] += 1
         elif b['t'] == 'ent':
             stats['cards'] += 1
+        elif b['t'] == 'grp':
+            count(b['blocks'])
 
 for s in model['sections']:
     title = s['title'].replace('**', '')
@@ -438,14 +672,23 @@ for s in model['sections']:
         inner = render_blocks(sub['blocks'], title + ' ' + st)
         CUR_ASC[0] = None
         if title == 'Ascendancy Changes':
-            parts.append('<div class="sub asub" id="%s">%s%s</div>' % (subid, asc_hero(st), inner))
-        elif title in COLLAPSE:
-            parts.append('<details class="sub" id="%s"><summary><h3>%s</h3></summary>%s</details>' % (subid, E(st), inner))
+            key = ASC_KEY.get(st, st)
+            a = ASC2.get(key)
+            if a:
+                tid = 'achg-' + slugify(st)
+                inner = ('<div class="asctree achg" id="%s"><div class="ath-hint2">Hover a change to see that passive on the '
+                         '1.0 tree; hover any node for its name. Paths start at the ◆ marker.</div>'
+                         '<div class="atg"><div class="tcol"><div class="tbox">%s<div class="tlabel"></div></div></div>'
+                         '<div class="acards">%s</div></div></div>' % (tid, asc_svg(a, tid), inner))
+            parts.append('<div class="sub asub" id="%s"><h3 class="tg-h ahero">%s<span>%s</span></h3><div class="subb">%s</div></div>'
+                         % (subid, asc_portrait(st), E(st), inner))
         else:
-            parts.append('<div class="sub" id="%s"><h3>%s</h3>%s</div>' % (subid, E(st), inner))
+            closed = ' closed' if title in COLLAPSE else ''
+            parts.append('<div class="sub%s" id="%s"><h3 class="tg-h">%s</h3><div class="subb">%s</div></div>'
+                         % (closed, subid, E(st), inner))
     nav.append('<div class="tg"><a class="ts" href="#%s">%s</a>%s</div>'
                % (sid, E(title), ''.join('<a class="tsub" href="#%s">%s</a>' % (i, E(t)) for i, t in navsubs)))
-    body.append('<section id="%s" class="sec"><h2><span>%s</span></h2><div class="sb">%s</div></section>'
+    body.append('<section id="%s" class="sec"><h2 class="tg-h"><span>%s</span></h2><div class="sb">%s</div></section>'
                 % (sid, E(title), ''.join(parts)))
 
 title = model['title'].replace('**', '')
@@ -465,12 +708,16 @@ page = (tpl.replace('{{VER}}', E(ver)).replace('{{SUBTITLE}}', E(sub_title)).rep
 # Images used more than once are stored once; a small script fills the copies in on load
 # (before the page's main script, so search's saved copies of cards include them).
 import collections
-cnt = collections.Counter(m.group(1) for m in re.finditer(r'<img[^>]*? src="(data:image/[^"]+)"', page))
+IMG_RE = re.compile(r'(<img[^>]*?) src="(data:image/[^"]+)"|(<image[^>]*?) href="(data:image/[^"]+)"')
+cnt = collections.Counter(m.group(2) or m.group(4) for m in IMG_RE.finditer(page))
 dup = {u: i for i, u in enumerate(u for u, c in cnt.items() if c > 1)}
-page = re.sub(r'(<img[^>]*?) src="(data:image/[^"]+)"',
-              lambda m: '%s data-u="%d"' % (m.group(1), dup[m.group(2)]) if m.group(2) in dup else m.group(0), page)
-filler = ('<script>(function(){var U=%s;var a=document.querySelectorAll("img[data-u]");'
-          'for(var i=0;i<a.length;i++)a[i].src=U[+a[i].getAttribute("data-u")];})();</script>\n'
+def _swap(m):
+    tag, uri = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+    return '%s data-u="%d"' % (tag, dup[uri]) if uri in dup else m.group(0)
+page = IMG_RE.sub(_swap, page)
+filler = ('<script>(function(){var U=%s;var a=document.querySelectorAll("[data-u]");'
+          'for(var i=0;i<a.length;i++){var e=a[i],u=U[+e.getAttribute("data-u")];'
+          'if(e.tagName==="IMG")e.src=u;else e.setAttribute("href",u);}})();</script>\n'
           % json.dumps([u for u, _ in sorted(dup.items(), key=lambda kv: kv[1])]))
 page = page.replace('<script>\n(function(){', filler + '<script>\n(function(){', 1)
 open(OUT, 'w', encoding='utf-8').write(page)

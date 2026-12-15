@@ -90,6 +90,27 @@ def parse_skill(key):
     return {'name': name, 'type': text(typ.group(1)) if typ else '', 'tags': tags, 'meta': meta, 'desc': desc,
             'sections': sections, 'icon': img_uri(icon.group(1), 64) if icon else None}
 
+def old_passives(page):
+    """name -> text lines of every passive in a saved (pre-1.0) ascendancy page."""
+    out = {}
+    for m in re.finditer(r'<div class="flex-grow-1 ms-2"><div><a class="PassiveSkills" data-hover="[^"]+" href="[^"]+">([^<]+)</a></div>'
+                         r'(.*?)(?:<div class="text-secondary">|</div></div></div></div>)', page, re.S):
+        name, body = html.unescape(m.group(1)).strip(), m.group(2) + '</div>'  # the end marker ate the last line's </div>
+        lines = []
+        for d in divs(body, 'implicitMod'):
+            r = re.search(r'Requires\s*<a[^>]*>([^<]+)</a>', d)
+            if r:
+                lines.append('Requires ' + html.unescape(r.group(1)))
+                continue
+            t = text(d)
+            if t: lines.extend(t.split('\n'))
+        ul = re.search(r'<ul>(.*?)</ul>', body, re.S)
+        if ul:
+            for k, li in enumerate(re.findall(r'<li>(.*?)</li>', ul.group(1), re.S), 1):
+                lines.append('Option %d: %s' % (k, text(li).replace('\n', ' / ')))
+        out.setdefault(name, lines)
+    return out
+
 def parse_page(slug):
     page = get(BASE + slug).decode('utf-8', 'replace')
     s0 = page.find("class='ascendancySVG'")
@@ -124,8 +145,8 @@ def parse_page(slug):
                       'ix': icon['x'] if icon else 0, 'iy': icon['y'] if icon else 0, 'iw': icon['w'] if icon else 0})
         last_img = None
 
-    # passive list: name, stats, requires, options, granted skills (keyed by tooltip key)
-    entries = {}
+    # passive list: name, stats, requires, options, granted skills (keyed by tooltip key and by page slug)
+    entries, by_slug = {}, {}
     for m in re.finditer(r'<div class="flex-grow-1 ms-2"><div><a class="PassiveSkills" data-hover="([^"]+)" href="([^"]+)">([^<]+)</a></div>(.*?)<div class="text-secondary">', page, re.S):
         key, body = m.group(1), m.group(4)
         mods, requires, options, skills = [], [], [], []
@@ -149,11 +170,14 @@ def parse_page(slug):
         kw_keys = {html.unescape(n): k for k, n in re.findall(r'<span class="KeywordPopups" data-hover="([^"]+)"[^>]*>([^<]+)</span>', body)}
         entries[key] = {'name': html.unescape(m.group(3)).strip(), 'mods': mods, 'requires': requires,
                         'options': options, 'skill_keys': skills, 'kw': [(k, kw_keys[k]) for k in kws]}
+        by_slug[urllib.parse.unquote(m.group(2))] = entries[key]  # the node's tooltip key can differ from the list's
 
     asc_name = slug.replace('_', ' ')
     out_nodes, skills_cache = [], {}
     for n in nodes:
-        e = entries.get(n['hover']) or {}
+        e = entries.get(n['hover']) or by_slug.get(n['slug']) or {}
+        if not e:
+            print('  WARNING: no passive text for node', n['slug'])
         name = e.get('name') or n['slug'].replace('_', ' ')
         notable = n['frame'].startswith(('notable', 'keystone'))
         start = name == asc_name
@@ -175,7 +199,7 @@ def parse_page(slug):
         out_nodes.append({'id': n['id'], 'name': name, 'type': 'start' if start else ('notable' if notable else 'small'),
                           'frame': n['frame'], 'fx': n['fx'], 'fy': n['fy'], 'cx': n['cx'], 'cy': n['cy'], 'r': n['r'],
                           'ix': n['ix'], 'iy': n['iy'], 'iw': n['iw'],
-                          'icon': img_uri(n['icon_src'], 96 if notable else 56) if n['icon_src'] else None,
+                          'icon': img_uri(n['icon_src'], 64 if notable else 44) if n['icon_src'] else None,
                           'stats': e.get('mods', []), 'requires': e.get('requires', []), 'options': e.get('options', []),
                           'skills': sk, 'keywords': kw, 'flavour': flavour})
     # the start point: the one connection end that is not a drawn node
@@ -198,13 +222,30 @@ def parse_page(slug):
     # frames used by this tree
     frame_uris = {k: {'w': f['w'], 'h': f['h'], 'uri': img_uri(f['src'], 160)} for k, f in frames.items()
                   if any(n['frame'] == k for n in nodes)}
-    return {'name': asc_name, 'viewBox': vb, 'bg': {'x': float(bg.group(1)), 'y': float(bg.group(2)),
-            'w': float(bg.group(3)), 'h': float(bg.group(4)), 'uri': img_uri(bg.group(5), 900, 74)},
+    por = re.search(r'class="itemboximage">\s*<img[^>]*src="([^"]+)"', page)
+    return {'name': asc_name, 'portrait': img_uri(por.group(1), 112) if por else None,
+            'viewBox': vb, 'bg': {'x': float(bg.group(1)), 'y': float(bg.group(2)),
+            'w': float(bg.group(3)), 'h': float(bg.group(4)), 'uri': img_uri(bg.group(5), 640, 68)},
             'conns': conns, 'frames': frame_uris, 'nodes': out_nodes, 'start': start}
 
 if __name__ == '__main__':
     data = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
-    for slug in sys.argv[1:]:
+    args = sys.argv[1:]
+    if args and args[0] == '--old':
+        # one-off: record pre-1.0 passive text from saved launch-day pages:
+        #   python build/ascendancies.py --old <dir with Slug.html files> Slug ...
+        old_p = os.path.join(ROOT, 'data', 'ascendancies_old.json')
+        old = json.load(open(old_p, encoding='utf-8')) if os.path.exists(old_p) else {}
+        for slug in args[2:]:
+            fn = os.path.join(args[1], slug + '.html')
+            if os.path.exists(fn):
+                old[slug.replace('_', ' ')] = old_passives(open(fn, encoding='utf-8', errors='replace').read())
+                print('old', slug, len(old[slug.replace('_', ' ')]), 'passives')
+            else:
+                print('old', slug, ': no saved page')
+        json.dump(old, open(old_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+        sys.exit(0)
+    for slug in args:
         print('pulling', slug, flush=True)
         a = parse_page(slug)
         data[a['name']] = a

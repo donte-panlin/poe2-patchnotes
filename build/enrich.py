@@ -17,7 +17,10 @@ UA = 'Mozilla/5.0 (compatible; poe2-patchnotes-fan-page/1.0)'
 DAY = 24 * 3600
 NOW = time.time()
 model = json.load(open(MODEL, encoding='utf-8'))
-names = model['names']  # name -> kind hint
+names = dict(model['names'])  # name -> kind hint
+# renamed uniques ("Has been renamed to X") also need their new name looked up
+for new in re.findall(r'renamed to ([A-Z][^.<]+?)\.', json.dumps(model, ensure_ascii=False)):
+    names.setdefault(new.strip(), 'Unique item')
 
 def jload(p, d):
     try:
@@ -51,7 +54,7 @@ if lists_age > DAY * 0.9:
     A_IMG = re.compile(r'<a class="([^"]*)"[^>]*href="(?:/us/)?([^"]+)"[^>]*><img[^>]*src="(https://cdn\.poe2db\.tw/[^"]+)"')
     A_NAME = re.compile(r'<a class="([^"]*)"[^>]*href="(?:/us/)?([^"#?]+)"[^>]*>(?:<span class="uniqueName">)?([^<]{2,60})<')
     UNI = re.compile(r'<span class="uniqueName">([^<]+)</span>\s*<span class="uniqueTypeLine">([^<]*)</span></a></div><div>([^<]+)</div>')
-    slug_img, slug_col, name_slug, uni_cls = {}, {}, {}, {}
+    slug_img, slug_col, name_slug, uni_cls, uni_tip = {}, {}, {}, {}, {}
     for page in ('Skill_Gems', 'Support_Gems', 'Spirit_Gems', 'Unique_item'):
         try:
             c = get('https://poe2db.tw/us/' + page).decode('utf-8', 'replace')
@@ -68,6 +71,8 @@ if lists_age > DAY * 0.9:
             if m: slug_col.setdefault(norm(sl), m.group(1))
         for nm, base, cl in UNI.findall(c):
             uni_cls.setdefault(norm(nm), cl.strip())
+        for tip, nm in re.findall(r'<a class="UniqueItem" data-hover="(https://cdn\.poe2db\.tw/cache2/[^"]+)" href="/us/[^"]+"><span class="uniqueName">([^<]+)</span>', c):
+            uni_tip.setdefault(norm(nm), tip)
     hits = 0
     for name in names:
         k = norm(name)
@@ -81,6 +86,8 @@ if lists_age > DAY * 0.9:
                      norm(name.replace("'s ", ' ')) if "'s " in name else None):
             if cand and cand in uni_cls:
                 e['cls'] = uni_cls[cand]
+                if cand in uni_tip:
+                    e['tip_url'] = uni_tip[cand]
                 break
     open(lists_p, 'w').write(str(NOW))
     print('  list pages read; icons matched', hits)
@@ -151,6 +158,42 @@ for name, kind in names.items():
                     break
 print('  item pages asked', asked)
 
+# ------------------ 2a. full current tooltip of each unique (poe2db, content-hashed URL)
+def tip_text(h):
+    h = re.sub(r'<span class="secondary[^"]*">.*?</span>', '', h, flags=re.S)
+    h = re.sub(r'<br\s*/?>', '\n', h)
+    h = html.unescape(re.sub(r'<[^>]+>', '', h)).replace('—', '-')
+    return '\n'.join(l for l in (re.sub(r'[ \t\xa0]+', ' ', x).strip() for x in h.split('\n')) if l)
+
+def parse_tip(h):
+    g = lambda p: [t for t in (tip_text(x) for x in re.findall(p, h, re.S)) if t]
+    name = re.search(r'<div class="itemName">\s*<span class="lc">(.*?)</span>', h, re.S)
+    base = re.search(r'<div class="itemName typeLine">\s*<span class="lc">(.*?)</span>', h, re.S)
+    req = re.search(r'<div class="requirements">(.*?)</div>', h, re.S)
+    fl = re.search(r'<div class="FlavourText">(.*?)</div>', h, re.S)
+    props = g(r'<div class="property">(.*?)</div>')
+    return {'name': tip_text(name.group(1)) if name else '', 'base': tip_text(base.group(1)) if base else '',
+            'cls': props[0] if props and ':' not in props[0] else '',
+            'props': [p for p in props if ':' in p],
+            'req': re.sub(r'^Requires:\s*', '', tip_text(req.group(1))).replace(' ,', ',') if req else '',
+            'implicits': g(r'<div class="implicitMod">(.*?)</div>'),
+            'explicits': g(r'<div class="explicitMod">(.*?)</div>'),
+            'flavour': tip_text(fl.group(1)).replace('\n', ' ') if fl else ''}
+
+tips = 0
+for name, kind in names.items():
+    e = cache.get(name) or {}
+    url = e.get('tip_url')
+    if not url or e.get('tip_from') == url:
+        continue
+    try:
+        e['tip'] = parse_tip(get(url).decode('utf-8', 'replace'))
+        e['tip_from'] = url
+        tips += 1
+    except Exception as ex:
+        print('  tooltip failed', name, ex)
+print('  unique tooltips fetched', tips)
+
 # ------------------------- 2b. unique requirements (item pages are 1.0-current)
 REQ = re.compile(r'Requires: (Level \d+(?: , \d+ (?:Str|Dex|Int))*)')
 req_asked = 0
@@ -199,9 +242,11 @@ json.dump(cache, open(cache_p, 'w', encoding='utf-8'), ensure_ascii=False, inden
 json.dump(uris, open(uris_p, 'w', encoding='utf-8'), sort_keys=True)
 
 # ------------------------------------------------ 4. outputs for render.py
-icons, slots, reqs = {}, {}, {}
+icons, slots, reqs, utips = {}, {}, {}, {}
 for name in names:
     e = cache.get(name, {})
+    if e.get('tip'):
+        utips[name] = e['tip']
     if e.get('req'):
         reqs[name] = {'req': e['req'], 'current': e.get('req_current', False)}
     if e.get('src') in uris:
@@ -212,5 +257,7 @@ for name in names:
 json.dump(icons, open(os.path.join(OUTDIR, 'icons.json'), 'w', encoding='utf-8'))
 json.dump(slots, open(os.path.join(OUTDIR, 'slots.json'), 'w', encoding='utf-8'))
 json.dump(reqs, open(os.path.join(OUTDIR, 'reqs.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(utips, open(os.path.join(OUTDIR, 'utips.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+print('  unique tooltips available', len(utips))
 print('  unique requirements known', len(reqs))
 print('  icons', len(icons), 'of', len(names), '| unique slots', len(slots))

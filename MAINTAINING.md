@@ -41,6 +41,12 @@ On the **Actions** tab, open **Update patch notes page** and click **Run workflo
   python build/ascendancies.py Knight Master_at_Arms Assassin Infiltrator
   ```
   The names are poe2db page names. A new ascendancy also needs adding to `CLASS_OF` in `build/render.py`.
+- **"Before 1.0" comparisons.** The old side of every before/now box comes from two snapshots of poe2db taken on launch day, before poe2db switched to 1.0 data. They're `data/uniques_old.json` (made by `build/uniques_old.py`) and `data/ascendancies_old.json` (made by `build/ascendancies.py --old`). poe2db no longer shows pre-1.0 versions, so these files can't be regenerated. Keep them. The "now" side (current unique tooltips) refreshes in the daily build.
+- **New weapon base types.** The base-type tables come from `data/bases.json`, made by:
+  ```powershell
+  python build/bases.py One_Hand_Swords Two_Hand_Swords Daggers Traps
+  ```
+  Items poe2db tags `not_for_sale` (demigod items, skill-summoned blades) are left out, because they aren't normal drops.
 - **Unofficial data source.** The patch notes come from the website's own data feed, which isn't a public API. If GGG changes it, the build fails, the old page stays up, and GitHub emails you about the failed run.
 - **Keeping the timer alive.** GitHub pauses scheduled workflows in repositories with no activity for 60 days. The bot's own commits count, but between leagues you may need to click **Enable workflow** on the Actions tab.
 

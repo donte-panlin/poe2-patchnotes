@@ -108,7 +108,7 @@ shutil.rmtree(WORK, ignore_errors=True)
 for d in (SRC, os.path.join(WORK, 'classify'), os.path.join(WORK, 'raw')):
     os.makedirs(d, exist_ok=True)
 json.dump(post, open(os.path.join(WORK, 'post.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-for f in ('ascendancies.json', 'ascicons.json'):
+for f in ('ascendancies.json', 'ascendancies_old.json', 'ascicons.json', 'uniques_old.json', 'bases.json'):
     shutil.copy(os.path.join(DATA, f), SRC)
 
 run('parse.py', os.path.join(WORK, 'post.json'), os.path.join(SRC, 'model.json'))
