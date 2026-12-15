@@ -1,6 +1,6 @@
 {
- "digest": "d73e680c99a89ed9de73af32c036ede9922122b2",
- "built": 1797226951.3535104,
+ "digest": "6eb0aca0ecac9082f6de3f7f2e97deae842f2a60",
+ "built": 1797299367.6404564,
  "lines": [
   "000322f000d5982a",
   "001577d6e1f3ed3a",
@@ -980,6 +980,9 @@
  ],
  "title": "Content Update 1.0.0 \u2014 Path of Exile 2: Full Release",
  "hotfixes": [
+  "1.0.0b Hotfix",
+  "1.0.0b Patch Notes (restartless)",
+  "1.0.0 Hotfix 9",
   "1.0.0 Hotfix 8",
   "1.0.0 Hotfix 7",
   "1.0.0 Hotfix 6",
@@ -990,6 +993,9 @@
   "1.0.0 Hotfix"
  ],
  "notified": [
+  "1.0.0b Hotfix",
+  "1.0.0b Patch Notes (restartless)",
+  "1.0.0 Hotfix 9",
   "1.0.0 Hotfix 8",
   "1.0.0 Hotfix 7",
   "1.0.0 Hotfix 6",
