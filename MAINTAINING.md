@@ -36,7 +36,11 @@ On the **Actions** tab, open **Update patch notes page** and click **Run workflo
 - The output is `docs/index.html`: one self-contained file, which also works offline if you download it.
 
 ## Good to know
-- **What needs a person.** The ascendancy tree cards (Knight, Assassin, Infiltrator) were transcribed by hand from GGG's preview images. A future patch that adds a new ascendancy shows its text, but there's no interactive tree until someone adds it to `data/ascdata.json`.
+- **Ascendancy trees.** The interactive trees (Knight, Master at Arms, Assassin, Infiltrator) come from poe2db's official 1.0 data: tree art, node positions, icons, tooltips and granted skills. They're stored in `data/ascendancies.json` and are **not** refreshed by the 3-hourly build. If GGG changes an ascendancy, or a new one arrives, re-pull it on your PC and push:
+  ```powershell
+  python build/ascendancies.py Knight Master_at_Arms Assassin Infiltrator
+  ```
+  The names are poe2db page names. A new ascendancy also needs adding to `CLASS_OF` in `build/render.py`.
 - **Unofficial data source.** The patch notes come from the website's own data feed, which isn't a public API. If GGG changes it, the build fails, the old page stays up, and GitHub emails you about the failed run.
 - **Keeping the timer alive.** GitHub pauses scheduled workflows in repositories with no activity for 60 days. The bot's own commits count, but between leagues you may need to click **Enable workflow** on the Actions tab.
 

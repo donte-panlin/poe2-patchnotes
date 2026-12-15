@@ -65,8 +65,6 @@ def jload(p, default):
         return json.load(open(p, encoding='utf-8'))
     except Exception:
         return default
-TREES = jload(os.path.join(SRC, 'treeassets.json'), {})
-ASCD = jload(os.path.join(SRC, 'ascdata.json'), {})
 ASCI = jload(os.path.join(SRC, 'ascicons.json'), {})
 VERD = {}
 for i in range(1, 9):
@@ -161,46 +159,104 @@ def li_html(items):
     out.append('</ul>')
     return ''.join(out)
 
+ASC2 = jload(os.path.join(SRC, 'ascendancies.json'), {})
+CLASS_OF = {'Knight': 'Duelist', 'Master at Arms': 'Duelist', 'Assassin': 'Shadow', 'Infiltrator': 'Shadow'}
+
+def lines_html(lines):
+    return ''.join('<li>%s</li>' % deco(E(s)) for s in lines)
+
 def skill_box(sk):
+    """Collapsible official tooltip of a granted skill (poe2db, 1.0 data)."""
     meta = ''.join('<div>%s</div>' % deco(E(m)) for m in sk.get('meta', []))
-    stats = ''.join('<li>%s</li>' % deco(E(s)) for s in sk.get('stats', []))
     tags = '<div class="sk-tags">%s</div>' % E(sk['tags']) if sk.get('tags') else ''
-    return ('<details class="skbox"><summary><span class="sk-k">%s</span> %s</summary>'
-            '<div class="sk-in">%s<div class="sk-meta">%s</div><p class="sk-desc">%s</p><ul class="bl">%s</ul></div></details>'
-            % (E(sk.get('type') or 'Skill'), E(sk['name']), tags, meta, deco(E(sk.get('desc', ''))), stats))
+    secs = ''
+    many = len([s for s in sk.get('sections', []) if s['stats']]) > 1
+    for s in sk.get('sections', []):
+        head = '<div class="sk-sec">%s</div>' % E(s['title']) if many and s['title'] else ''
+        qual = ('<div class="sk-q">Additional effects from quality:</div><ul class="bl">%s</ul>' % lines_html(s['quality'])
+                if s['quality'] else '')
+        secs += head + ('<ul class="bl">%s</ul>' % lines_html(s['stats']) if s['stats'] else '') + qual
+    ic = '<img class="sk-ic" src="%s" alt="">' % sk['icon'] if sk.get('icon') else ''
+    return ('<details class="skbox"><summary>%s<span class="sk-k">%s</span> %s</summary>'
+            '<div class="sk-in">%s<div class="sk-meta">%s</div><p class="sk-desc">%s</p>%s</div></details>'
+            % (ic, E(sk.get('type') or 'Skill'), E(sk['name']), tags, meta, deco(E(sk.get('desc', ''))), secs))
+
+def asc_svg(a, tid):
+    """The ascendancy tree as poe2db/the game draws it: art, connections, framed node icons."""
+    vb = ' '.join('%g' % v for v in a['viewBox'])
+    defs, syms = [], {}
+    for k, f in a['frames'].items():
+        defs.append('<symbol id="%s-f-%s" viewBox="0 0 1 1"><image width="1" height="1" preserveAspectRatio="none" href="%s"/></symbol>'
+                    % (tid, k, f['uri']))
+    for n in a['nodes']:
+        if n['icon'] and n['icon'] not in syms:
+            syms[n['icon']] = '%s-i%d' % (tid, len(syms))
+            defs.append('<symbol id="%s" viewBox="0 0 1 1"><image width="1" height="1" preserveAspectRatio="none" '
+                        'style="clip-path:circle(50%%)" href="%s"/></symbol>' % (syms[n['icon']], n['icon']))
+    bg = a['bg']
+    conns = []
+    for c in a['conns']:
+        attrs = ' '.join('%s="%s"' % (k, E(v)) for k, v in c['attrs'].items() if k in ('d', 'x1', 'y1', 'x2', 'y2'))
+        conns.append('<%s class="%s" %s/>' % (c['tag'], 'cb' if c['black'] else 'cw', attrs))
+    nodes = []
+    for i, n in enumerate(a['nodes']):
+        f = a['frames'][n['frame']]
+        icon = ('<use href="#%s" x="%g" y="%g" width="%g" height="%g"/>' % (syms[n['icon']], n['ix'], n['iy'], n['iw'], n['iw'])
+                if n['icon'] else '')
+        nodes.append('<g class="snd %s" data-n="%d" tabindex="0">%s<use href="#%s-f-%s" x="%g" y="%g" width="%g" height="%g"/>'
+                     '<circle class="hl" cx="%g" cy="%g" r="%g"/><title>%s</title></g>'
+                     % (n['type'], i, icon, tid, n['frame'], n['fx'], n['fy'], f['w'], f['h'],
+                        n['cx'], n['cy'], n['iw'] / 2 + 14, E(n['name'])))
+    start = ''
+    if a.get('start'):
+        sx, sy = a['start']
+        start = '<rect class="st2" x="%g" y="%g" width="56" height="56" transform="rotate(45 %g %g)"/>' % (sx - 28, sy - 28, sx, sy)
+    return ('<svg class="atree" viewBox="%s" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="%s ascendancy tree">'
+            '<defs>%s</defs><image class="bg" x="%g" y="%g" width="%g" height="%g" href="%s"/>'
+            '<g class="cn">%s</g>%s<g class="nds">%s</g></svg>'
+            % (vb, E(a['name']), ''.join(defs), bg['x'], bg['y'], bg['w'], bg['h'], bg['uri'],
+               ''.join(conns), start, ''.join(nodes)))
 
 def asc_tree_html(name):
     tid = 'asc-' + re.sub(r'[^a-z]+', '-', name.lower())
-    d, tr = ASCD.get(name), TREES.get(name)
-    if not d or not tr:
+    a = ASC2.get(name)
+    if not a:
         return ('<div class="asctree none" id="%s"><div class="ath"><span class="ath-new">NEW ASCENDANCY</span>'
-                '<h3>The %s</h3></div><p class="para">The patch notes include no passive-tree preview for this ascendancy yet.</p></div>'
-                % (tid, E(name)))
-    nodes_html, cards = [], []
-    for i, (n, a) in enumerate(zip(d['nodes'], tr['nodes'])):
-        nodes_html.append('<button class="nd%s" data-n="%d" style="left:%s%%;top:%s%%" aria-label="%s"><img src="%s" alt=""><span>%s</span></button>'
-                          % (' ch' if n.get('choice') else '', i, a['px'], a['py'], E(n['name']), a['icon'], E(n['name'])))
-        stats = ''.join('<li>%s</li>' % deco(E(s)) for s in n.get('stats', []))
+                '<h3>The %s</h3></div><p class="para">No passive tree data for this ascendancy yet.</p></div>' % (tid, E(name)))
+    order = sorted(range(len(a['nodes'])), key=lambda i: (round(a['nodes'][i]['cy'] / 120), a['nodes'][i]['cx']))
+    cards, chips = [], []
+    for i in order:
+        n = a['nodes'][i]
+        ic = '<span class="ic %s node"><img src="%s" alt=""></span>' % ('lg' if n['type'] == 'notable' else 'sm2', n['icon']) if n['icon'] else ''
+        req = ('<div class="areq">Requires %s</div>' % ', '.join(E(r) for r in n['requires'])) if n['requires'] else ''
+        if n['type'] != 'notable':
+            chips.append('<div class="achip ent-s" data-n="%d">%s<div><b>%s</b>%s<ul class="bl">%s</ul></div></div>'
+                         % (i, ic, E(n['name']), req, lines_html(n['stats'])))
+            continue
         opts = ''
-        if n.get('options'):
-            opts = '<ol class="opts">%s</ol>' % ''.join('<li>%s</li>' % deco(E(o)) for o in n['options'])
-        flav = '<p class="flav">%s</p>' % E(n['flavor']) if n.get('flavor') else ''
-        sks = ''.join(skill_box(s) for s in ([n['skill']] if n.get('skill') else []) + n.get('skills', []))
-        kws = ''.join('<details class="kw"><summary>Keyword: %s</summary><p>%s</p>%s</details>'
-                      % (E(k['name']), deco(E(k['text'])),
-                         '<ul class="bl">%s</ul>' % ''.join('<li>%s</li>' % deco(E(x)) for x in k['list']) if k.get('list') else '')
-                      for k in n.get('keywords', []))
-        badge = '<span class="tag t-choice">CHOOSE ONE</span>' if n.get('choice') else ''
-        cards.append('<div class="anode ent-s" data-n="%d"><span class="ic lg node"><img src="%s" alt=""></span>'
-                     '<div class="eb"><h4>%s%s</h4><ul class="bl">%s</ul>%s%s%s%s</div></div>'
-                     % (i, a['icon'], E(n['name']), badge, stats, opts, flav, sks, kws))
-    sx, sy = tr['start']
+        if n['options']:
+            base = set(n['stats'])  # options repeat the node's own lines; show only what differs
+            def opt_text(t):
+                return '\n'.join(l for l in t.split('\n') if l not in base)
+            opts = '<ol class="opts">%s</ol>' % ''.join(
+                '<li>%s%s</li>' % ('<img class="opt-ic" src="%s" alt="">' % o['icon'] if o.get('icon') else '',
+                                   deco(E(opt_text(o['text']))).replace('\n', '<br>'))
+                for o in n['options'])
+        flav = '<p class="flav">%s</p>' % E(n['flavour']) if n.get('flavour') else ''
+        sks = ''.join(skill_box(s) for s in n['skills'])
+        kws = ''.join('<details class="kw"><summary>Keyword: %s</summary><p>%s</p></details>'
+                      % (E(k['name']), deco(E(k['text'])).replace('\n', '<br>')) for k in n['keywords'])
+        badge = '<span class="tag t-choice">CHOOSE ONE</span>' if n['options'] else ''
+        cards.append('<div class="anode ent-s" data-n="%d">%s<div class="eb"><h4>%s%s</h4>%s<ul class="bl">%s</ul>%s%s%s%s</div></div>'
+                     % (i, ic, E(n['name']), badge, req, lines_html(n['stats']), opts, flav, sks, kws))
+    small = ('<div class="asmall"><div class="asmall-h">Small passives</div><div class="achips">%s</div></div>' % ''.join(chips)
+             if chips else '')
     return ('<div class="asctree" id="%s"><div class="ath"><span class="ath-new">NEW ASCENDANCY · %s</span><h3>The %s</h3>'
             '<span class="ath-hint">Hover a passive to see where it sits on the tree (tap on mobile). '
-            'Paths start at the ◆ marker.</span></div>'
-            '<div class="atg"><div class="tcol"><div class="tbox" style="aspect-ratio:1/%s;--nw:%s%%"><img src="%s" alt="%s ascendancy tree">'
-            '<i class="st" style="left:%s%%;top:%s%%"></i>%s</div></div><div class="acards">%s</div></div></div>'
-            % (tid, E(d['class']), E(name), tr['ratio'], tr.get('nw', 6), tr['tree'], E(name), sx, sy, ''.join(nodes_html), ''.join(cards)))
+            'Paths start at the ◆ marker. Official 1.0 data via poe2db.</span></div>'
+            '<div class="atg"><div class="tcol"><div class="tbox">%s<div class="tlabel"></div></div></div>'
+            '<div class="acards">%s%s</div></div></div>'
+            % (tid, E(CLASS_OF.get(name, '')), E(name), asc_svg(a, tid), ''.join(cards), small))
 
 def asc_hero(title):
     key = ASC_KEY.get(title, title)
@@ -219,7 +275,7 @@ def render_blocks(blocks, section):
                 out.append('<figure class="shot"><img src="%s" alt="" loading="lazy"></figure>' % ext_image(b['src']))
             except Exception as e:
                 print('  image skipped', b['src'], e)
-        elif t == 'imgs' and any(k in ''.join(b['srcs']) for k in TREES):
+        elif t == 'imgs' and any(k in ''.join(b['srcs']) for k in ('Knight', 'Assassin', 'Infiltrator', 'Master')):
             pass  # replaced by the interactive tree
         elif t == 'imgs':
             figs = []
@@ -406,5 +462,16 @@ page = (tpl.replace('{{VER}}', E(ver)).replace('{{SUBTITLE}}', E(sub_title)).rep
         .replace('{{S_SUPPORT}}', str(stats['new_support'])).replace('{{S_CARDS}}', str(stats['cards']))
         .replace('{{S_BUFF}}', str(stats['v_buff'])).replace('{{S_NERF}}', str(stats['v_nerf']))
         .replace('{{UPDATED}}', datetime.now(timezone.utc).strftime('%d %b %Y, %H:%M UTC').lstrip('0')))
+# Images used more than once are stored once; a small script fills the copies in on load
+# (before the page's main script, so search's saved copies of cards include them).
+import collections
+cnt = collections.Counter(m.group(1) for m in re.finditer(r'<img[^>]*? src="(data:image/[^"]+)"', page))
+dup = {u: i for i, u in enumerate(u for u, c in cnt.items() if c > 1)}
+page = re.sub(r'(<img[^>]*?) src="(data:image/[^"]+)"',
+              lambda m: '%s data-u="%d"' % (m.group(1), dup[m.group(2)]) if m.group(2) in dup else m.group(0), page)
+filler = ('<script>(function(){var U=%s;var a=document.querySelectorAll("img[data-u]");'
+          'for(var i=0;i<a.length;i++)a[i].src=U[+a[i].getAttribute("data-u")];})();</script>\n'
+          % json.dumps([u for u, _ in sorted(dup.items(), key=lambda kv: kv[1])]))
+page = page.replace('<script>\n(function(){', filler + '<script>\n(function(){', 1)
 open(OUT, 'w', encoding='utf-8').write(page)
 print('wrote', OUT, len(page.encode()), 'bytes', stats)

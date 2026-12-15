@@ -48,7 +48,8 @@ main = mains[-1]
 hotfixes = [p for p in posts if p['createTime'] > main['createTime']][::-1]  # newest first
 log('main post:', main['id'], main['title'], '| hotfixes:', [h['title'] for h in hotfixes])
 
-# Hotfix posts become sections at the top: their own headings drop one level.
+# Hotfix posts become sections at the top (after the main post's title and intro).
+# Their own title heading is dropped (the section is already named); other headings drop one level.
 nodes = list(main['content']['content'])
 extra = []
 for h in hotfixes:
@@ -57,9 +58,13 @@ for h in hotfixes:
                   'content': [{'type': 'text', 'text': '%s (%s)' % (h['title'], when)}]})
     for n in h['content']['content']:
         if n.get('type') == 'heading':
+            htext = ''.join(c.get('text', '') for c in n.get('content') or []).strip()
+            if n['attrs'].get('level') == 1 or htext.lower() == h['title'].strip().lower():
+                continue
             n = dict(n, attrs=dict(n['attrs'], level=3))
         extra.append(n)
-doc = dict(main['content'], content=nodes[:1] + extra + nodes[1:])
+first_h2 = next((i for i, n in enumerate(nodes) if n.get('type') == 'heading' and n['attrs'].get('level') == 2), 1)
+doc = dict(main['content'], content=nodes[:first_h2] + extra + nodes[first_h2:])
 post = {'data': dict(main, content=doc)}
 
 digest = hashlib.sha1(json.dumps(doc, sort_keys=True).encode('utf-8')).hexdigest()
@@ -103,7 +108,7 @@ shutil.rmtree(WORK, ignore_errors=True)
 for d in (SRC, os.path.join(WORK, 'classify'), os.path.join(WORK, 'raw')):
     os.makedirs(d, exist_ok=True)
 json.dump(post, open(os.path.join(WORK, 'post.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-for f in ('ascdata.json', 'treeassets.json', 'ascicons.json'):
+for f in ('ascendancies.json', 'ascicons.json'):
     shutil.copy(os.path.join(DATA, f), SRC)
 
 run('parse.py', os.path.join(WORK, 'post.json'), os.path.join(SRC, 'model.json'))

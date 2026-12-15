@@ -224,6 +224,40 @@ details.kw>summary{color:#c9b98f}
 .sk-desc{font:italic 13px var(--serif);color:#d8c59a;margin:6px 0}
 details.kw p{margin:4px 10px 8px;font-size:12.5px;color:var(--txt)}
 .asctree.none{padding-bottom:6px}.asctree.none .para{padding:0 16px}
+/* official SVG tree */
+svg.atree{width:100%;height:auto;display:block;aspect-ratio:1;border-radius:50%;background:#0b0f14;
+  box-shadow:0 0 0 2px #000,0 0 0 4px rgba(214,179,124,.35),0 10px 30px rgba(0,0,0,.7)}
+svg.atree .bg,svg.atree .cn,svg.atree .snd{transition:filter .15s,opacity .15s}
+svg.atree .cw{fill:none;stroke:#8c7650;stroke-width:12}
+svg.atree .cb{fill:none;stroke:#000;stroke-width:3}
+svg.atree .st2{fill:#0b0f14;stroke:#9fe8ff;stroke-width:10}
+svg.atree .snd{cursor:pointer;outline:none}
+svg.atree .hl{fill:none;stroke:#ffe7a8;stroke-width:16;opacity:0}
+svg.atree .snd:hover .hl,svg.atree .snd.on .hl{opacity:1;animation:hlp .8s ease-in-out infinite alternate}
+@keyframes hlp{from{stroke-opacity:1;stroke-width:14}to{stroke-opacity:.55;stroke-width:26}}
+svg.atree.act .bg{filter:brightness(.4) saturate(.6)}
+svg.atree.act .cn{opacity:.35}
+svg.atree.act .snd:not(.on){opacity:.35}
+.tbox{position:sticky;top:calc(var(--barh,52px) + 10px)}
+.tlabel{position:absolute;transform:translateX(-50%);white-space:nowrap;background:rgba(5,7,10,.95);border:1px solid var(--gold2);
+  color:var(--gold);font:600 12px var(--serif);padding:3px 8px;pointer-events:none;opacity:0;transition:opacity .12s;z-index:4}
+.tlabel.show{opacity:1}
+.areq{font:600 11px var(--sans);color:#c9a35e;letter-spacing:.3px;margin:-1px 0 4px}
+.opt-ic{width:22px;height:22px;vertical-align:-6px;margin-right:6px;border-radius:3px}
+.sk-ic{width:20px;height:20px;vertical-align:-5px;margin-right:6px;border-radius:3px}
+.sk-sec{font:700 11px var(--sans);letter-spacing:1px;text-transform:uppercase;color:#8fd6d0;margin:8px 0 2px}
+.sk-q{font-size:12px;color:var(--hi);margin:8px 0 2px}
+.ic.sm2{width:34px;height:34px}
+.ic.node{border-radius:50%;background:#000}
+.ic.node img{object-fit:cover}
+.asmall{margin-top:14px;padding:10px;border-top:1px solid var(--line)}
+.asmall-h{font:700 11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.achips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.achip{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.04);cursor:default}
+.achip b{font-size:12.5px;color:var(--hi)}
+.achip ul.bl{margin:2px 0 0;padding-left:14px}
+.achip ul.bl li{font-size:12px;margin:1px 0}
+.achip.on,.achip:hover{border-color:var(--gold2);background:rgba(214,179,124,.08)}
 
 /* ---------- search states */
 .hide{display:none!important}
@@ -237,7 +271,8 @@ footer{color:#56636f;font-size:11.5px;text-align:center;padding:30px 0 50px}
 
 @media (max-width:860px){
   .atg{grid-template-columns:1fr}
-  .tbox{position:sticky;top:56px;max-width:min(78vw,340px);margin:0 auto;z-index:5}
+  .tcol{position:sticky;top:var(--barh,52px);z-index:5;padding:6px 0 8px;background:linear-gradient(180deg,#0d131a 85%,rgba(13,19,26,0))}
+  .tbox{position:relative;top:0;max-width:min(58vw,230px);margin:0 auto}
   .bar .wrap{flex-wrap:wrap;height:auto;padding-top:6px;padding-bottom:6px}
   .secm{order:3;flex-basis:100%}
   #secbtn{width:100%;justify-content:space-between}
@@ -368,12 +403,20 @@ footer{color:#56636f;font-size:11.5px;text-align:center;padding:30px 0 50px}
   });
   // ascendancy trees: link cards <-> nodes
   [].forEach.call(document.querySelectorAll('.asctree'),function(tr){
-    var box=tr.querySelector('.tbox'); if(!box) return;
-    var nodes=box.querySelectorAll('.nd'), cards=tr.querySelectorAll('.anode');
+    var box=tr.querySelector('.tbox'), svg=tr.querySelector('svg.atree'); if(!box||!svg) return;
+    var nodes=svg.querySelectorAll('.snd'), cards=tr.querySelectorAll('.anode, .achip'), label=box.querySelector('.tlabel');
     function set(i){
-      [].forEach.call(nodes,function(n){n.classList.toggle('on',n.dataset.n===i)});
+      var hit=null;
+      [].forEach.call(nodes,function(n){var on=n.getAttribute('data-n')===i; n.classList.toggle('on',on); if(on) hit=n;});
       [].forEach.call(cards,function(c){c.classList.toggle('on',c.dataset.n===i)});
-      box.classList.toggle('act',i!==null);
+      svg.classList.toggle('act',i!==null);
+      if(hit){
+        hit.parentNode.appendChild(hit); // draw the active node above its neighbours
+        var r=hit.getBoundingClientRect(), b=box.getBoundingClientRect();
+        label.textContent=hit.querySelector('title').textContent;
+        label.style.left=(r.left+r.width/2-b.left)+'px'; label.style.top=(r.bottom-b.top+4)+'px';
+        label.classList.add('show');
+      } else label.classList.remove('show');
     }
     [].forEach.call(cards,function(c){
       c.addEventListener('mouseenter',function(){set(c.dataset.n)});
@@ -382,12 +425,17 @@ footer{color:#56636f;font-size:11.5px;text-align:center;padding:30px 0 50px}
         var r=box.getBoundingClientRect(); if(r.bottom<60||r.top>innerHeight) box.scrollIntoView({block:'nearest'}); });
     });
     [].forEach.call(nodes,function(n){
-      n.addEventListener('mouseenter',function(){set(n.dataset.n)});
+      var i=n.getAttribute('data-n');
+      n.addEventListener('mouseenter',function(){set(i)});
       n.addEventListener('mouseleave',function(){set(null)});
-      n.addEventListener('click',function(){ set(n.dataset.n);
-        var c=tr.querySelector('.anode[data-n="'+n.dataset.n+'"]'); if(c) c.scrollIntoView({block:'center',behavior:'smooth'}); });
+      n.addEventListener('click',function(){ set(i);
+        var c=tr.querySelector('[data-n="'+i+'"].anode, [data-n="'+i+'"].achip'); if(c) c.scrollIntoView({block:'center'}); });
     });
   });
+  // real height of the sticky bar (two rows on phones), used to park the trees below it
+  var barEl=document.querySelector('.bar');
+  function barh(){document.documentElement.style.setProperty('--barh',barEl.offsetHeight+'px');}
+  barh(); window.addEventListener('resize',barh);
   // section menu
   var secm=document.getElementById('secm'), secbtn=document.getElementById('secbtn'), curname=document.getElementById('curname');
   function menu(open){ secm.classList.toggle('open',open); secbtn.setAttribute('aria-expanded',open); }
