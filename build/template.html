@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PoE2 {{VER}} Patch Notes — the readable edition</title>
+<title>{{TITLE}}</title>
 <style>
 :root{
   --bg0:#06080b; --bg1:#0d131a; --bg2:#141d27; --panel:#111922; --line:#233140;
@@ -21,6 +21,20 @@ a{color:var(--gold)}
 /* ---------- header */
 header.hero{padding:48px 0 26px;border-bottom:1px solid #000;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45))}
 .kicker{color:var(--red);font:600 22px/1 var(--sans);letter-spacing:.5px}
+.pgs{display:flex;gap:6px;flex-wrap:wrap;margin:-24px 0 26px}
+.pgs a{font:700 11.5px var(--sans);letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--dim);padding:7px 13px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.pgs a:hover{color:var(--hi);border-color:var(--gold2)}
+.pgs a.on{color:#fff;background:linear-gradient(180deg,var(--red),var(--red2));border-color:#d8642d}
+.pgs a .nb{display:inline-block;margin-left:6px;padding:0 5px;font-size:9.5px;background:#ffd88a;color:#2a1508;border-radius:2px}
+.ver.word{font-size:64px;text-transform:uppercase}
+.wip{background:#173246;color:#a9d6f5;border:1px solid #2d6386}
+.t-back{background:#1d3d22;color:#a8f0b4;border:1px solid #3c8a49}
+.t-cur{background:#2a2f36;color:#c8d0d8;border:1px solid #4a535d}
+.refs-h{font:800 10.5px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:16px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding:5px 11px;font-weight:600;color:var(--hi);font-size:13px}
+.intro p+p{margin-top:8px}
+.hero-img{max-width:min(100%,720px);display:block;margin:14px 0 0;box-shadow:0 0 0 1px #000,0 6px 20px rgba(0,0,0,.6)}
 .ver{color:#e5532a;font:700 76px/1 var(--sans);letter-spacing:2px;margin:6px 0 4px;text-shadow:0 0 30px rgba(229,83,42,.25)}
 .subt{font:22px var(--serif);color:var(--gold);letter-spacing:.5px}
 .date{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:2px;margin-top:6px}
@@ -280,6 +294,8 @@ footer{color:#56636f;font-size:11.5px;text-align:center;padding:30px 0 50px}
 }
 @media (max-width:700px){
   .ver{font-size:54px}
+  .ver.word{font-size:38px}
+  .pgs{margin:-30px 0 20px}
   .search input{width:130px}
   .hits{display:none}
   .ent{gap:10px}
@@ -372,27 +388,21 @@ svg.atree .snd{cursor:pointer}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="kicker">Content Update</div>
+  <nav class="pgs">{{PAGES}}</nav>
+  <div class="kicker">{{KICKER}}</div>
   <div class="ver">{{VER}}</div>
   <div class="subt">{{SUBTITLE}}</div>
   <div class="date">{{DATE}} · Path of Exile 2 · page rebuilt {{UPDATED}}</div>
   <div class="intro">{{INTRO}}</div>
-  <div class="stats">
-    <div class="stat"><b>{{S_SKILL}}</b><span>New skills</span></div>
-    <div class="stat"><b>{{S_SUPPORT}}</b><span>New supports</span></div>
-    <div class="stat"><b>{{S_UNIQUE}}</b><span>New uniques</span></div>
-    <div class="stat"><b>{{S_CARDS}}</b><span>Changed things</span></div>
-    <div class="stat"><b style="color:#8ef59b">{{S_BUFF}}</b><span>Buffed</span></div>
-    <div class="stat"><b style="color:#ff9a8f">{{S_NERF}}</b><span>Nerfed</span></div>
-  </div>
-  <div class="legend"><b style="color:#52d466">▲ buff</b> · <b style="color:#ff5a4a">▼ nerf</b> · <b style="color:#8a949e">◆ balance</b> (rework, rename, unclear or mixed). The arrows are an unofficial at-a-glance read of each line, not GGG's wording. Notes about updating Standard-league items (Divine Orb / "existing items") are left out. Click any icon or name to open it on poe2wiki.</div>
+  <div class="stats">{{STATS}}</div>
+  <div class="legend">{{LEGEND}}</div>
 </div></header>
 
 <div class="bar"><div class="wrap">
   <div class="secm" id="secm"><button id="secbtn" aria-expanded="false" title="Jump to a section"><span class="hb">☰</span><span id="curname">Sections</span><span class="car">▾</span></button>
     <nav class="secpanel navlist" id="secpanel"><div class="cols">{{NAV}}</div></nav></div>
   <label class="search"><svg viewBox="0 0 512 512"><path d="M505 442.7 405.3 343c28.4-34.9 45.7-79.4 45.7-127.5C451 96.6 354.4 0 235.5 0S20 96.6 20 215.5 116.6 431 235.5 431c48.1 0 92.6-17.3 127.5-45.7l99.7 99.7c11.7 11.7 30.7 11.7 42.4 0 11.6-11.7 11.6-30.7-.1-42.3zM235.5 371C149.7 371 80 301.3 80 215.5S149.7 60 235.5 60 391 129.7 391 215.5 321.3 371 235.5 371z"/></svg><input id="q" type="search" placeholder="Search skill, item, keyword…" autocomplete="off"></label>
-  <div class="vf" id="vf"><button data-f="" class="on">ALL</button><button data-f="buff">▲ BUFFS</button><button data-f="nerf">▼ NERFS</button></div>
+  {{FILTERS}}
   <span class="hits" id="hits"></span>
 </div></div>
 
@@ -403,7 +413,7 @@ svg.atree .snd{cursor:pointer}
 <div class="empty">No changes match that search. Exile, try fewer letters.</div>
 </main>
 </div>
-<footer class="wrap">Unofficial re-layout of the official Path of Exile 2 patch notes (pathofexile2.com/community/post/683). Icons from poe2db.tw. Content © Grinding Gear Games. Icons marked with letters are new in this patch and had no public art yet.</footer>
+<footer class="wrap">{{FOOTER}}</footer>
 <button id="top" title="Back to top">▲</button>
 
 <script>

@@ -10,6 +10,8 @@ The official Path of Exile 2 patch notes, reorganised Dota 2-style:
 - search and a Buffs/Nerfs filter
 - hotfixes shown at the top
 
-The page checks the official notes every 3 hours and updates itself.
+A second page, **[What GGG Is Working On](https://krezrog.github.io/poe2-patchnotes/working-on.html)**, shows GGG's "What We Are Working On" news posts the same way: planned changes that aren't live yet, with the current version of each gem they mention.
+
+Both pages check the official site every 3 hours and update themselves.
 
 *Unofficial fan page, not affiliated with Grinding Gear Games. Content © Grinding Gear Games; icons from [poe2db.tw](https://poe2db.tw); links to [poe2wiki.net](https://www.poe2wiki.net).*

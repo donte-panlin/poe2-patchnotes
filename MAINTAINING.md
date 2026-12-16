@@ -34,6 +34,7 @@ On the **Actions** tab, open **Update patch notes page** and click **Run workflo
 - It rebuilds only when the notes changed. It also rebuilds once a day, so that icons, item slots and requirements that poe2db adds later fill in automatically.
 - `data/` holds caches committed by the workflow: icons, item slots, requirements, and buff/nerf tags (keyed by the line's text, so they survive edits elsewhere in the post). Thanks to these, each run only asks poe2db about names it hasn't resolved yet.
 - The output is `docs/index.html`: one self-contained file, which also works offline if you download it.
+- `build/working.py` builds `docs/working-on.html` from GGG's news posts titled "What We Are Working On" (newest is the page, older ones become collapsed sections). A new or edited post triggers a rebuild and an alert.
 
 ## Good to know
 - **Ascendancy trees.** The interactive trees (Knight, Master at Arms, Assassin, Infiltrator) come from poe2db's official 1.0 data: tree art, node positions, icons, tooltips and granted skills. They're stored in `data/ascendancies.json` and are **not** refreshed by the 3-hourly build. If GGG changes an ascendancy, or a new one arrives, re-pull it on your PC and push:

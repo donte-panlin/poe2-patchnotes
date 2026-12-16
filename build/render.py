@@ -23,7 +23,7 @@ def on_text(h, fn):
 def deco(h):
     h = on_text(h, lambda t: PREV_RE.sub(lambda m: '<span class="prev">(' + m.group(1) + m.group(2) + ')</span>', t))
     h = on_text(h, lambda t: NUM_RE.sub(r'<span class="n">\1</span>', t))
-    return h
+    return h.replace('Exile <span class="n">2</span>', 'Exile 2')  # the game's name isn't a value
 
 # ------------------------------------------------------------- icons
 def initials(name):
@@ -192,7 +192,8 @@ def strip_existing(h):
 def li_html(items):
     out = ['<ul class="bl">']
     for it in items:
-        it = dict(it, html=strip_existing(it['html']))
+        if PAGE == 'patch':
+            it = dict(it, html=strip_existing(it['html']))
         if not re.sub(r'<[^>]+>|\s', '', it['html']) and not it.get('kids') and not it.get('name'):
             continue
         lead = ''
@@ -554,12 +555,28 @@ def render_blocks(blocks, section):
                 now = cur_tip(it['name'])
                 typ = (now['base'] + ' · ' if now and now.get('base') else '') + (it.get('label') or 'Unique')
                 extra = '<div class="uprev">%s</div>' % E(it['extra']) if it.get('extra') else ''
+                tg = it.get('tag', ('NEW', 't-new'))
+                tg = '<span class="tag %s">%s</span>' % (tg[1], E(tg[0])) if tg else ''
                 cards.append('<div class="ucard ent-s"><a class="icl" href="%s" target="_blank" rel="noopener" title="Open on poe2wiki">%s</a>'
-                             '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a><span class="tag t-new">NEW</span></h4>'
+                             '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a>%s</h4>'
                              '<div class="utype">%s</div>%s%s%s</div></div>'
-                             % (wiki(it['name']), icon(it['name'], 'unique', 'lg'), wiki(it['name']), E(it['name']),
+                             % (wiki(it['name']), icon(it['name'], 'unique', 'lg'), wiki(it['name']), E(it['name']), tg,
                                 E(typ), req_html(it['name']), extra, itip(it['name'])))
             out.append('<div class="ugrid">%s</div>' % ''.join(cards))
+        elif t == 'chips':
+            out.append('<ul class="chips">%s</ul>' % ''.join('<li class="ent-s">%s</li>' % E(x) for x in b['items']))
+        elif t == 'refs':
+            # current (1.0) versions of the gems a section talks about, for comparison with the planned changes
+            cards = []
+            for name in b['gems']:
+                g = GEMS.get(name) or {}
+                typ = (g.get('type') or 'Gem') + (' · ' + g['tags'] if g.get('tags') else '')
+                cards.append('<div class="ucard ent-s"><a class="icl" href="%s" target="_blank" rel="noopener" title="Open on poe2wiki">%s</a>'
+                             '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a><span class="tag t-cur">LIVE NOW</span></h4>'
+                             '<div class="utype">%s</div>%s</div></div>'
+                             % (wiki(name), icon(name, 'support' if 'Support' in typ else 'skill', 'lg'), wiki(name), E(name),
+                                E(typ), gem_details_one(name)))
+            out.append('<div class="refs-h">%s</div><div class="ugrid">%s</div>' % (E(b['title']), ''.join(cards)))
         elif t == 'bases':
             out.append(bases_table(b['cls'], b['rows']))
         elif t == 'ascnew':
@@ -634,8 +651,9 @@ def singular(cls):
     if not cls: return 'Unique'
     return SINGULAR.get(cls, cls[:-1] if cls.endswith('s') else cls)
 
+PAGE = model.get('page', 'patch')   # 'patch' (index.html) or 'working' (working-on.html)
 for s in model['sections']:
-    if s['title'].replace('**', '') != 'Unique Items':
+    if PAGE != 'patch' or s['title'].replace('**', '') != 'Unique Items':
         continue
     intro, new_g, chg_g, other = [], {}, {}, []
     for b in s['blocks']:
@@ -674,8 +692,8 @@ for s in model['sections']:
           'changed:', {g: sum(len(x) for x in v.values()) for g, v in chg_g.items()})
 
 # ------------------------------------------- new weapon base types section
-if BASES:
-    pos = next((i for i, s in enumerate(model['sections']) if s['title'].replace('**', '') == 'New Class: The Shadow'), None)
+if BASES and PAGE == 'patch':
+    pos =next((i for i, s in enumerate(model['sections']) if s['title'].replace('**', '') == 'New Class: The Shadow'), None)
     sec = {'title': 'New Weapon Base Types', 'blocks': [{'t': 'p', 'html':
            'Every base type of the weapon classes added in 1.0, sorted by the level you need to equip it, '
            'so you can plan weapon upgrades while levelling. Data: poe2db (official 1.0 item data). '
@@ -737,23 +755,54 @@ for s in model['sections']:
                          % (closed, subid, E(st), inner))
     nav.append('<div class="tg"><a class="ts" href="#%s">%s</a>%s</div>'
                % (sid, E(title), ''.join('<a class="tsub" href="#%s">%s</a>' % (i, E(t)) for i, t in navsubs)))
-    body.append('<section id="%s" class="sec"><h2 class="tg-h"><span>%s</span></h2><div class="sb">%s</div></section>'
-                % (sid, E(title), ''.join(parts)))
+    body.append('<section id="%s" class="sec%s"><h2 class="tg-h"><span>%s</span></h2><div class="sb">%s</div></section>'
+                % (sid, ' closed' if s.get('closed') else '', E(title), ''.join(parts)))
 
 title = model['title'].replace('**', '')
-m = re.match(r'Content Update ([\d.]+[a-z]?)\s*[—-]\s*(.*)', title)
-ver, sub_title = (m.group(1), m.group(2)) if m else (title, '')
 date = datetime.fromisoformat(model['date']).strftime('%d %B %Y').lstrip('0')
 intro = ''.join('<p>%s</p>' % deco(p) for p in model['intro'])
-total_lines = None
+if model.get('intro_img'):
+    try:
+        intro = '<img class="hero-img" src="%s" alt="">' % ext_image(model['intro_img']) + intro
+    except Exception as e:
+        print('  banner skipped', e)
+def stat(v, label, color=''):
+    return '<div class="stat"><b%s>%s</b><span>%s</span></div>' % (' style="color:%s"' % color if color else '', v, E(label))
+PAGES = [('index.html', 'Patch Notes', 'patch'), ('working-on.html', 'What GGG Is Working On', 'working')]
+pages = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if k == PAGE else '', E(l)) for h, l, k in PAGES)
 
+if PAGE == 'patch':
+    m = re.match(r'Content Update ([\d.]+[a-z]?)\s*[—-]\s*(.*)', title)
+    ver, sub_title = (m.group(1), m.group(2)) if m else (title, '')
+    fill = {
+        'TITLE': 'PoE2 %s Patch Notes — the readable edition' % E(ver), 'KICKER': 'Content Update', 'VER': E(ver),
+        'SUBTITLE': E(sub_title),
+        'STATS': stat(stats['new_skill'], 'New skills') + stat(stats['new_support'], 'New supports') +
+                 stat(stats['new_unique'], 'New uniques') + stat(stats['cards'], 'Changed things') +
+                 stat(stats['v_buff'], 'Buffed', '#8ef59b') + stat(stats['v_nerf'], 'Nerfed', '#ff9a8f'),
+        'LEGEND': '<b style="color:#52d466">▲ buff</b> · <b style="color:#ff5a4a">▼ nerf</b> · <b style="color:#8a949e">◆ balance</b> '
+                  '(rework, rename, unclear or mixed). The arrows are an unofficial at-a-glance read of each line, not GGG\'s wording. '
+                  'Notes about updating Standard-league items (Divine Orb / "existing items") are left out. '
+                  'Click any icon or name to open it on poe2wiki.',
+        'FILTERS': '<div class="vf" id="vf"><button data-f="" class="on">ALL</button><button data-f="buff">▲ BUFFS</button>'
+                   '<button data-f="nerf">▼ NERFS</button></div>',
+        'FOOTER': 'Unofficial re-layout of the official Path of Exile 2 patch notes (pathofexile2.com/community/post/683). '
+                  'Icons from poe2db.tw. Content © Grinding Gear Games. Icons marked with letters are new in this patch and had no public art yet.',
+    }
+else:
+    fill = {
+        'TITLE': 'PoE2 — What GGG Is Working On', 'KICKER': 'Developer Update', 'VER': 'Working On',
+        'SUBTITLE': E(title),
+        'STATS': ''.join(stat(v, l) for l, v in model['stats']),
+        'LEGEND': model['legend'], 'FILTERS': '', 'FOOTER': model['footer'],
+    }
+fill.update({'PAGES': pages, 'DATE': E(date), 'INTRO': intro, 'NAV': ''.join(nav), 'BODY': ''.join(body),
+             'UPDATED': datetime.now(timezone.utc).strftime('%d %b %Y, %H:%M UTC').lstrip('0')})
 tpl = open(os.path.join(os.path.dirname(__file__), 'template.html'), encoding='utf-8').read()
-page = (tpl.replace('{{VER}}', E(ver)).replace('{{SUBTITLE}}', E(sub_title)).replace('{{DATE}}', E(date))
-        .replace('{{INTRO}}', intro).replace('{{NAV}}', ''.join(nav)).replace('{{BODY}}', ''.join(body))
-        .replace('{{S_SKILL}}', str(stats['new_skill'])).replace('{{S_UNIQUE}}', str(stats['new_unique']))
-        .replace('{{S_SUPPORT}}', str(stats['new_support'])).replace('{{S_CARDS}}', str(stats['cards']))
-        .replace('{{S_BUFF}}', str(stats['v_buff'])).replace('{{S_NERF}}', str(stats['v_nerf']))
-        .replace('{{UPDATED}}', datetime.now(timezone.utc).strftime('%d %b %Y, %H:%M UTC').lstrip('0')))
+if PAGE != 'patch':
+    tpl = tpl.replace('<div class="ver">', '<div class="ver word">', 1)
+    tpl = tpl.replace('No changes match that search.', 'Nothing matches that search.')
+page = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: fill[m.group(1)], tpl)
 # Images used more than once are stored once; a small script fills the copies in on load
 # (before the page's main script, so search's saved copies of cards include them).
 import collections
