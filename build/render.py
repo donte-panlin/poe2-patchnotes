@@ -833,6 +833,11 @@ else:
         'STATS': ''.join(stat(v, l) for l, v in model['stats']),
         'LEGEND': model['legend'], 'FILTERS': '', 'FOOTER': model['footer'],
     }
+fill['BARLINK'] = ('<a class="pglink" href="working-on.html" title="Planned changes GGG announced (not live yet)">🛠 '
+                   '<span class="full">What GGG Is Working On</span><span class="short">Working On</span> ›</a>'
+                   if PAGE == 'patch' else
+                   '<a class="pglink" href="index.html" title="The official patch notes">📜 '
+                   '<span class="full">Patch Notes</span><span class="short">Patch Notes</span> ›</a>')
 fill.update({'PAGES': pages, 'DATE': E(date), 'INTRO': intro, 'NAV': ''.join(nav), 'BODY': ''.join(body),
              'UPDATED': datetime.now(timezone.utc).strftime('%d %b %Y, %H:%M UTC').lstrip('0')})
 tpl = open(os.path.join(os.path.dirname(__file__), 'template.html'), encoding='utf-8').read()
