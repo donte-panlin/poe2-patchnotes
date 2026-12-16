@@ -27,6 +27,9 @@ ALIASES = {
     'Ice Trap': ('Freezing Trap', 'Skill', None),
     'Poison Traps': ('Poison Trap', 'Skill', None),
     'Shrapnel': ('Shrapnel Trap', 'Skill', r'\s*\+'),
+    'Fire': ('Fire Trap', 'Skill', r'\s*\+\s*\w+ [Tt]rap'),           # "Fire + Concussive trap combo"
+    'Concussive trap': ('Concussive Trap', 'Skill', None),
+    'Poison trap': ('Poison Trap', 'Skill', None),
 }
 
 if sys.argv[2] == '--names':
@@ -137,7 +140,11 @@ def link_names(h, seen, mentioned):
         if said in ALIAS_AFTER and not ALIAS_AFTER[said].match(m.string, m.end()):
             return said
         name = ALIAS.get(said, said)
-        mentioned.setdefault(name, said if name != said else None)
+        # cards note GGG's wording only when the post never uses the real name
+        if name == said:
+            mentioned[name] = None
+        else:
+            mentioned.setdefault(name, said)
         ic = ''
         if name not in local and ICONS.get(name):
             ic = '<span class="ic sm %s"><img src="%s" alt=""></span>' % (ICONS[name]['shape'], ICONS[name]['uri'])
