@@ -215,6 +215,34 @@ for name, kind in names.items():
         print('  tooltip failed', name, ex)
 print('  unique tooltips fetched', tips)
 
+# 2c. uniques not on poe2db's unique list yet (e.g. ones GGG disabled at launch): read the tooltip from the
+# item's own page. Only for uniques new in 1.0 (no pre-1.0 record), so it can't be an older version.
+UOLD = jload(os.path.join(DATA, 'uniques_old.json'), {})
+page_tips = 0
+for name, kind in names.items():
+    e = entry(name)
+    if 'unique' not in kind.lower() or name in UOLD or e.get('tip_url') or ',' in name or len(name) > 40:
+        continue
+    if NOW - e.get('tip_page_ts', 0) < DAY:
+        continue
+    e['tip_page_ts'] = NOW
+    try:
+        v = get('https://poe2db.tw/us/' + urllib.parse.quote(slug(name))).decode('utf-8', 'replace')
+    except Exception:
+        continue
+    for m in re.finditer(r'<div class="newItemPopup UniquePopup', v):
+        end = v.find('<div class="itemboximage">', m.start())
+        t = parse_tip(v[m.start(): end if end > 0 else m.start() + 30000])
+        if norm(t['name']) == norm(name):
+            if not t['base']:
+                break   # a name-only placeholder: nothing published yet
+            if not t['implicits'] and not t['explicits']:
+                t['partial'] = True   # poe2db has the base item only, not this unique's modifiers
+            e['tip'], e['tip_from'] = t, 'page'
+            page_tips += 1
+            break
+print('  unique tooltips from item pages', page_tips)
+
 # ------------------- 2g. official gem tooltips (skills / supports), refreshed weekly
 def nkey_eq(a, b):
     return norm(a) == norm(b)
@@ -249,6 +277,11 @@ def parse_gem(h):
         quality = [t for t in (tip_text(d) for d in gdivs(part, 'qualityMod')) if t]
         if stats or quality:
             sections.append({'title': tip_text(title.group(1)) if title else '', 'stats': stats, 'quality': quality})
+    if not name and typ:
+        # skill-only pages (a skill granted by something else, e.g. Summon Raging Spirit): name + description only
+        name, typ = typ, None
+        return {'name': tip_text(name.group(1)), 'type': 'Skill', 'tags': '', 'meta': [],
+                'desc': ' '.join(tip_text(d) for d in gdivs(first, 'secDescrText')), 'sections': sections}
     return {'name': tip_text(name.group(1)) if name else '', 'type': tip_text(typ.group(1)) if typ else '',
             'tags': tags, 'meta': [p for p in props if p != tags],
             'desc': ' '.join(tip_text(d) for d in gdivs(first, 'secDescrText')), 'sections': sections}

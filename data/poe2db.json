@@ -771,6 +771,7 @@
 },
 "Ancestral Commander": {
 "req_ts": 1797404146.7606387,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Ancestral Crescendo": {
@@ -4981,6 +4982,7 @@
 },
 "Conqueror's Demand": {
 "req_ts": 1797404146.7606387,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Contagion": {
@@ -6061,6 +6063,34 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/DelayedReactionSupport.webp",
 "ts": 1796720192.3404129
 },
+"Demon Magus": {
+"gem": {
+"desc": "Summon a Reviving Demon Magus which casts socketed Spells.",
+"meta": [
+"Level: (1-20)",
+"Requires: Level (1-90)"
+],
+"name": "Demon Magus",
+"sections": [
+{
+"quality": [
+"Minions have (0-20)% more Maximum Life"
+],
+"stats": [
+"Cost of Spells cast by Minion are paid by you",
+"Spells cast by Minion cost 50% less",
+"Minion deals 15% more Damage per different socketed Skill"
+],
+"title": "Summon Demon Magus"
+}
+],
+"tags": "Companion, Persistent, Meta",
+"type": "Minion"
+},
+"gem_page_ts": 1797405180.457388,
+"src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/MeatShield.webp",
+"ts": 1797405180.457388
+},
 "Derange": {
 "color": "blue",
 "gem": {
@@ -6893,6 +6923,38 @@
 "req": "",
 "req_current": true,
 "req_ts": 1797226919.7339816,
+"tip": {
+"base": "Primordial Blade",
+"cls": "Two Hand Swords",
+"explicits": [
+"(150-200)% increased Physical Damage",
+"Gain 10% of Physical Damage as Extra Fire Damage per Ruby Socketed",
+"Gain 10% of Physical Damage as Extra Lightning Damage per Emerald Socketed",
+"Gain 10% of Physical Damage as Extra Cold Damage per Sapphire Socketed",
+"Gain 10% of Physical Damage as each Damage Types per Diamond Socketed",
+"(10-15)% increased Rarity of Items found",
+"15% increased Attack Speed",
+"+(5-10) to Level of all Sword Skill Gems",
+"+(10-15) to all Attributes",
+"Can only be wielded in the Main Hand"
+],
+"flavour": "\"You see in this blade an echo of the past: a time when my brothers and sisters still roamed. I see in it a radiant future: the shattering of glass, and my return to a world I have for so long only observed.\"",
+"implicits": [
+"Grants Skill: Level 20 Reflection",
+"Bejewelled"
+],
+"name": "Echo of Kalandra",
+"props": [
+"Quality: +20%",
+"Physical Damage: (192-230) to (357-428)",
+"Critical Hit Chance: 7%",
+"Attacks per Second: 1.4375",
+"Weapon Range: 1.6"
+],
+"req": "Level 90, 84 Str, 84 Dex"
+},
+"tip_from": "page",
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Echoing Strikes": {
@@ -7737,6 +7799,7 @@
 },
 "Ervig's Ruin": {
 "req_ts": 1797404146.7606387,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Escalating Totems": {
@@ -8408,6 +8471,32 @@
 "gem_ts": 1797404146.7606387,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/HuntressRemoteMineSpear.webp",
 "ts": 1796720192.3404129
+},
+"Extraction": {
+"gem": {
+"desc": "Supports Spells you cast yourself which cause Damaging Hits. Using Supported Spells will cause you to Sacrifice a portion of your Life on use, gaining extra Chaos damage in exchange.",
+"meta": [
+"Tier: 3 (Item Level 33)",
+"Category: Extraction",
+"Support Requirements: +5 Int"
+],
+"name": "Extraction",
+"sections": [
+{
+"quality": [],
+"stats": [
+"Supported Skills Gain 35% of Damage as extra Chaos Damage",
+"Supported Skills Sacrifice 10% of Life on use"
+],
+"title": ""
+}
+],
+"tags": "Spell, Chaos",
+"type": "Support"
+},
+"gem_page_ts": 1797405180.457388,
+"src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/FireballSkillStaff.webp",
+"ts": 1797405180.457388
 },
 "Eye of Winter": {
 "color": "blue",
@@ -10383,6 +10472,25 @@
 "req": "Level 10, 13 Str, 13 Dex",
 "req_current": false,
 "req_ts": 1796722045.2915716,
+"tip": {
+"base": "Sturdy Crossbow",
+"cls": "Ezomyte Crossbows",
+"explicits": [],
+"flavour": "\"Diplomacy is a civilised art,\" Gaius shouted. His Eternal legion readied their weapons, aiming at the gate. Ezomytes gathered above it, eyes wide. \"But to savages, we show no mercy!\"",
+"implicits": [],
+"name": "Gatecrasher",
+"partial": true,
+"props": [
+"Quality: +20%",
+"Physical Damage: 11-25",
+"Critical Hit Chance: 5%",
+"Attacks per Second: 1.45",
+"Reload Time: 0.75"
+],
+"req": "Level 10, 13 Str, 13 Dex"
+},
+"tip_from": "page",
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Gathering Storm": {
@@ -10789,6 +10897,29 @@
 "req_current": false,
 "req_ts": 1797404458.7061558,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/RodOfEnervation.webp",
+"tip": {
+"base": "Galvanic Wand",
+"cls": "Wands",
+"explicits": [
+"+2 to Level of all Spell Skills",
+"15% increased Cast Speed",
+"Minions have 50% reduced maximum Life",
+"Spells you cast remove 100% of your maximum Life from a nearby\nMinion to deal (40-60)% more Damage",
+"Trigger Raise Husk if a Minion is killed this way"
+],
+"flavour": "\"The dead deserve no rest. What foolishness to think they are better given to the sky, or burned upon the pyre. Why throw away what can still serve a purpose?\" - Saresh, Necromancer of Weeping Black",
+"implicits": [
+"Grants Skill: Mana Drain",
+"Grants Skill: Level 7 Raise Husk"
+],
+"name": "Grasp of Undeath",
+"props": [
+"Quality: +20%"
+],
+"req": "Level 25, 46 Int"
+},
+"tip_from": "page",
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404458.7061558
 },
 "Graveturn Bell": {
@@ -10796,6 +10927,7 @@
 "req_current": false,
 "req_ts": 1797226919.7339816,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/DeadRinger.webp",
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Greatwolf's Bane": {
@@ -11372,6 +11504,7 @@
 },
 "Hand of the Lords": {
 "req_ts": 1797404146.7606387,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Harmonic Remnants I": {
@@ -12811,6 +12944,7 @@
 "req_current": false,
 "req_ts": 1796722045.2915716,
 "src": "seed/2DItems/Infernoclasp",
+"tip_page_ts": 1797405363.2245321,
 "ts": 1796720192.3404129
 },
 "Infusion Inhibitor": {
@@ -17504,6 +17638,7 @@
 },
 "Reach of Night": {
 "req_ts": 1797404146.7606387,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Rearm I": {
@@ -18117,6 +18252,7 @@
 "req_current": false,
 "req_ts": 1796722045.2915716,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/RequiemChargeSkillCrossbow.webp",
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Resilient Shades I": {
@@ -20141,6 +20277,7 @@
 "req": "",
 "req_current": true,
 "req_ts": 1797226919.7339816,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Sin's Lament": {
@@ -22045,6 +22182,19 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/TemperedValourSupport.webp",
 "ts": 1797307334.2238138
 },
+"Summon Raging Spirit": {
+"gem": {
+"desc": "Summons a short-lived flaming skull that rushes at nearby enemies and attacks them rapidly. Enemies will not directly engage these spirits, and can pass through them.",
+"meta": [],
+"name": "Summon Raging Spirit",
+"sections": [],
+"tags": "",
+"type": "Skill"
+},
+"gem_page_ts": 1797405234.9608755,
+"src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/SummonElemental.webp",
+"ts": 1797405180.457388
+},
 "Sunder": {
 "color": "red",
 "gem": {
@@ -23111,6 +23261,7 @@
 },
 "The River": {
 "req_ts": 1797404146.7606387,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "The Sands of Time": {
@@ -25825,6 +25976,7 @@
 "req": "",
 "req_current": false,
 "req_ts": 1797226919.7339816,
+"tip_page_ts": 1797405363.2245321,
 "ts": 1797404146.7606387
 },
 "Zerphi's Serape": {

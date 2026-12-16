@@ -8,7 +8,7 @@ srcdir     : the patch build's work/src (gems.json, utips.json, icons.json) for 
 The newest post is the page. Older ones (if GGG posts more) follow as collapsed sections.
 Text is GGG's own; it is only split one sentence per line and known gem / unique names are linked.
 """
-import html, json, os, re, sys, urllib.parse
+import html, json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime
 
 posts = json.load(open(sys.argv[1], encoding='utf-8'))
@@ -17,6 +17,12 @@ def plain(n):
     if n.get('type') == 'text':
         return n['text']
     return ''.join(plain(x) for x in n.get('content') or [])
+
+# GGG's wording in these posts -> the gem's actual 1.0 name on poe2db (confirmed by hand, not guessed)
+ALIASES = {
+    'Multiple Traps': ('Multitrap', 'Support'),                    # "Multiple Traps Support Gem"
+    'Summon Raging Spirits': ('Summon Raging Spirit', 'Skill'),    # poe2db.tw/us/Summon_Raging_Spirit
+}
 
 if sys.argv[2] == '--names':
     # Names worth looking up on poe2db before rendering (enrich.py runs on them with the patch's own names):
@@ -34,8 +40,24 @@ if sys.argv[2] == '--names':
                         found[t] = 'Unique item'
             for m in re.finditer(r"\b((?:[A-Z][\w']*\s){1,4})Support Gem\b", plain(n)):
                 nm = m.group(1).strip()
-                if nm.split()[0] not in ('New', 'The', 'A', 'This'):
+                if nm.split()[0] not in ('New', 'The', 'A', 'This') and nm not in ALIASES:
                     found[nm] = 'Support'
+            for said, (real, kind) in ALIASES.items():
+                if re.search(r'(?<![\w\'])%s(?![\w\'])' % re.escape(said), plain(n)):
+                    found[real] = kind
+    # every gem poe2db lists that the posts name (so gems the patch notes never mention still get details)
+    text = ' '.join(plain(p['content']) for p in posts).replace(' ', ' ')
+    for pg, kind in (('Skill_Gems', 'Skill'), ('Support_Gems', 'Support'), ('Spirit_Gems', 'Skill')):
+        try:
+            req = urllib.request.Request('https://poe2db.tw/us/' + pg, headers={'User-Agent': 'Mozilla/5.0 (compatible; poe2-patchnotes-fan-page/1.0)'})
+            c = urllib.request.urlopen(req, timeout=60).read().decode('utf-8')
+        except Exception as e:
+            sys.stderr.write('gem list %s unavailable: %s\n' % (pg, e))
+            continue
+        for nm in set(re.findall(r'<a class="(?:gemitem|GemItem|gem_\w+)"[^>]*>([^<]+)</a>', c)):
+            nm = html.unescape(nm).strip()
+            if nm and re.search(r"(?<![\w'])%s(?![\w'])" % re.escape(nm), text):
+                found.setdefault(nm, kind)
     print(json.dumps(found, ensure_ascii=False))
     sys.exit(0)
 
@@ -64,7 +86,7 @@ def inline(nodes, br='<br>'):
     for n in nodes or []:
         t = n.get('type')
         if t == 'text':
-            s = E(n['text'].replace(' ', ' '))
+            s = html.escape(n['text'].replace(' ', ' '), quote=False)
             for m in n.get('marks') or []:
                 if m['type'] == 'italic': s = '<i>%s</i>' % s
                 elif m['type'] == 'bold': s = '<b>%s</b>' % s
@@ -82,10 +104,14 @@ def inline(nodes, br='<br>'):
 # ------------------------------------------------- name linking (exact names only)
 # Gem names from poe2db's 1.0 gem data, unique names from poe2db's 1.0 unique tooltips.
 # Matching is case-sensitive and whole-word, so "Fireballs" or "cyclone" never match.
-# Not linked: names that are part of a longer capitalised name ("Summon Raging Spirits"),
-# and words GGG also uses in a generic sense.
-AMBIGUOUS = {'Arc'}   # "fire out an Arc projectile" is not the Arc gem
-NAMES = sorted((set(GEMS) | set(UTIPS)) - AMBIGUOUS, key=len, reverse=True)
+# GGG's own wording (ALIASES) links to the real gem. Not linked: names that are part of a longer
+# capitalised name, and words GGG also uses in a generic sense.
+NOT_GEM = [  # exact phrasings where a gem's name means something else (group 1 = the word)
+    re.compile(r"\ban (Arc) projectile"),                          # a lightning projectile, not the Arc gem
+    re.compile(r"\bThe (Backstab) performed by the Shades"),       # the Shades' attack, not the Backstab gem
+]
+ALIAS = {said: real for said, (real, _k) in ALIASES.items() if real in GEMS}
+NAMES = sorted(set(GEMS) | set(UTIPS) | set(ALIAS), key=len, reverse=True)
 NAME_RE = re.compile(r"(?<![\w'])(" + '|'.join(re.escape(n) for n in NAMES) + r")(?![\w'])") if NAMES else None
 LEAD_OK = {'The', 'A', 'An', 'This', 'That', 'These', 'Those', 'Your', 'Our', 'Each', 'Every', 'And', 'But', 'With', 'New'}
 TAG_SPLIT = re.compile(r'(<[^>]+>)')
@@ -96,16 +122,20 @@ def link_names(h, seen, mentioned):
         return h
     local = set()
     def rep(m):
-        name = m.group(1)
+        said = m.group(1)
         prev = re.search(r"([A-Z][\w']*) $", m.string[:m.start()])
         if prev and prev.group(1) not in LEAD_OK:
-            return name   # part of a longer name
-        mentioned.setdefault(name, None)
+            return said   # part of a longer name
+        if any(x.start(1) == m.start() for r in NOT_GEM for x in r.finditer(m.string)):
+            return said
+        name = ALIAS.get(said, said)
+        mentioned.setdefault(name, said if name != said else None)
         ic = ''
         if name not in local and ICONS.get(name):
             ic = '<span class="ic sm %s"><img src="%s" alt=""></span>' % (ICONS[name]['shape'], ICONS[name]['uri'])
         local.add(name)
-        return '<a class="wl nm" href="%s" target="_blank" rel="noopener">%s%s</a>' % (wiki(name), ic, name)
+        tip = ' title="In game: %s"' % E(name) if name != said else ''
+        return '<a class="wl nm" href="%s" target="_blank" rel="noopener"%s>%s%s</a>' % (wiki(name), tip, ic, said)
     parts, inside_a = [], 0
     for p in TAG_SPLIT.split(h):
         if p.startswith('<'):
@@ -176,8 +206,8 @@ def refs(ctx):
     gems = [n for n in ctx['mentioned'] if n in GEMS]
     if not gems:
         return []
-    return [{'t': 'refs', 'gems': gems,
-             'title': 'Live now (1.0), before these changes: the gems mentioned above'}]
+    return [{'t': 'refs', 'gems': gems, 'said': {n: ctx['mentioned'][n] for n in gems if ctx['mentioned'][n]},
+             'title': 'Live now (1.0), before these changes: the skills and gems mentioned above'}]
 
 def split_post(p):
     """-> (intro nodes, [(heading text, [nodes])]) split on level-1 headings (level 2 if there are none)."""

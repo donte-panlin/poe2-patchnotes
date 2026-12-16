@@ -23,7 +23,8 @@ def on_text(h, fn):
 def deco(h):
     h = on_text(h, lambda t: PREV_RE.sub(lambda m: '<span class="prev">(' + m.group(1) + m.group(2) + ')</span>', t))
     h = on_text(h, lambda t: NUM_RE.sub(r'<span class="n">\1</span>', t))
-    return h.replace('Exile <span class="n">2</span>', 'Exile 2')  # the game's name isn't a value
+    # names aren't values: "Path of Exile 2", "PlayStation 5"
+    return re.sub(r'(Exile|Play[Ss]tation) <span class="n">(\d)</span>', r'\1 \2', h)
 
 # ------------------------------------------------------------- icons
 def initials(name):
@@ -139,6 +140,9 @@ def itip(name, lines=None, changed=False):
     now = cur_tip(name, lines)
     if not changed:
         inner = tip_box(now, '') if now else '<p class="tt-none">poe2db hasn\'t published this item\'s details yet. The page fills it in automatically once it does.</p>'
+        if now and now.get('partial'):
+            inner = ('<p class="tt-none">poe2db only has the base item so far, not this unique\'s modifiers. '
+                     'The page fills them in automatically once it does.</p>' + inner)
         return '<details class="itip"><summary>Item details</summary>%s</details>' % inner
     old = UOLD.get(name)
     a = tip_box(dict(old, name=name), 'Before 1.0', now, 'old') if old else '<div class="tt tt-none">No pre-1.0 record: poe2db had no entry for this item before 1.0 (it wasn\'t obtainable).</div>'
@@ -571,11 +575,13 @@ def render_blocks(blocks, section):
             for name in b['gems']:
                 g = GEMS.get(name) or {}
                 typ = (g.get('type') or 'Gem') + (' · ' + g['tags'] if g.get('tags') else '')
+                said = (b.get('said') or {}).get(name)
+                said = '<div class="uprev">Called "%s" in GGG\'s post</div>' % E(said) if said else ''
                 cards.append('<div class="ucard ent-s"><a class="icl" href="%s" target="_blank" rel="noopener" title="Open on poe2wiki">%s</a>'
                              '<div class="eb"><h4><a class="wl" href="%s" target="_blank" rel="noopener">%s</a><span class="tag t-cur">LIVE NOW</span></h4>'
-                             '<div class="utype">%s</div>%s</div></div>'
+                             '<div class="utype">%s</div>%s%s</div></div>'
                              % (wiki(name), icon(name, 'support' if 'Support' in typ else 'skill', 'lg'), wiki(name), E(name),
-                                E(typ), gem_details_one(name)))
+                                E(typ), said, gem_details_one(name)))
             out.append('<div class="refs-h">%s</div><div class="ugrid">%s</div>' % (E(b['title']), ''.join(cards)))
         elif t == 'bases':
             out.append(bases_table(b['cls'], b['rows']))
