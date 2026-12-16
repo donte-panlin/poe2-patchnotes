@@ -19,9 +19,14 @@ def plain(n):
     return ''.join(plain(x) for x in n.get('content') or [])
 
 # GGG's wording in these posts -> the gem's actual 1.0 name on poe2db (confirmed by hand, not guessed)
+# The optional third value is a pattern the following text must match (e.g. "Shrapnel" alone is also a
+# passive notable; GGG means Shrapnel Trap only in "Shrapnel + X Trap combo").
 ALIASES = {
-    'Multiple Traps': ('Multitrap', 'Support'),                    # "Multiple Traps Support Gem"
-    'Summon Raging Spirits': ('Summon Raging Spirit', 'Skill'),    # poe2db.tw/us/Summon_Raging_Spirit
+    'Multiple Traps': ('Multitrap', 'Support', None),                  # "Multiple Traps Support Gem"
+    'Summon Raging Spirits': ('Summon Raging Spirit', 'Skill', None),  # poe2db.tw/us/Summon_Raging_Spirit
+    'Ice Trap': ('Freezing Trap', 'Skill', None),
+    'Poison Traps': ('Poison Trap', 'Skill', None),
+    'Shrapnel': ('Shrapnel Trap', 'Skill', r'\s*\+'),
 }
 
 if sys.argv[2] == '--names':
@@ -42,8 +47,8 @@ if sys.argv[2] == '--names':
                 nm = m.group(1).strip()
                 if nm.split()[0] not in ('New', 'The', 'A', 'This') and nm not in ALIASES:
                     found[nm] = 'Support'
-            for said, (real, kind) in ALIASES.items():
-                if re.search(r'(?<![\w\'])%s(?![\w\'])' % re.escape(said), plain(n)):
+            for said, (real, kind, after) in ALIASES.items():
+                if re.search(r'(?<![\w\'])%s(?![\w\'])%s' % (re.escape(said), '(?=%s)' % after if after else ''), plain(n)):
                     found[real] = kind
     # every gem poe2db lists that the posts name (so gems the patch notes never mention still get details)
     text = ' '.join(plain(p['content']) for p in posts).replace(' ', ' ')
@@ -110,7 +115,8 @@ NOT_GEM = [  # exact phrasings where a gem's name means something else (group 1 
     re.compile(r"\ban (Arc) projectile"),                          # a lightning projectile, not the Arc gem
     re.compile(r"\bThe (Backstab) performed by the Shades"),       # the Shades' attack, not the Backstab gem
 ]
-ALIAS = {said: real for said, (real, _k) in ALIASES.items() if real in GEMS}
+ALIAS = {said: real for said, (real, _k, _a) in ALIASES.items() if real in GEMS}
+ALIAS_AFTER = {said: re.compile(a) for said, (_r, _k, a) in ALIASES.items() if a}
 NAMES = sorted(set(GEMS) | set(UTIPS) | set(ALIAS), key=len, reverse=True)
 NAME_RE = re.compile(r"(?<![\w'])(" + '|'.join(re.escape(n) for n in NAMES) + r")(?![\w'])") if NAMES else None
 LEAD_OK = {'The', 'A', 'An', 'This', 'That', 'These', 'Those', 'Your', 'Our', 'Each', 'Every', 'And', 'But', 'With', 'New'}
@@ -127,6 +133,8 @@ def link_names(h, seen, mentioned):
         if prev and prev.group(1) not in LEAD_OK:
             return said   # part of a longer name
         if any(x.start(1) == m.start() for r in NOT_GEM for x in r.finditer(m.string)):
+            return said
+        if said in ALIAS_AFTER and not ALIAS_AFTER[said].match(m.string, m.end()):
             return said
         name = ALIAS.get(said, said)
         mentioned.setdefault(name, said if name != said else None)

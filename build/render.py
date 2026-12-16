@@ -697,6 +697,37 @@ for s in model['sections']:
     print('uniques new:', {g: sum(len(x) for x in v.values()) for g, v in new_g.items()},
           'changed:', {g: sum(len(x) for x in v.values()) for g, v in chg_g.items()})
 
+# ------------- new classes: skill gems and base types get their own titles (not under the ascendancy trees)
+# Groups follow the gems' official tags (poe2db): a gem is only called a Sword / Trap skill if tagged so.
+CLASS_GEM_GROUP = {'The Duelist': ('Sword Skills', lambda g: 'Sword' in g.get('tags', '').split(', ')),
+                   'The Shadow': ('Trap Skills', lambda g: g.get('type') == 'Trap' or 'Trap' in g.get('tags', '').split(', '))}
+for s in model['sections'] if PAGE == 'patch' else []:
+    m = re.match(r'New Class: (.+)$', s['title'].replace('**', ''))
+    if not m or m.group(1) not in CLASS_GEM_GROUP:
+        continue
+    blocks = s['blocks']
+    last_tree = max((i for i, b in enumerate(blocks) if b['t'] in ('ascnew', 'imgs')), default=-1)
+    tail = blocks[last_tree + 1:]
+    news = [b for b in tail if b['t'] == 'new']
+    rest = [b for b in tail if b['t'] != 'new']
+    if not news:
+        continue
+    label, is_key = CLASS_GEM_GROUP[m.group(1)]
+    items = [it for b in news for it in b['items']]
+    key = [it for it in items if is_key(GEMS.get(it['name']) or {})]
+    other = [it for it in items if it not in key]
+    grps = [{'t': 'grp', 'title': label, 'count': len(key), 'blocks': [{'t': 'new', 'items': key}]}] if key else []
+    if other:
+        grps.append({'t': 'grp', 'title': 'Other Skills' if key else 'Skills', 'count': len(other),
+                     'blocks': [{'t': 'new', 'items': other}]})
+    subs = []
+    if rest:
+        subs.append({'title': 'New Base Types', 'blocks': rest + [{'t': 'p', 'html':
+                     'Every new base type, sorted by level, is in <a href="#new-weapon-base-types">New Weapon Base Types</a>.'}]})
+    subs.append({'title': 'New Skill Gems', 'blocks': grps})
+    s['blocks'], s['subs'] = blocks[:last_tree + 1], subs + s['subs']
+    print('class gems', m.group(1), {g['title']: g['count'] for g in grps})
+
 # ------------------------------------------- new weapon base types section
 if BASES and PAGE == 'patch':
     pos =next((i for i, s in enumerate(model['sections']) if s['title'].replace('**', '') == 'New Class: The Shadow'), None)

@@ -20034,6 +20034,35 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/BruteShockwaveTotem.webp",
 "ts": 1796720192.3404129
 },
+"Shrapnel Trap": {
+"gem": {
+"desc": "Throw a Trap that sprays shards of metal when Triggered, damaging and Impaling nearby enemies.",
+"meta": [
+"Level: (1-20)",
+"Cost: 0 Mana",
+"Cooldown Time: 3.00 s (4 Times)",
+"Requires: Level (1-90)",
+"Requires: Traps"
+],
+"name": "Shrapnel Trap",
+"sections": [
+{
+"quality": [],
+"stats": [
+"Impales (3-5) times on Hit",
+"150% more Impale Magnitude",
+"Explosion radius is 1.8 metres"
+],
+"title": "Shrapnel Trap"
+}
+],
+"tags": "Trigger, Trap, AoE, Hazard",
+"type": "Attack"
+},
+"gem_page_ts": 1797405715.0176136,
+"src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/IncreasedAreaOfEffectSupport.webp",
+"ts": 1797405715.0176136
+},
 "Shroud": {
 "color": null,
 "gem": {
