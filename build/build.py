@@ -102,28 +102,95 @@ else:
 wchanged = bool(wposts) and wdigest != state.get('wdigest')
 log('working-on posts:', [p['title'] for p in wposts or []])
 stale = time.time() - state.get('built', 0) > DAY
-def send_alert(text):
-    """Post text to Discord and/or Telegram, whichever is configured. Never fails the build."""
+BOT_NAME = 'Exile Watch'
+ALERT_STYLE = {  # source line, emoji, embed bar colour, button text
+    'patch': ('Path of Exile 2 · Patch notes', '📜', 0xC8AA6E, 'Open patch notes'),
+    'working': ('Grinding Gear Games · Working on', '🛠', 0x5B9BFF, 'Open Working On page'),
+    'info': ('Exile Watch', '📣', 0x99AAB5, 'Open the site'),
+}
+
+def doc_lines(node, out=None):
+    """Plain text of each paragraph / list item in a post body, in order."""
+    out = [] if out is None else out
+    if isinstance(node, dict):
+        if node.get('type') in ('paragraph', 'heading'):
+            t = ' '.join(''.join(c.get('text', '') for c in node.get('content') or [] if isinstance(c, dict)).split())
+            if t:
+                out.append(t)
+            return out
+        for c in node.get('content') or []:
+            doc_lines(c, out)
+    elif isinstance(node, list):
+        for c in node:
+            doc_lines(c, out)
+    return out
+
+def clip(s, n):
+    s = ' '.join(s.split())
+    return s if len(s) <= n else s[:n].rsplit(' ', 1)[0].rstrip(',.;:') + '…'
+
+def send_alert(kind, title, desc='', url='', fields=(), preview=()):
+    """Post an alert to Discord (embed card) and/or Telegram (formatted text). Never fails the build."""
+    import html
+    e = lambda s: html.escape(s, quote=False)
+    source, emoji, colour, button = ALERT_STYLE[kind]
     hook = os.environ.get('DISCORD_WEBHOOK_URL', '').strip()
     tg_token = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
     tg_chat = os.environ.get('TELEGRAM_CHAT_ID', '').strip()
-    targets = []
-    if hook:
-        targets.append(('Discord', hook, {'content': text}))
-    if tg_token and tg_chat:
-        targets.append(('Telegram', 'https://api.telegram.org/bot%s/sendMessage' % tg_token, {'chat_id': tg_chat, 'text': text}))
-    if not targets:
-        log('no alert channel configured')
+    preview = [clip(p, 150) for p in preview][:3]
     sent = 0
-    for label, url, payload in targets:
-        req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'),
+
+    def post(label, u, payload):
+        req = urllib.request.Request(u, data=json.dumps(payload).encode('utf-8'),
                                      headers={'Content-Type': 'application/json', 'User-Agent': UA})
+        urllib.request.urlopen(req, timeout=30)
+        log(label, 'notified')
+
+    if hook:
+        body = desc + ('\n\n' if desc and preview else '') + '\n'.join('> ' + p for p in preview)
+        embed = {'author': {'name': source}, 'title': '%s %s' % (emoji, title)[:256], 'color': colour,
+                 'footer': {'text': '%s · checked every 3 hours' % BOT_NAME},
+                 'timestamp': datetime.now(timezone.utc).isoformat()}
+        if url:
+            embed['url'] = url
+        if body:
+            embed['description'] = body[:4000]
+        if fields:
+            embed['fields'] = [{'name': k, 'value': str(v), 'inline': True} for k, v in fields]
+        payload = {'username': BOT_NAME, 'embeds': [embed]}
+        if url:
+            # link button; plain channel webhooks only accept it with ?with_components=true
+            btn = dict(payload, components=[{'type': 1, 'components': [{'type': 2, 'style': 5, 'label': button, 'url': url}]}])
+            try:
+                post('Discord', hook + ('&' if '?' in hook else '?') + 'with_components=true', btn)
+                sent += 1
+                hook = None
+            except Exception as ex:
+                log('Discord button not accepted, sending the card without it:', ex)
+        if hook:
+            try:
+                post('Discord', hook, payload)
+                sent += 1
+            except Exception as ex:
+                log('Discord notification failed:', ex)
+
+    if tg_token and tg_chat:
+        lines = ['%s <b>%s</b>' % (emoji, e(title)), '<i>%s</i>' % e(source)]
+        if desc:
+            lines += ['', e(desc)]
+        lines += ['• %s: <b>%s</b>' % (e(k), e(str(v))) for k, v in fields]
+        if preview:
+            lines += ['', '<blockquote>%s</blockquote>' % '\n'.join(e(p) for p in preview)]
+        if url:
+            lines += ['', '<a href="%s">➜ %s</a>' % (e(url), e(button))]
         try:
-            urllib.request.urlopen(req, timeout=30)
-            log(label, 'notified')
+            post('Telegram', 'https://api.telegram.org/bot%s/sendMessage' % tg_token,
+                 {'chat_id': tg_chat, 'text': '\n'.join(lines), 'parse_mode': 'HTML', 'disable_web_page_preview': True})
             sent += 1
-        except Exception as e:
-            log(label, 'notification failed:', e)
+        except Exception as ex:
+            log('Telegram notification failed:', ex)
+    if not (os.environ.get('DISCORD_WEBHOOK_URL', '').strip() or (tg_token and tg_chat)):
+        log('no alert channel configured')
     return sent
 
 def site_url():
@@ -131,7 +198,8 @@ def site_url():
     return os.environ.get('SITE_URL') or ('https://%s.github.io/%s/' % tuple(repo.split('/')) if '/' in repo else '')
 
 if os.environ.get('TEST_ALERT'):
-    send_alert('✅ Test alert from the PoE2 patch notes page. Real alerts arrive when GGG edits the notes or posts a hotfix.\n' + site_url())
+    send_alert('patch', 'Test alert', 'Alerts are working. Real ones arrive when GGG edits the patch notes or posts a hotfix.',
+               site_url(), [('Latest post', main['title'])], doc_lines((hotfixes or [main])[0]['content'])[:2])
 
 # One-off announcements: put text in data/announce.txt and push. It is sent once (state remembers it).
 ann_p = os.path.join(DATA, 'announce.txt')
@@ -139,15 +207,20 @@ if os.path.exists(ann_p):
     ann = open(ann_p, encoding='utf-8').read().strip()
     ah = hashlib.sha1(ann.encode('utf-8')).hexdigest()
     if ann and ah != state.get('announced'):
-        if send_alert(ann):
+        first, _, rest = ann.partition('\n')
+        if send_alert('info', first.strip(), rest.strip(), site_url()):
             state['announced'] = ah
             json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 
-if not (changed or wchanged or stale or FORCE):
+# Database pages: poe2db data is refreshed once a day, and whenever the patch notes change. Each refresh gets
+# about 30 minutes (DB_BUDGET); what doesn't fit keeps its data and is refreshed first the next time.
+db_due = time.time() - state.get('db_built', 0) > DAY or (changed and 'digest' in state)
+
+if not (changed or wchanged or stale or db_due or FORCE):
     log('No change since the last build; nothing to do.')
     sys.exit(0)
 log('rebuilding:', 'patch notes changed' if changed else 'working-on post changed' if wchanged else
-    'daily refresh' if stale else 'forced')
+    'daily refresh' if stale else 'database refresh' if db_due else 'forced')
 
 # ----------------------------------------------------------- 2. build page
 shutil.rmtree(WORK, ignore_errors=True)
@@ -191,10 +264,23 @@ if wposts:
     run('render.py', os.path.join(SRC, 'working_model.json'), os.path.join(SRC, 'icons.json'),
         os.path.join(WORK, 'raw'), os.path.join(DOCS, 'working-on.html'))
 
+# Database pages (database.py pulls from poe2db; dbpages.py only renders what is in data/)
+if db_due:
+    state['db_built'] = time.time()   # also on failure: try again tomorrow, not every 3 hours
+    try:
+        subprocess.run([sys.executable, os.path.join(B, 'database.py')], check=True, timeout=45 * 60,
+                       env=dict(os.environ, DB_BUDGET=os.environ.get('DB_BUDGET', '1800')))
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+        log('database refresh failed; keeping the data we have:', e)
+try:
+    run('dbpages.py')
+except subprocess.CalledProcessError as e:
+    log('database pages not rebuilt:', e)
+
 # ------------------------------------------------- 3. what changed + Discord
 line_keys = sorted({vkey(x) for x in lines})
 old_keys = set(state.get('lines', []))
-new_count = len([k for k in line_keys if k not in old_keys]) if old_keys else 0
+new_count = len([k for k in line_keys if k not in old_keys]) if old_keys else None  # None: nothing to compare with
 first_build = 'digest' not in state
 first_working = 'wdigest' not in state
 state.update(digest=digest, built=time.time(), lines=line_keys, title=main['title'],
@@ -206,15 +292,29 @@ json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 if wchanged and not first_working:
     seen = state.get('working_seen', [])
     new_post = wposts[0]['id'] not in seen
-    send_alert('🛠 GGG %s: %s\n%sworking-on.html' % ('posted' if new_post else 'updated', wposts[0]['title'], site_url()))
+    wp = wposts[0]
+    send_alert('working', wp['title'],
+               'GGG posted a new update.' if new_post else 'GGG edited this post.',
+               site_url() + 'working-on.html',
+               [('Status', 'New post' if new_post else 'Updated'),
+                ('Posted', datetime.fromisoformat(wp['createTime']).strftime('%d %b %Y').lstrip('0'))],
+               doc_lines(wp.get('content'))[:2])
 if wposts:
     state['working_seen'] = [p['id'] for p in wposts]
     json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 
 if changed and not first_build:
     new_fix = hotfixes and hotfixes[0]['title'] not in state.get('notified', [])
-    what = ('new hotfix: %s' % hotfixes[0]['title']) if new_fix else 'patch notes edited'
-    send_alert('📜 PoE2 patch notes updated (%s): %d new or changed lines.\n%s' % (what, new_count, site_url()))
+    if new_fix:
+        title, desc = 'New hotfix: %s' % hotfixes[0]['title'], 'GGG added %s to the patch notes.' % hotfixes[0]['title']
+        preview = doc_lines(hotfixes[0]['content'])
+        preview = [p for p in preview if p.strip().lower() != hotfixes[0]['title'].strip().lower()][:3]
+    else:
+        title, desc, preview = 'Patch notes edited', 'GGG edited %s.' % (hotfixes[0]['title'] if hotfixes else main['title']), []
+    fields = [] if new_count is None else [('New or changed lines', new_count)]
+    if hotfixes:
+        fields.append(('Hotfixes so far', len(hotfixes)))
+    send_alert('patch', title, desc, site_url(), fields, preview)
     state['notified'] = [h['title'] for h in hotfixes]
     json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 log('done')

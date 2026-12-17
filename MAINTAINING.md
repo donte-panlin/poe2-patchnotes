@@ -38,6 +38,11 @@ On the **Actions** tab, open **Update patch notes page** and click **Run workflo
 - `data/` holds caches committed by the workflow: icons, item slots, requirements, and buff/nerf tags (keyed by the line's text, so they survive edits elsewhere in the post). Thanks to these, each run only asks poe2db about names it hasn't resolved yet.
 - The output is `docs/index.html`: one self-contained file, which also works offline if you download it.
 - `build/working.py` builds `docs/working-on.html` from GGG's news posts titled "What We Are Working On" (newest is the page, older ones become collapsed sections). A new or edited post triggers a rebuild and an alert.
+- **Database** (the gold button on the right of the page tabs): three pages, `docs/database.html` (Base Items), `docs/database-gems.html` and `docs/database-ascendancies.html`.
+  - `build/database.py` pulls the data from poe2db into `data/db_bases.json`, `data/db_gems.json` and `data/db_ascendancies.json`. The build runs it once a day, and whenever the patch notes change, with about 30 minutes per run (`DB_BUDGET`): base items are read in full, and the gem tooltips and ascendancy trees that are oldest are refreshed first, so a few runs refresh them all. If poe2db can't be reached, the old data stays. A full local pull takes a few hours: `python build/database.py`.
+  - `build/dbpages.py` renders the three pages from that data on every rebuild.
+  - Each base's own poe2db page is read once and kept in `data/db_cache.json` (game path, tags, drop level). That's how bases that aren't normal drops are left out: tagged `not_for_sale`, a game path ending in `Unique<n>` (only the base of one unique), or `Verisium` (Runeforged / Runemastered).
+  - To refresh by hand: `python build/database.py` (or just `bases`, `gems` or `asc`), then `python build/dbpages.py`.
 
 ## Good to know
 - **Ascendancy trees.** The interactive trees (Knight, Master at Arms, Assassin, Infiltrator) come from poe2db's official 1.0 data: tree art, node positions, icons, tooltips and granted skills. They're stored in `data/ascendancies.json` and are **not** refreshed by the 3-hourly build. If GGG changes an ascendancy, or a new one arrives, re-pull it on your PC and push:

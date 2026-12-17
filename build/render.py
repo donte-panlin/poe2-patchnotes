@@ -352,12 +352,15 @@ def asc_tree_html(name):
                      % (i, ic, E(n['name']), badge, req, lines_html(n['stats']), opts, flav, sks, kws))
     small = ('<div class="asmall"><div class="asmall-h">Small passives</div><div class="achips">%s</div></div>' % ''.join(chips)
              if chips else '')
-    return ('<div class="asctree" id="%s"><div class="ath"><span class="ath-new">NEW ASCENDANCY · %s</span><h3>The %s</h3>'
+    db = PAGE.startswith('db-')
+    return ('<div class="asctree" id="%s"><div class="ath"><span class="ath-new">%s · %s</span><h3>The %s</h3>'
             '<span class="ath-hint">Hover a passive to see where it sits on the tree (tap on mobile). '
-            'Paths start at the ◆ marker. Official 1.0 data via poe2db.</span></div>'
+            'Paths start at the ◆ marker. %s</span></div>'
             '<div class="atg"><div class="tcol"><div class="tbox">%s<div class="tlabel"></div></div></div>'
             '<div class="acards">%s%s</div></div></div>'
-            % (tid, E(CLASS_OF.get(name, '')), E(name), asc_svg(a, tid), ''.join(cards), small))
+            % (tid, 'ASCENDANCY' if db else 'NEW ASCENDANCY', E(a.get('cls') or CLASS_OF.get(name, '')), E(name),
+               'Current game data via poe2db.' if db else 'Official 1.0 data via poe2db.',
+               asc_svg(a, tid), ''.join(cards), small))
 
 def asc_portrait(title):
     key = ASC_KEY.get(title, title)
@@ -477,6 +480,85 @@ def bases_table(cls, rows):
             % ('' if is_trap else '<th>Range</th><th title="Average damage x attacks per second, before any modifiers or quality">Base DPS</th>'))
     return '<div class="btab-wrap"><table class="btab"><thead>%s</thead><tbody>%s</tbody></table></div>' % (head, ''.join(out))
 
+# ------------------------------------------------------------ database pages
+DMG_KEYS = ('Physical Damage', 'Fire Damage', 'Cold Damage', 'Lightning Damage', 'Chaos Damage')
+COL_LABEL = {'Critical Hit Chance': 'Crit', 'Attacks per Second': 'APS', 'Weapon Range': 'Range',
+             'Evasion Rating': 'Evasion', 'Base Movement Speed': 'Move Speed', 'Chance to Block': 'Block'}
+
+def db_table(cls, rows):
+    """Every base of one item class: a column per property poe2db shows for that class, sorted by drop level."""
+    keys = []
+    for b in rows:
+        for p in b['props']:
+            if ':' in p:
+                k = p.split(':', 1)[0].strip()
+                if k not in keys:
+                    keys.append(k)
+    dmg = [k for k in keys if k in DMG_KEYS]
+    cols = [k for k in keys if k not in DMG_KEYS]
+    dps_on = bool(dmg) and 'Attacks per Second' in keys and cls != 'Traps'
+    seen, out = set(), []
+    for b in rows:
+        key = json.dumps([b['name'], b['props'], b['implicits'], b['req']], sort_keys=True)
+        if key in seen:
+            continue
+        seen.add(key)
+        p = {k.strip(): v.strip() for k, v in (x.split(':', 1) for x in b['props'] if ':' in x)}
+        loose = [x for x in b['props'] if ':' not in x]
+        cells = []
+        if dmg:
+            cells.append('<td>%s</td>' % ('<br>'.join('<span class="dm-%s">%s</span> %s' % (
+                E(k.split()[0].lower()), E(p[k]), E(k.replace(' Damage', ''))) for k in dmg if k in p) or '<span class="dim">-</span>'))
+        for k in cols:
+            cells.append('<td>%s</td>' % (deco(E(p[k])) if k in p else '<span class="dim">-</span>'))
+        if dps_on:
+            dps = ''
+            try:
+                avg = sum((float(a) + float(c)) / 2 for k in dmg if k in p for a, c in [p[k].split('-')])
+                dps = '%.1f' % (avg * float(p['Attacks per Second']))
+            except (ValueError, KeyError):
+                dps = ''
+            cells.append('<td class="b-dps">%s</td>' % dps)
+        imp = '<br>'.join(deco(E(x)).replace('\n', '<br>') for x in b['implicits']) or '<span class="dim">-</span>'
+        extra = ''.join('<div class="b-x">%s</div>' % deco(E(x)) for x in loose)
+        lv = b['drop'] if b.get('drop') is not None else (b.get('level') or 1)
+        out.append('<tr class="ent-s"><td class="b-lv">%d</td><td class="b-n"><img src="%s" alt="" loading="lazy">'
+                   '<a class="wl" href="%s" target="_blank" rel="noopener">%s</a>%s</td>%s<td>%s</td><td>%s</td></tr>'
+                   % (lv, b['icon'], wiki(b['name']), E(b['name']), extra, ''.join(cells),
+                      req_line(b['req']) if b['req'] else '<span class="dim">None</span>', imp))
+    head = ('<tr><th title="Drop level: the item level this base starts dropping at (poe2db)">Lv</th><th>Base type</th>%s%s%s'
+            '<th>Requires</th><th>Implicit</th></tr>'
+            % ('<th>Damage</th>' if dmg else '', ''.join('<th title="%s">%s</th>' % (E(k), E(COL_LABEL.get(k, k))) for k in cols),
+               '<th title="Average damage x attacks per second, before any modifiers, runes or quality">Base DPS</th>' if dps_on else ''))
+    return '<div class="btab-wrap"><table class="btab"><thead>%s</thead><tbody>%s</tbody></table></div>' % (head, ''.join(out))
+
+GEM_ATTR = (('Str', 'a-str'), ('Dex', 'a-dex'), ('Int', 'a-int'))
+
+def db_gem(g):
+    """One gem: a compact row (icon, name, type, tags, tier) that opens into its full official tooltip."""
+    t = g.get('tip') or {}
+    meta = t.get('meta', [])
+    tier = next((re.match(r'Tier: (\d+)', m).group(1) for m in meta if re.match(r'Tier: \d+', m)), '')
+    req = ' '.join(m for m in meta if m.startswith(('Requires', 'Support Requirements')))
+    attrs = ''.join('<i class="ga %s">%s</i>' % (c, a) for a, c in GEM_ATTR if re.search(r'\b%s\b' % a, req))
+    secs = ''
+    many = len([s for s in t.get('sections', []) if s['stats'] or s.get('props')]) > 1
+    for s in t.get('sections', []):
+        head = '<div class="sk-sec">%s</div>' % E(s['title']) if many and s['title'] else ''
+        props = ''.join('<div>%s</div>' % deco(E(x)) for x in s.get('props', []))
+        props = '<div class="sk-meta">%s</div>' % props if props else ''
+        qual = ('<div class="sk-q">Additional effects from quality:</div><ul class="bl">%s</ul>' % lines_html(s['quality'])
+                if s['quality'] else '')
+        secs += head + props + ('<ul class="bl">%s</ul>' % lines_html(s['stats']) if s['stats'] else '') + qual
+    body = ('<div class="sk-meta">%s</div>%s%s' % (''.join('<div>%s</div>' % deco(E(m)) for m in meta),
+            '<p class="sk-desc">%s</p>' % deco(E(t['desc'])) if t.get('desc') else '', secs)) if t else \
+           '<p class="uprev">poe2db has no tooltip for this gem yet.</p>'
+    return ('<details class="gem ent-s"><summary><img src="%s" alt="" loading="lazy"><span class="gm">'
+            '<b>%s</b><span class="gt">%s%s</span></span><span class="gr">%s%s</span></summary>'
+            '<div class="gin"><a class="wl" href="%s" target="_blank" rel="noopener">Open %s on poe2wiki ↗</a>%s</div></details>'
+            % (g.get('icon') or '', E(g['name']), E(t.get('type') or ''), (' · ' + E(t['tags'])) if t.get('tags') else '',
+               attrs, '<i class="gtier">T%s</i>' % tier if tier else '', wiki(g['name']), E(g['name']), body))
+
 def render_blocks(blocks, section):
     out = []
     for b in blocks:
@@ -585,6 +667,10 @@ def render_blocks(blocks, section):
             out.append('<div class="refs-h">%s</div><div class="ugrid">%s</div>' % (E(b['title']), ''.join(cards)))
         elif t == 'bases':
             out.append(bases_table(b['cls'], b['rows']))
+        elif t == 'dbbases':
+            out.append(db_table(b['cls'], b['rows']))
+        elif t == 'dbgems':
+            out.append('<div class="gems">%s</div>' % ''.join(db_gem(g) for g in b['gems']))
         elif t == 'ascnew':
             out.append(asc_tree_html(b['name']))
         elif t == 'spoiler':
@@ -808,7 +894,15 @@ if model.get('intro_img'):
 def stat(v, label, color=''):
     return '<div class="stat"><b%s>%s</b><span>%s</span></div>' % (' style="color:%s"' % color if color else '', v, E(label))
 PAGES = [('index.html', 'Patch Notes', 'patch'), ('working-on.html', 'What GGG Is Working On', 'working')]
+DBTABS = [('database.html', 'Base Items', 'db-bases'), ('database-gems.html', 'Gems', 'db-gems'),
+          ('database-ascendancies.html', 'Ascendancies', 'db-asc')]
+DB = PAGE.startswith('db-')
 pages = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if k == PAGE else '', E(l)) for h, l, k in PAGES)
+# the Database sits apart, on the right; on its own pages its tabs (Base Items / Gems / Ascendancies) show below
+pages += '<span class="pg-sp"></span><a class="pgdb%s" href="database.html">🗄 Database</a>' % (' on' if DB else '')
+if DB:
+    pages += '<div class="dbtabs">%s</div>' % ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if k == PAGE else '', E(l))
+                                                      for h, l, k in DBTABS)
 
 if PAGE == 'patch':
     m = re.match(r'Content Update ([\d.]+[a-z]?)\s*[—-]\s*(.*)', title)
@@ -828,6 +922,13 @@ if PAGE == 'patch':
         'FOOTER': 'Unofficial re-layout of the official Path of Exile 2 patch notes (pathofexile2.com/community/post/683). '
                   'Icons from poe2db.tw. Content © Grinding Gear Games. Icons marked with letters are new in this patch and had no public art yet.',
     }
+elif DB:
+    fill = {
+        'TITLE': 'PoE2 Database — %s' % E(title), 'KICKER': 'Database', 'VER': E(title),
+        'SUBTITLE': E(model.get('subtitle', '')),
+        'STATS': ''.join(stat(v, l) for l, v in model['stats']),
+        'LEGEND': model['legend'], 'FILTERS': '', 'FOOTER': model['footer'],
+    }
 else:
     fill = {
         'TITLE': 'PoE2 — What GGG Is Working On', 'KICKER': 'Developer Update', 'VER': 'Working On',
@@ -846,6 +947,9 @@ tpl = open(os.path.join(os.path.dirname(__file__), 'template.html'), encoding='u
 if PAGE != 'patch':
     tpl = tpl.replace('<div class="ver">', '<div class="ver word">', 1)
     tpl = tpl.replace('No changes match that search.', 'Nothing matches that search.')
+if DB:
+    tpl = tpl.replace('placeholder="Search skill, item, keyword…"', 'placeholder="%s"' % E(model.get('search', 'Search…')), 1)
+    tpl = tpl.replace('page rebuilt', 'data from poe2db · page rebuilt', 1)
 page = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: fill[m.group(1)], tpl)
 # Images used more than once are stored once; a small script fills the copies in on load
 # (before the page's main script, so search's saved copies of cards include them).
