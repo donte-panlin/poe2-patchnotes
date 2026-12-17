@@ -1,6 +1,6 @@
 # PoE2 patch notes: the readable edition
 
-### 👉 **[krezrog.github.io/poe2-patchnotes](https://krezrog.github.io/poe2-patchnotes/)**
+### 👉 **[donte-panlin.github.io/poe2-patchnotes](https://donte-panlin.github.io/poe2-patchnotes/)**
 
 The official Path of Exile 2 patch notes, reorganised Dota 2-style:
 - skill and item icons
@@ -10,7 +10,7 @@ The official Path of Exile 2 patch notes, reorganised Dota 2-style:
 - search and a Buffs/Nerfs filter
 - hotfixes shown at the top
 
-A second page, **[What GGG Is Working On](https://krezrog.github.io/poe2-patchnotes/working-on.html)**, shows GGG's "What We Are Working On" news posts the same way: planned changes that aren't live yet, with the current version of each gem they mention.
+A second page, **[What GGG Is Working On](https://donte-panlin.github.io/poe2-patchnotes/working-on.html)**, shows GGG's "What We Are Working On" news posts the same way: planned changes that aren't live yet, with the current version of each gem they mention.
 
 Both pages check the official site every 3 hours and update themselves.
 

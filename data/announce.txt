@@ -1,0 +1,3 @@
+🔗 The PoE2 patch notes page has a new link (the old krezrog one no longer works):
+📜 Patch Notes: https://donte-panlin.github.io/poe2-patchnotes/
+🛠 What GGG Is Working On: https://donte-panlin.github.io/poe2-patchnotes/working-on.html

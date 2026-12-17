@@ -114,14 +114,17 @@ def send_alert(text):
         targets.append(('Telegram', 'https://api.telegram.org/bot%s/sendMessage' % tg_token, {'chat_id': tg_chat, 'text': text}))
     if not targets:
         log('no alert channel configured')
+    sent = 0
     for label, url, payload in targets:
         req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'),
                                      headers={'Content-Type': 'application/json', 'User-Agent': UA})
         try:
             urllib.request.urlopen(req, timeout=30)
             log(label, 'notified')
+            sent += 1
         except Exception as e:
             log(label, 'notification failed:', e)
+    return sent
 
 def site_url():
     repo = os.environ.get('GITHUB_REPOSITORY', '')
@@ -129,6 +132,16 @@ def site_url():
 
 if os.environ.get('TEST_ALERT'):
     send_alert('✅ Test alert from the PoE2 patch notes page. Real alerts arrive when GGG edits the notes or posts a hotfix.\n' + site_url())
+
+# One-off announcements: put text in data/announce.txt and push. It is sent once (state remembers it).
+ann_p = os.path.join(DATA, 'announce.txt')
+if os.path.exists(ann_p):
+    ann = open(ann_p, encoding='utf-8').read().strip()
+    ah = hashlib.sha1(ann.encode('utf-8')).hexdigest()
+    if ann and ah != state.get('announced'):
+        if send_alert(ann):
+            state['announced'] = ah
+            json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 
 if not (changed or wchanged or stale or FORCE):
     log('No change since the last build; nothing to do.')

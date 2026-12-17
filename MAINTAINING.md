@@ -22,6 +22,9 @@ There's no free way to post to a WhatsApp group automatically. The official What
 ### Test it
 On the **Actions** tab, open **Update patch notes page → Run workflow**, tick **Send a test message to Discord/Telegram** and run it. A "✅ Test alert" message should arrive within a minute or two. If it doesn't, open the run and read the **Build page** step: it says which channel failed. Real alerts are sent only when the notes have actually changed.
 
+### One-off announcement
+Write the message in `data/announce.txt` and push. The next workflow run posts it to Discord/Telegram once. Changing the text sends the new text once.
+
 ## Optional: automatic buff/nerf arrows for new lines
 Without this, new or changed lines show up without arrows. You can ask Claude to tag them, or leave them as they are.
 To tag them automatically, create an API key at https://platform.claude.com and add it as the repository secret `ANTHROPIC_API_KEY`. Only lines never seen before are sent, so a typical hotfix costs a few cents. Set a monthly spend limit in the Console if you want a hard cap.
