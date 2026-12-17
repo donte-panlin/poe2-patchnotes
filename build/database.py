@@ -27,10 +27,22 @@ BASE = 'https://poe2db.tw/us/'
 UA = 'Mozilla/5.0 (compatible; poe2-patchnotes-fan-page/1.0)'
 NOW = time.time()
 DAY = 86400
-# DB_BUDGET (seconds): once it is used up, gem tooltips and ascendancy trees that already have data keep it
-# (the oldest are refreshed first, so a few runs refresh them all). Unset = no limit.
+# DB_SINCE (unix time): data read before it is out of date (the build sets it to when the patch notes last
+# changed). Unset = a manual run: everything is read again (gem tooltips younger than 6 days are kept).
+# DB_BUDGET (seconds): once it is used up, entries that already have data keep it, and the script exits
+# with code 3 so the build knows to carry on next time. Unset = no limit.
+SINCE = float(os.environ.get('DB_SINCE') or 0)
 DEADLINE = NOW + float(os.environ.get('DB_BUDGET') or 'inf')
-out_of_time = lambda: time.time() > DEADLINE
+INCOMPLETE = []
+def out_of_time():
+    if time.time() > DEADLINE:
+        INCOMPLETE.append(1)
+        return True
+    return False
+def stale(ts, default_age=None):
+    if SINCE:
+        return ts < SINCE
+    return default_age is None or NOW - ts >= default_age
 
 # poe2db's own order on its Items page
 CLASSES = ['Claws', 'Daggers', 'Wands', 'One_Hand_Swords', 'One_Hand_Axes', 'One_Hand_Maces', 'Sceptres', 'Spears', 'Flails',
@@ -122,11 +134,19 @@ def jsave(name, obj, **kw):
 
 # ------------------------------------------------------------------ base items
 def item_facts(href, cache):
-    """Game path, tags and drop level from the base's own poe2db page (cached: these never change)."""
+    """Game path, tags and drop level from the base's own poe2db page (cached; read again after a game update)."""
     c = cache.get(href)
-    if c and 'drop' in c:
+    if c and 'drop' in c and not stale(c.get('ts', 0), float('inf')):
         return c
-    v = page(href)
+    if c and 'drop' in c and out_of_time():
+        return c
+    try:
+        v = page(href)
+    except Exception as e:
+        if c and 'drop' in c:
+            print('!! could not re-read', href, e)
+            return c
+        raise
     t = re.sub(r'<script.*?</script>', '', v, flags=re.S)
     t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
     tags = re.search(r'\bTags ([a-z0-9_, ]+?)(?: Icon | [A-Z])', t)
@@ -286,7 +306,7 @@ def scrape_gems():
     order = sorted(gems, key=lambda h: (old_by.get(h) or {}).get('ts', 0) if (old_by.get(h) or {}).get('tip') else -1)
     for href in order:
         g, o = gems[href], old_by.get(href)
-        if o and o.get('hover') == g['hover'] and o.get('tip') and (NOW - o.get('ts', 0) < 6 * DAY or out_of_time()):
+        if o and o.get('hover') == g['hover'] and o.get('tip') and (not stale(o.get('ts', 0), 6 * DAY) or out_of_time()):
             g.update(tip=o['tip'], ts=o['ts'], icon=o['icon'])
             continue
         url = g['hover'] if g['hover'].startswith('http') else BASE + 'hover' + g['hover']
@@ -345,7 +365,7 @@ def scrape_asc():
     todo = [(c, n) for c in classes for n in c['asc']]
     todo.sort(key=lambda cn: old.get(cn[1], {}).get('ts', 0) if cn[1] in old else -1)   # new, then oldest
     for c, n in todo:
-        if n in old and out_of_time():
+        if n in old and (not stale(old[n].get('ts', 0)) or out_of_time()):
             out[n] = dict(old[n], cls=c['class'])
             continue
         print('ascendancy', c['class'], '/', n, flush=True)
@@ -369,3 +389,6 @@ if __name__ == '__main__':
         scrape_gems()
     if 'asc' in what:
         scrape_asc()
+    if INCOMPLETE:
+        print('ran out of time: the rest is read on the next run')
+        sys.exit(3)

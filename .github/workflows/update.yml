@@ -29,7 +29,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75        # the daily poe2db refresh for the Database pages is capped at about 30-45 minutes
+    timeout-minutes: 75        # a Database refresh after a game update is capped at about 30-45 minutes per run
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

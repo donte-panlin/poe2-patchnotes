@@ -17886,7 +17886,7 @@
 "Reinforced Totems I": {
 "color": "red",
 "gem": {
-"desc": "Supports Skills which create Totems. Totems created by Supported Skills have additional [Elementaldamage|Elemental] Resistances.",
+"desc": "Supports Skills which create Totems. Totems created by Supported Skills have additional Elemental Resistances.",
 "meta": [
 "Category: Reinforced Totems",
 "Support Requirements: +5 Str"
@@ -17904,10 +17904,10 @@
 "tags": "Totem",
 "type": "Support"
 },
-"gem_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_GemEffects_hover/d42fadba335e72f79eeae9d3f3181b51b76affaaedbf4679c3fa1d522626293a",
+"gem_from": "?s=LZ4ujEwczHwfJNxCqLuvvOSwBexj%2ByiB%2BIbE5whNLONAY%2Bvro6Hvva6",
 "gem_hover": "?s=LZ4ujEwczHwfJNxCqLuvvOSwBexj%2ByiB%2BIbE5whNLONAY%2Bvro6Hvva6",
 "gem_page_ts": 1797313275.5872715,
-"gem_ts": 1797404146.7606387,
+"gem_ts": 1797494334.3997798,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/IronwoodSupport.webp",
 "ts": 1797313275.5872715
 },
@@ -18202,9 +18202,9 @@
 "tags": "Trigger, AoE, Duration, Nova",
 "type": "Support"
 },
-"gem_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_GemEffects_hover/a86a33a87b0eace5ba4f52ed9c87a8d59017ccbd9017747ac22a36f3ea80f291",
+"gem_from": "?s=LZ4ujEwczHwfJNxCqLuvvOSwBexlvCtDeYdJY0FK6iaGA%3D%3D",
 "gem_hover": "?s=LZ4ujEwczHwfJNxCqLuvvOSwBexlvCtDeYdJY0FK6iaGA%3D%3D",
-"gem_ts": 1797404146.7606387,
+"gem_ts": 1797494334.3997798,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ReprieveSupport.webp",
 "ts": 1796815639.9925888
 },
@@ -24949,8 +24949,7 @@
 "stats": [
 "Converts 80% of Physical damage to Fire damage",
 "Aftershocks deal 70% less damage",
-"While Dual Wielding, both weapons hit with\n30% less attack speed",
-"Both weapons Hit separately while Dual Wielding",
+"While Dual Wielding, 30% less attack speed and both weapons Hit separately",
 "Fissures branch 2 times",
 "Fissure duration is 12 seconds",
 "Limit 8 Fissures"
@@ -24961,9 +24960,9 @@
 "tags": "Melee, Slam, AoE, Sustained, Fire, Duration",
 "type": "Attack"
 },
-"gem_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_GemEffects_hover/95d0dfc3739678cb14f9276f2bf17ff9f6fba2bf7caa563241c7c40b5b0cdb8b",
+"gem_from": "?s=LZ4ujEwczHwfJNxCqLuvvOSwBO7iuGlBvkbMJEGKLKaCQ%3D%3D",
 "gem_hover": "?s=LZ4ujEwczHwfJNxCqLuvvOSwBO7iuGlBvkbMJEGKLKaCQ%3D%3D",
-"gem_ts": 1797404146.7606387,
+"gem_ts": 1797494334.3997798,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/BruteVolcanicFissure.webp",
 "ts": 1796720192.3404129
 },

@@ -212,9 +212,15 @@ if os.path.exists(ann_p):
             state['announced'] = ah
             json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 
-# Database pages: poe2db data is refreshed once a day, and whenever the patch notes change. Each refresh gets
-# about 30 minutes (DB_BUDGET); what doesn't fit keeps its data and is refreshed first the next time.
-db_due = time.time() - state.get('db_built', 0) > DAY or (changed and 'digest' in state)
+# Database pages: poe2db data is only read again after GGG updates the patch notes (a new hotfix or an edit).
+# The refresh starts 6 hours after the change was seen, so poe2db has had time to update its own data. Each run
+# gets about 30 minutes (DB_BUDGET); if that isn't enough, the next 3-hourly runs carry on where it stopped.
+DB_DELAY = 6 * 3600
+if changed and 'digest' in state:
+    state['db_since'] = time.time() + DB_DELAY   # data read before this moment is out of date
+    state['db_pending'] = True
+db_due = bool(state.get('db_pending')) and time.time() >= state.get('db_since', 0) \
+    and time.time() >= state.get('db_retry', 0)
 
 if not (changed or wchanged or stale or db_due or FORCE):
     log('No change since the last build; nothing to do.')
@@ -266,12 +272,21 @@ if wposts:
 
 # Database pages (database.py pulls from poe2db; dbpages.py only renders what is in data/)
 if db_due:
-    state['db_built'] = time.time()   # also on failure: try again tomorrow, not every 3 hours
     try:
-        subprocess.run([sys.executable, os.path.join(B, 'database.py')], check=True, timeout=45 * 60,
-                       env=dict(os.environ, DB_BUDGET=os.environ.get('DB_BUDGET', '1800')))
+        r = subprocess.run([sys.executable, os.path.join(B, 'database.py')], timeout=45 * 60,
+                           env=dict(os.environ, DB_BUDGET=os.environ.get('DB_BUDGET', '1800'),
+                                    DB_SINCE=str(state['db_since'])))
+        if r.returncode == 0:
+            state['db_pending'] = False
+            state['db_built'] = time.time()
+            log('database refresh complete')
+        elif r.returncode == 3:
+            log('database refresh part done; it carries on in the next run')
+        else:
+            raise subprocess.CalledProcessError(r.returncode, r.args)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-        log('database refresh failed; keeping the data we have:', e)
+        state['db_retry'] = time.time() + DAY   # poe2db down or changed: try again tomorrow, not every 3 hours
+        log('database refresh failed; keeping the data we have, retrying tomorrow:', e)
 try:
     run('dbpages.py')
 except subprocess.CalledProcessError as e:
