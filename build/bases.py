@@ -15,11 +15,18 @@ OUT = os.path.join(ROOT, 'data', 'bases.json')
 UA = 'Mozilla/5.0 (compatible; poe2-patchnotes-fan-page/1.0)'
 
 def get(url):
-    req = urllib.request.Request(url, headers={'User-Agent': UA})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        d = r.read()
-    time.sleep(0.4)
-    return d
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                d = r.read()
+            time.sleep(0.6)
+            return d
+        except Exception as e:
+            if attempt == 4:
+                raise
+            print('   retry', url, e)
+            time.sleep(5 * (attempt + 1))
 
 def text(h):
     h = re.sub(r'<span class="secondary[^"]*">.*?</span>', '', h, flags=re.S)
@@ -61,6 +68,12 @@ for slug in sys.argv[1:]:
         item_page = html.unescape(re.sub(r'<[^>]+>', ' ', get('https://poe2db.tw/us/' + href).decode('utf-8', 'replace')))
         if any('not_for_sale' in t for t in re.findall(r'Tags\s+([a-z0-9_, ]+)', item_page)):
             print('   skipped (not_for_sale):', href)
+            continue
+        # The game's item path tells special bases apart: ".../FourTwoHandSwordUnique1" exists only for a unique,
+        # ".../FourTwoHandSwordVerisium2" is a Runeforged / Runemastered result. Neither drops as a normal base.
+        paths = re.findall(r'Type\s+(Metadata/Items/\S+)', item_page)
+        if paths and all(re.search(r'Unique\d*$|Verisium', p) for p in paths):
+            print('   skipped (unique-only or runeforged base):', href, paths)
             continue
         # starter bases have no requirement line at all: they're level 1
         bases.append({'name': text(name.group(1)) if name else href.replace('_', ' '), 'level': int(lvl.group(1)) if lvl else 1,

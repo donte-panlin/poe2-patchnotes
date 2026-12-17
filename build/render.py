@@ -735,7 +735,9 @@ if BASES and PAGE == 'patch':
            'Every base type of the weapon classes added in 1.0, sorted by the level you need to equip it, '
            'so you can plan weapon upgrades while levelling. Data: poe2db (official 1.0 item data). '
            '<b>Base DPS</b> = average damage x attacks per second, before any modifiers, runes or quality. '
-           'Traps don\'t attack directly; their damage is used by Trap skills.'}],
+           'Traps don\'t attack directly; their damage is used by Trap skills. '
+           'Only bases that drop normally are listed: bases that exist only for a unique item, Runeforged / Runemastered '
+           'versions and skill-made blades are left out.'}],
            'subs': [{'title': cls, 'blocks': [{'t': 'bases', 'cls': cls, 'rows': rows}]} for cls, rows in BASES.items()]}
     model['sections'].insert(pos + 1 if pos is not None else len(model['sections']), sec)
 
