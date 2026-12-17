@@ -1,6 +1,6 @@
 {
- "digest": "fb3e214076ee5108ef5de80ce6c4551673152121",
- "built": 1797494869.3816452,
+ "digest": "1141e81cb20a14d6301fbcc7393ec7c683c8fa9d",
+ "built": 1797530191.8316576,
  "lines": [
   "000322f000d5982a",
   "001577d6e1f3ed3a",
@@ -980,6 +980,7 @@
  ],
  "title": "Content Update 1.0.0 \u2014 Path of Exile 2: Full Release",
  "hotfixes": [
+  "1.0.0c Hotfix 3",
   "1.0.0c Hotfix 2",
   "1.0.0c Hotfix",
   "1.0.0c Patch Notes",
@@ -998,6 +999,7 @@
   "1.0.0 Hotfix"
  ],
  "notified": [
+  "1.0.0c Hotfix 3",
   "1.0.0c Hotfix 2",
   "1.0.0c Hotfix",
   "1.0.0c Patch Notes",
@@ -1020,6 +1022,6 @@
   11223
  ],
  "announced": "ffc76975673b3e396069f6555983f791ad9cbc13",
- "db_since": 1797516465.3853326,
+ "db_since": 1797551787.3373473,
  "db_pending": true
 }
