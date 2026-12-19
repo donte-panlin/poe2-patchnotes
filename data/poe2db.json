@@ -121,7 +121,7 @@
 },
 "Accelerated Growth I": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Accelerated Growth II": {
 "color": "blue",
@@ -704,7 +704,7 @@
 },
 "Ambush Support": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Ammo Conservation III": {
 "color": "green",
@@ -770,9 +770,9 @@
 "ts": 1796815639.9925888
 },
 "Ancestral Commander": {
-"req_ts": 1797598190.2956598,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"req_ts": 1797724412.8504157,
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Ancestral Crescendo": {
 "color": "blue",
@@ -1139,7 +1139,7 @@
 },
 "Armour Break I": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Armour Break I, II, III": {
 "ts": 1796720192.3404129
@@ -1238,15 +1238,15 @@
 },
 "Armour Demolish I": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Armour Demolish I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Armour Demolish II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Armour Explosion": {
 "color": "red",
@@ -3038,7 +3038,7 @@
 "Blue Flame Bracers": {
 "cls": "Gloves",
 "color": null,
-"req_ts": 1797598190.2956598,
+"req_ts": 1797724412.8504157,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/SunConstrictor.webp",
 "tip": {
 "base": "Goldcast Cuffs",
@@ -3069,7 +3069,7 @@
 "Blue Tongue": {
 "cls": "One Hand Swords",
 "color": null,
-"req_ts": 1797598190.2956598,
+"req_ts": 1797724412.8504157,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Bluetongue.webp",
 "tip": {
 "base": "Shortsword",
@@ -3406,7 +3406,7 @@
 },
 "Branching Fissures": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Break Endurance": {
 "color": "red",
@@ -4979,9 +4979,9 @@
 "ts": 1796720192.3404129
 },
 "Conqueror's Demand": {
-"req_ts": 1797598190.2956598,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"req_ts": 1797724412.8504157,
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Contagion": {
 "color": "blue",
@@ -5245,7 +5245,7 @@
 },
 "Corrupting Cry": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Coward's Legacy": {
 "cls": "Belts",
@@ -5588,7 +5588,7 @@
 },
 "Culmination I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Culmination II": {
 "color": "green",
@@ -6484,7 +6484,7 @@
 },
 "Double Barrel I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Double Barrel II": {
 "color": "red",
@@ -6756,7 +6756,7 @@
 "Earthen Pillars": {
 "gem_page_ts": 1797313466.339284,
 "req_ts": 1797307334.2238138,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Earthquake": {
 "color": "red",
@@ -6953,7 +6953,7 @@
 "req": "Level 90, 84 Str, 84 Dex"
 },
 "tip_from": "page",
-"tip_page_ts": 1797598190.2956598,
+"tip_page_ts": 1797724412.8504157,
 "ts": 1797404146.7606387
 },
 "Echoing Strikes": {
@@ -7797,9 +7797,9 @@
 "ts": 1796815639.9925888
 },
 "Ervig's Ruin": {
-"req_ts": 1797598190.2956598,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"req_ts": 1797724412.8504157,
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Escalating Totems": {
 "color": "red",
@@ -8010,7 +8010,7 @@
 },
 "Everlasting Gaze": {
 "cls": "Amulets",
-"req_ts": 1797598190.2956598,
+"req_ts": 1797724412.8504157,
 "tip": {
 "base": "Azure Amulet",
 "cls": "Amulets",
@@ -8034,7 +8034,7 @@
 },
 "tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/11f9fa48e972726a6dc185a6efff41cfe81e667d9b1f808735512d9809e83ccf",
 "tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/11f9fa48e972726a6dc185a6efff41cfe81e667d9b1f808735512d9809e83ccf",
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Eviscerate": {
 "color": null,
@@ -8272,7 +8272,7 @@
 },
 "Explosive Concoction Mini Flasks": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Explosive Grenade": {
 "color": null,
@@ -10492,8 +10492,8 @@
 "req": "Level 10, 13 Str, 13 Dex"
 },
 "tip_from": "page",
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Gathering Storm": {
 "color": null,
@@ -10923,7 +10923,7 @@
 "req": "Level 25, 46 Int"
 },
 "tip_from": "page",
-"tip_page_ts": 1797598190.2956598,
+"tip_page_ts": 1797724412.8504157,
 "ts": 1797404458.7061558
 },
 "Graveturn Bell": {
@@ -10931,8 +10931,8 @@
 "req_current": false,
 "req_ts": 1797226919.7339816,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/DeadRinger.webp",
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Greatwolf's Bane": {
 "color": "red",
@@ -11506,9 +11506,9 @@
 "ts": 1796980684.186416
 },
 "Hand of the Lords": {
-"req_ts": 1797598190.2956598,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"req_ts": 1797724412.8504157,
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Harmonic Remnants I": {
 "color": "blue",
@@ -12305,7 +12305,7 @@
 },
 "Icefang's Orbit": {
 "cls": "Rings",
-"req_ts": 1797598190.2956598,
+"req_ts": 1797724412.8504157,
 "tip": {
 "base": "Iron Ring",
 "cls": "Rings",
@@ -12328,7 +12328,7 @@
 },
 "tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/19ceed4e733bf1c05aa2261d784a942e46714109270e84d9e31fcec26d3e2fe5",
 "tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/19ceed4e733bf1c05aa2261d784a942e46714109270e84d9e31fcec26d3e2fe5",
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Icetomb": {
 "cls": "Body Armours",
@@ -12949,7 +12949,7 @@
 "req_current": false,
 "req_ts": 1796722045.2915716,
 "src": "seed/2DItems/Infernoclasp",
-"tip_page_ts": 1797598190.2956598,
+"tip_page_ts": 1797724412.8504157,
 "ts": 1796720192.3404129
 },
 "Infusion Inhibitor": {
@@ -13378,7 +13378,7 @@
 "Legacy of Eyes of the Runefather": {
 "gem_page_ts": 1797313466.339284,
 "req_ts": 1797307334.2238138,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Legionstride": {
 "cls": "Boots",
@@ -13475,7 +13475,7 @@
 },
 "Lighting Penetration": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Lightning Arrow": {
 "color": "green",
@@ -13848,7 +13848,7 @@
 },
 "Long Fuse I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Long Fuse II": {
 "color": "red",
@@ -15550,7 +15550,7 @@
 },
 "Pandemonius": {
 "cls": "Amulets",
-"req_ts": 1797598190.2956598,
+"req_ts": 1797724412.8504157,
 "tip": {
 "base": "Lapis Amulet",
 "cls": "Amulets",
@@ -15572,7 +15572,7 @@
 },
 "tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/764a480a35566f95e984f51d3dec07abf79e73fc90a040f3ff411ff08ab1ed8b",
 "tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/764a480a35566f95e984f51d3dec07abf79e73fc90a040f3ff411ff08ab1ed8b",
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Parry": {
 "color": null,
@@ -17641,9 +17641,9 @@
 "ts": 1796720192.3404129
 },
 "Reach of Night": {
-"req_ts": 1797598190.2956598,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"req_ts": 1797724412.8504157,
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Rearm I": {
 "color": "green",
@@ -17913,7 +17913,7 @@
 },
 "Reinforced Totems I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Reinforced Totems II": {
 "color": "red",
@@ -18078,7 +18078,7 @@
 "Remnant Resonance Support": {
 "gem_page_ts": 1797313466.339284,
 "req_ts": 1797307334.2238138,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Remnants of Kalguur": {
 "color": null,
@@ -18256,8 +18256,8 @@
 "req_current": false,
 "req_ts": 1796722045.2915716,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/RequiemChargeSkillCrossbow.webp",
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Resilient Shades I": {
 "color": "blue",
@@ -18780,7 +18780,7 @@
 },
 "Rupture": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Ryslatha's Coil": {
 "cls": "Belts",
@@ -19030,15 +19030,15 @@
 },
 "Sanguar Oil": {
 "gem_page_ts": 1797471035.107792,
-"ts": 1797571589.6954153
+"ts": 1797724412.8504157
 },
 "Sanguar Resin": {
 "gem_page_ts": 1797471035.107792,
-"ts": 1797571589.6954153
+"ts": 1797724412.8504157
 },
 "Sanguar Thread": {
 "gem_page_ts": 1797471035.107792,
-"ts": 1797571589.6954153
+"ts": 1797724412.8504157
 },
 "Scrap Collector": {
 "color": null,
@@ -20322,8 +20322,8 @@
 "req": "",
 "req_current": true,
 "req_ts": 1797226919.7339816,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Sin's Lament": {
 "color": "blue",
@@ -20594,7 +20594,7 @@
 },
 "Skeletal Snipers": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Skeletal Storm Mage": {
 "color": "blue",
@@ -21224,7 +21224,7 @@
 },
 "Spear of Solaris Skill": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spearfield": {
 "color": "green",
@@ -21485,7 +21485,7 @@
 },
 "Spirit Of The Bear": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirit Of The Boar": {
 "gem_page_ts": 1797313275.5872715,
@@ -21499,27 +21499,27 @@
 },
 "Spirit Of The Owl": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirit Of The Ox": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirit Of The Primate": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirit Of The Serpent": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirit Of The Stag": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirit Of The Wolf": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Spirits of Solerai": {
 "color": "blue",
@@ -22462,7 +22462,7 @@
 },
 "Swift Affliction I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Swift Affliction II": {
 "color": "green",
@@ -22864,7 +22864,7 @@
 },
 "The Belly of the Beast": {
 "cls": "Body Armours",
-"req_ts": 1797598190.2956598,
+"req_ts": 1797724412.8504157,
 "tip": {
 "base": "Explorer Armour",
 "cls": "Body Armours",
@@ -22889,7 +22889,7 @@
 },
 "tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/be18a7c075c193a602443e6153746a9027313e34ea73e999509546c2761e8f0e",
 "tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/be18a7c075c193a602443e6153746a9027313e34ea73e999509546c2761e8f0e",
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "The Biting Gale": {
 "cls": "Body Armours",
@@ -23302,9 +23302,9 @@
 "ts": 1796720192.3404129
 },
 "The River": {
-"req_ts": 1797598190.2956598,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"req_ts": 1797724412.8504157,
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "The Sands of Time": {
 "cls": "Sceptres",
@@ -24357,7 +24357,7 @@
 },
 "Upwelling I and II": {
 "gem_page_ts": 1797313275.5872715,
-"ts": 1797598190.2956598
+"ts": 1797724412.8504157
 },
 "Upwelling II": {
 "color": "blue",
@@ -26023,8 +26023,8 @@
 "req": "",
 "req_current": false,
 "req_ts": 1797226919.7339816,
-"tip_page_ts": 1797598190.2956598,
-"ts": 1797598190.2956598
+"tip_page_ts": 1797724412.8504157,
+"ts": 1797724412.8504157
 },
 "Zerphi's Serape": {
 "cls": "Body Armours",
