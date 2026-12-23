@@ -27,8 +27,8 @@
 ],
 "req": "Level 65, 34 Str, 34 Dex, 34 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebfdca5aacee479ae6f9745778a5130a274dacacd503258fcd12c00c9c9b3ae1",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebfdca5aacee479ae6f9745778a5130a274dacacd503258fcd12c00c9c9b3ae1",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/055eda3fb32c641b40e6478eca180c587fc0008795aa4d353515bc420414af12",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/055eda3fb32c641b40e6478eca180c587fc0008795aa4d353515bc420414af12",
 "ts": 1796720192.3404129
 },
 "Abundant Remnants I": {
@@ -115,17 +115,17 @@
 ],
 "req": "Level 58, 82 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/dc9ebb433a8ef1d7ad3c7328aafd8321db604f96a77cde7eb5e1ce2591360546",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/dc9ebb433a8ef1d7ad3c7328aafd8321db604f96a77cde7eb5e1ce2591360546",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a0e599a76ff0f7bb8cfd6f0c1de74995d79f4c7322ebf224833e2ebb3f78403d",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a0e599a76ff0f7bb8cfd6f0c1de74995d79f4c7322ebf224833e2ebb3f78403d",
 "ts": 1796980684.186416
 },
 "Accelerated Growth I": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Accelerated Growth II": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ExplosiveGrowth.webp",
 "ts": 1796720192.3404129
 },
@@ -361,8 +361,8 @@
 ],
 "req": "Level 65, 23 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f6063694c141d36dfb425ebe7b68a4c1975eac14b96cb520be89aa74cbd2bfbd",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f6063694c141d36dfb425ebe7b68a4c1975eac14b96cb520be89aa74cbd2bfbd",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ba7f6c2850c239ad3693dd3142243e52b51e54dee5cf26e70edb0e41ee53592b",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ba7f6c2850c239ad3693dd3142243e52b51e54dee5cf26e70edb0e41ee53592b",
 "ts": 1796720192.3404129
 },
 "Aegis Aurora": {
@@ -395,8 +395,8 @@
 ],
 "req": "Level 61, 48 Str, 48 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a7d568f3b184f2d7f30f5d9d448921ecc47c407378a409da205b37ac2451b3dc",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a7d568f3b184f2d7f30f5d9d448921ecc47c407378a409da205b37ac2451b3dc",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a4ebc05265b8476540feada654d78487e7535700c67d486fbb37989fe997e103",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a4ebc05265b8476540feada654d78487e7535700c67d486fbb37989fe997e103",
 "ts": 1796980684.186416
 },
 "Aerisvane's Wings": {
@@ -441,8 +441,8 @@
 ],
 "req": "Level 9, 14 Str, 11 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebd26eba1d548aa0e39f6ca3be0c71df87d85fc3dfa7b3310112fa726bbf798b",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebd26eba1d548aa0e39f6ca3be0c71df87d85fc3dfa7b3310112fa726bbf798b",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cd1c17302522d36f7e7df55894be6ab60f9c24f7b89d04ddfb5d5e975764b302",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cd1c17302522d36f7e7df55894be6ab60f9c24f7b89d04ddfb5d5e975764b302",
 "ts": 1796980684.186416
 },
 "Ailith's Chimes": {
@@ -485,8 +485,8 @@
 "cls": "Quarterstaves",
 "explicits": [
 "(130-180)% increased Physical Damage",
-"50% increased Stun Buildup",
 "+(1-3) to Level of all Melee Skills",
+"50% increased Stun Buildup",
 "Strike skills which create Bells are Ancestrally Boosted",
 "Skills which create Bells have +2 to Limit",
 "Bells you create are Immune to Elemental Ailments",
@@ -506,8 +506,8 @@
 ],
 "req": "Level 37, 52 Dex, 22 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9773b3f3235ded69b43ee279742b4206f2fef4c20125a8bd044a9c235f37f92c",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9773b3f3235ded69b43ee279742b4206f2fef4c20125a8bd044a9c235f37f92c",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8a6322b4d8ed91e9c1563915b14eb57f2e6de0d1ae24938397966b67b5feda11",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8a6322b4d8ed91e9c1563915b14eb57f2e6de0d1ae24938397966b67b5feda11",
 "ts": 1796980684.186416
 },
 "Alchemist's Boon": {
@@ -665,8 +665,8 @@
 ],
 "req": "Level 61, 86 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a1c49e511bba5f7468c4c7205a094d18c65f34c2fc7b54e2917fc79c59dfd853",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a1c49e511bba5f7468c4c7205a094d18c65f34c2fc7b54e2917fc79c59dfd853",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3f7b93f2043a8110ba0b0af7838528ff5b542274dc198e4c482f4533f47ed8b8",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3f7b93f2043a8110ba0b0af7838528ff5b542274dc198e4c482f4533f47ed8b8",
 "ts": 1796720192.3404129
 },
 "Amanamu's Tithe": {
@@ -698,17 +698,25 @@
 "ts": 1796720192.3404129
 },
 "Ambush": {
-"gem_page_ts": 1797313275.5872715,
+"gem": {
+"desc": "Your next Melee Attack will be exerted by Ambush",
+"meta": [],
+"name": "Ambush",
+"sections": [],
+"tags": "",
+"type": "Skill"
+},
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/AmbushIcon.webp",
 "ts": 1797313275.5872715
 },
 "Ambush Support": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Ammo Conservation III": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ChanceToNotConsumeAmmoSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -770,9 +778,9 @@
 "ts": 1796815639.9925888
 },
 "Ancestral Commander": {
-"req_ts": 1797907300.4907722,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"req_ts": 1798020317.8131394,
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Ancestral Crescendo": {
 "color": "blue",
@@ -897,8 +905,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/449d5e867e084a0cdba18502f7123df65e04f8d9126d8b550c85e03ebdb06cf5",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/449d5e867e084a0cdba18502f7123df65e04f8d9126d8b550c85e03ebdb06cf5",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9d52e90f77a2d640cee9bf820cafe7d42a9644f077f08c2e9e654b702f4d7147",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9d52e90f77a2d640cee9bf820cafe7d42a9644f077f08c2e9e654b702f4d7147",
 "ts": 1796720192.3404129
 },
 "Arakaali's Gift": {
@@ -923,8 +931,8 @@
 "props": [],
 "req": "Level 24"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bcbdb1f4a6cd2aa2852df63d2b7a66bfed74b5e4dfaa56acb01cb43e51da9021",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bcbdb1f4a6cd2aa2852df63d2b7a66bfed74b5e4dfaa56acb01cb43e51da9021",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ea88b235b4787c09007438a8eb6a560111f64838be680653e1c010d96947cf1d",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ea88b235b4787c09007438a8eb6a560111f64838be680653e1c010d96947cf1d",
 "ts": 1796720192.3404129
 },
 "Arbiter's Reach": {
@@ -1138,8 +1146,8 @@
 "ts": 1796720192.3404129
 },
 "Armour Break I": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Armour Break I, II, III": {
 "ts": 1796720192.3404129
@@ -1237,16 +1245,16 @@
 "ts": 1796720192.3404129
 },
 "Armour Demolish I": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Armour Demolish I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Armour Demolish II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Armour Explosion": {
 "color": "red",
@@ -1430,8 +1438,8 @@
 ],
 "req": "Level 45, 80 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1d288b9d1f4bf377407db6ed28306bce2087082a64373f57fa6c5da914356f0e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1d288b9d1f4bf377407db6ed28306bce2087082a64373f57fa6c5da914356f0e",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bfb9733fe21f2ffd55c2cb37dafa5a5b6f9940507f8f944271c457f4cc840eaa",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bfb9733fe21f2ffd55c2cb37dafa5a5b6f9940507f8f944271c457f4cc840eaa",
 "ts": 1796980684.186416
 },
 "Ashrend": {
@@ -1463,8 +1471,8 @@
 ],
 "req": "Level 11, 21 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/385a0370da85f56f70ea6201f82101f60b7aae9ed86a80a29826eba7fcd5f3cf",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/385a0370da85f56f70ea6201f82101f60b7aae9ed86a80a29826eba7fcd5f3cf",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/53256dc2f2d1516192159473ab03bf17453a8e1d041fd5391db9f07cd9b623dd",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/53256dc2f2d1516192159473ab03bf17453a8e1d041fd5391db9f07cd9b623dd",
 "ts": 1796720192.3404129
 },
 "Astral Projection": {
@@ -1552,8 +1560,8 @@
 ],
 "req": "Level 33, 42 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/db8246c1438eb812be1a35237a25aacc4b04a10c4fc1c37645a09cc08558b00d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/db8246c1438eb812be1a35237a25aacc4b04a10c4fc1c37645a09cc08558b00d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e44d61af3ee986511368a735a1422759cdd8a55fbe50058093e54a37428adcd0",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e44d61af3ee986511368a735a1422759cdd8a55fbe50058093e54a37428adcd0",
 "ts": 1796720192.3404129
 },
 "Atziri's Allure": {
@@ -1599,8 +1607,8 @@
 "(100-120)% increased Physical Damage",
 "Adds (83-97) to (123-153) Fire Damage",
 "Adds 1 to (193-207) Lightning Damage",
-"(60-80)% increased Presence Area of Effect",
 "(10-16)% increased Attack Speed",
+"(60-80)% increased Presence Area of Effect",
 "Spear Skills inflict a Bloodstone Lance on Hit, up to a maximum of 30 on each target"
 ],
 "flavour": "\"My people? I'm not doing this for them. They belong to me. They want this for me. Their sacrifice is a gift they give out of love and adoration... I deserve it. I am their Queen.\"",
@@ -1621,8 +1629,8 @@
 ],
 "req": "Level 72, 46 Str, 115 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bc8cfc7791752cfe38efef548803bc746cab2f698462f73d7a8c8824802f892f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bc8cfc7791752cfe38efef548803bc746cab2f698462f73d7a8c8824802f892f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0d9d9962f529622b17771a86249d3ba3dbc1605f987f16b9bff4fd7af1a46781",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0d9d9962f529622b17771a86249d3ba3dbc1605f987f16b9bff4fd7af1a46781",
 "ts": 1796720192.3404129
 },
 "Atziri's Rule": {
@@ -1636,8 +1644,8 @@
 "base": "Reflecting Staff",
 "cls": "Vaal Staves",
 "explicits": [
-"+(3-5) to Level of all Corrupted Spell Skill Gems",
 "(10-20)% increased maximum Life",
+"+(3-5) to Level of all Corrupted Spell Skill Gems",
 "(10-20)% increased Cast Speed",
 "+(20-30) to Intelligence",
 "Spells which cost Life Gain (80-120)% of Damage as Extra Physical Damage"
@@ -1652,8 +1660,8 @@
 ],
 "req": "Level 70, 114 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/af8fda7fb64cb279825b3e04fa36301632a3b3dd0afc9a0a6664ca098f31c644",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/af8fda7fb64cb279825b3e04fa36301632a3b3dd0afc9a0a6664ca098f31c644",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9e79f44f30bd707e859cc27109923c0784c54d5c2d37e35323f77d17de896e49",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9e79f44f30bd707e859cc27109923c0784c54d5c2d37e35323f77d17de896e49",
 "ts": 1796720192.3404129
 },
 "Ball Lightning": {
@@ -1876,8 +1884,8 @@
 ],
 "req": "Level 16, 14 Dex, 14 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f529379f9e54dff79d9bec18e33e953ffb27c2d794d513c19f4405c0015987e7",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f529379f9e54dff79d9bec18e33e953ffb27c2d794d513c19f4405c0015987e7",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d35a634637a2fbb6c8c377f579f3c799f4d0235812409fc3bdf1a8dce003b142",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d35a634637a2fbb6c8c377f579f3c799f4d0235812409fc3bdf1a8dce003b142",
 "ts": 1796720192.3404129
 },
 "Beguiling Shades": {
@@ -1963,8 +1971,8 @@
 "props": [],
 "req": "Level 65"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3a7907dd7cce8a168a958443b3c86f5f3b6fa16df90b279a773891e379f00e95",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3a7907dd7cce8a168a958443b3c86f5f3b6fa16df90b279a773891e379f00e95",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9bfb8cfd3360cbd0a1dbe72a3b4311add191b9094ec142e67783940105cefb00",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9bfb8cfd3360cbd0a1dbe72a3b4311add191b9094ec142e67783940105cefb00",
 "ts": 1797113687.5594585
 },
 "Belmund's Bane": {
@@ -1999,8 +2007,8 @@
 ],
 "req": "Level 61, 69 Dex, 49 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/46129a312d17dc75358c903f24375b90d0a8f32df1f6b76765fe091e8ee98df9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/46129a312d17dc75358c903f24375b90d0a8f32df1f6b76765fe091e8ee98df9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/baaeb07f4a30fc23a1e0e23961972f61bf96fa339991e4616382f97241a1d92e",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/baaeb07f4a30fc23a1e0e23961972f61bf96fa339991e4616382f97241a1d92e",
 "ts": 1796980684.186416
 },
 "Benevolence": {
@@ -2035,8 +2043,8 @@
 ],
 "req": "Level 54, 44 Str, 62 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f343b950b6be78574d9a9ae1977c597a3149dcee99f8d817e99d6940be1e4b69",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f343b950b6be78574d9a9ae1977c597a3149dcee99f8d817e99d6940be1e4b69",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ee6ea1bc2f7b0e1a3945fd749889365ef767daa4c2f190d9832da2550e908490",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ee6ea1bc2f7b0e1a3945fd749889365ef767daa4c2f190d9832da2550e908490",
 "ts": 1796980684.186416
 },
 "Berserk": {
@@ -2102,7 +2110,7 @@
 },
 "Bidding III": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/BiddingSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -2164,8 +2172,8 @@
 ],
 "req": "Level 33, 45 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7d3d3e555cad95cc9e973892acb0e563fa4b4dcdfc559fbefbe603f7cbee844c",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7d3d3e555cad95cc9e973892acb0e563fa4b4dcdfc559fbefbe603f7cbee844c",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d89053d5867a36297e02f4fb81d3816cb921d9369e87206c61ebeb3d12841981",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d89053d5867a36297e02f4fb81d3816cb921d9369e87206c61ebeb3d12841981",
 "ts": 1796720192.3404129
 },
 "Biting Frost I": {
@@ -2240,10 +2248,10 @@
 "base": "Amethyst Ring",
 "cls": "Rings",
 "explicits": [
-"Ignite you inflict deals Chaos Damage instead of Fire Damage",
 "(15-30)% increased Mana Regeneration Rate",
+"Ignite you inflict deals Chaos Damage instead of Fire Damage",
 "(80-100)% increased Ignite Magnitude",
-"(60-75)% reduced Ignite Duration on Enemies",
+"(75-60)% reduced Ignite Duration on Enemies",
 "Withered you inflict also increases Fire Hit Damage Taken",
 "Withered does not expire on Enemies Ignited by you"
 ],
@@ -2257,8 +2265,8 @@
 ],
 "req": "Level 20"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/27917a57594f93d8fdc5dbe9e9479b012878e24f5547476f35603957433cbf6f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/27917a57594f93d8fdc5dbe9e9479b012878e24f5547476f35603957433cbf6f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9be779f8bc175d7264cbd0602cf3a59f2fa277eb20665d7417cd48561eec169a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9be779f8bc175d7264cbd0602cf3a59f2fa277eb20665d7417cd48561eec169a",
 "ts": 1796720192.3404129
 },
 "Blade Conduit": {
@@ -2733,13 +2741,13 @@
 },
 "Blind I": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/BlindSupport.webp",
 "ts": 1796720192.3404129
 },
 "Blind II": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/BlindSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -2939,7 +2947,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Shields/Uniques/BloodBarrier.webp",
 "tip": {
 "base": "Iron Buckler",
-"cls": "Bucklers",
+"cls": "Vaal Bucklers",
 "explicits": [
 "(10-15)% increased Block chance",
 "+(13-17)% to Chaos Resistance",
@@ -2959,8 +2967,8 @@
 ],
 "req": "Level 16, 25 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cba3395fd9249b742db887f4dcbd6bb3808d9d4146fe763b8d6b32ee44c61134",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cba3395fd9249b742db887f4dcbd6bb3808d9d4146fe763b8d6b32ee44c61134",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/00c4b605881308935cbf7bddfb821e0aef0c03dfd5bc498e3c30bc9f28955015",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/00c4b605881308935cbf7bddfb821e0aef0c03dfd5bc498e3c30bc9f28955015",
 "ts": 1796720192.3404129
 },
 "Bloodied Blade": {
@@ -3039,7 +3047,7 @@
 "Blue Flame Bracers": {
 "cls": "Gloves",
 "color": null,
-"req_ts": 1797907300.4907722,
+"req_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/Gloves/Uniques/SunConstrictor.webp",
 "tip": {
 "base": "Goldcast Cuffs",
@@ -3063,14 +3071,14 @@
 ],
 "req": "Level 33, 24 Str, 24 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4630606aece71403a9b7eceec24a04edd6d4a3aabd9efe32a3db4a6e63a142d6",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4630606aece71403a9b7eceec24a04edd6d4a3aabd9efe32a3db4a6e63a142d6",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9f8e30e2d30835a2d7f6035fe71f3d5332658bbc2ea0d9362bbe884c4591cdd0",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9f8e30e2d30835a2d7f6035fe71f3d5332658bbc2ea0d9362bbe884c4591cdd0",
 "ts": 1796815639.9925888
 },
 "Blue Tongue": {
 "cls": "One Hand Swords",
 "color": null,
-"req_ts": 1797907300.4907722,
+"req_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Bluetongue.webp",
 "tip": {
 "base": "Shortsword",
@@ -3096,8 +3104,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0c5e556be681cb2cb61d97bc0e398ef7d4975bd43f8cd7e078bfedb61507974a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0c5e556be681cb2cb61d97bc0e398ef7d4975bd43f8cd7e078bfedb61507974a",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7fd823baebc7d27fd326f18dac1ef61ae3a82827b77d6b24026fec11a67e26df",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7fd823baebc7d27fd326f18dac1ef61ae3a82827b77d6b24026fec11a67e26df",
 "ts": 1797113687.5594585
 },
 "Bone Cage": {
@@ -3188,7 +3196,7 @@
 "+(1-2) to Level of all Minion Skills",
 "+(10-15) to all Attributes",
 "+1% Chance to Block per Undead Minion",
-"Minions Revive (30-50)% slower",
+"Minions Revive (50-30)% slower",
 "+50 to Armour per Undead Minion"
 ],
 "flavour": "\"Before you stands a horde, heaving, undulating, longing to snuff out the light of the living. Ally with me, and my golems shall banish them to the darkest depths, for death only serves to replenish the Lightless ranks.\" - Ahkeli, the Clayshaper",
@@ -3201,8 +3209,8 @@
 ],
 "req": "Level 45"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0850a5737b9a6c7849754bdc8242026d8ee64542204e42d301a551f18ea13f90",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0850a5737b9a6c7849754bdc8242026d8ee64542204e42d301a551f18ea13f90",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8ef69e6f89735ffaf24924fcbec8c6d852dc993cf44d3ab473605e603c2f68fa",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8ef69e6f89735ffaf24924fcbec8c6d852dc993cf44d3ab473605e603c2f68fa",
 "ts": 1796980684.186416
 },
 "Boneshatter": {
@@ -3406,8 +3414,8 @@
 "ts": 1796720192.3404129
 },
 "Branching Fissures": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Break Endurance": {
 "color": "red",
@@ -3552,8 +3560,8 @@
 ],
 "req": "Level 11, 17 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/450fc06b3aff7c7429caa73ee7549e531fbe6d081173fdd40ec82a80e11d175e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/450fc06b3aff7c7429caa73ee7549e531fbe6d081173fdd40ec82a80e11d175e",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8fc4c18398a6888764c4b3a45fe34fa1ec5f07f4168117668e65f89df85e7fbd",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8fc4c18398a6888764c4b3a45fe34fa1ec5f07f4168117668e65f89df85e7fbd",
 "ts": 1796720192.3404129
 },
 "Briskwrap": {
@@ -3568,9 +3576,9 @@
 "cls": "Ezomyte Body Armours",
 "explicits": [
 "(60-100)% increased Evasion Rating",
-"Gain Deflection Rating equal to (20-30)% of Evasion Rating",
 "+(20-30) to Dexterity",
 "+(20-30)% to Cold Resistance",
+"Gain Deflection Rating equal to (20-30)% of Evasion Rating",
 "Consume a Corpse in your Presence every 3 seconds",
 "25% chance to gain a Frenzy Charge when you Consume a Corpse",
 "Gain (1-3) Life Flask Charges when you Consume a Corpse",
@@ -3586,8 +3594,8 @@
 ],
 "req": "Level 22, 37 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c6e3a165f94a176aca4406c541c2d4106fa9ef898f4b8e0b4e9669fb1add22af",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c6e3a165f94a176aca4406c541c2d4106fa9ef898f4b8e0b4e9669fb1add22af",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b5104bc572979aba1b6c7a85b74d5acfc5369db2887242bd4a3b58146dd88216",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b5104bc572979aba1b6c7a85b74d5acfc5369db2887242bd4a3b58146dd88216",
 "ts": 1796720192.3404129
 },
 "Bristleboar": {
@@ -3618,8 +3626,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ddfa4305a972ebd1a26ff8220a44420db148971b35325d0a31f5b7769a31372e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ddfa4305a972ebd1a26ff8220a44420db148971b35325d0a31f5b7769a31372e",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/262780c07532a7c9e8b47b1c447c8ac59c55887a9b4d03e199bc951d440eb78f",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/262780c07532a7c9e8b47b1c447c8ac59c55887a9b4d03e199bc951d440eb78f",
 "ts": 1796720192.3404129
 },
 "Brittle Armour": {
@@ -3713,7 +3721,7 @@
 },
 "Brutality III": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/BrutalitySupport.webp",
 "ts": 1796720192.3404129
 },
@@ -3758,10 +3766,8 @@
 "cls": "Belts",
 "explicits": [
 "+(40-60) to maximum Mana",
-"+(30-40)% to Cold Resistance",
 "+(30-40)% to Lightning Resistance",
 "(7-12) Life Regeneration per second",
-"Cannot be Chilled",
 "Cannot be Shocked",
 "Storm Skills have +1 to Limit"
 ],
@@ -3775,8 +3781,8 @@
 "props": [],
 "req": "Level 14"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/269043d2c03001384cbbc7ad39c3a0c385a4c413a430b18448fce66ce6c211e4",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/269043d2c03001384cbbc7ad39c3a0c385a4c413a430b18448fce66ce6c211e4",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/91d07f6e28dbb02e9b61f801ef1fdfd35723ef9c45a07b6ba28ce4a025deb261",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/91d07f6e28dbb02e9b61f801ef1fdfd35723ef9c45a07b6ba28ce4a025deb261",
 "ts": 1796720192.3404129
 },
 "Cadiro's Gambit": {
@@ -3802,8 +3808,8 @@
 ],
 "req": "Level 66"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8cdaa8762700aadde701e41d8bac27f6963c4aca81a2722789d9aa6cbb0116d3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8cdaa8762700aadde701e41d8bac27f6963c4aca81a2722789d9aa6cbb0116d3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/eb1de3cfdb5bfdbaae609cd228ac0295cec70b92e019864517159e026d7d59a0",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/eb1de3cfdb5bfdbaae609cd228ac0295cec70b92e019864517159e026d7d59a0",
 "ts": 1796720192.3404129
 },
 "Caltrops": {
@@ -3861,7 +3867,7 @@
 "explicits": [
 "(50-80)% increased Energy Shield",
 "(30-50)% increased Fire Damage",
-"(10-20)% reduced Cold Damage",
+"(20-10)% reduced Cold Damage",
 "+(20-40)% to Fire Resistance",
 "(-20--10)% to Cold Resistance",
 "Flammability Magnitude is doubled"
@@ -3877,8 +3883,8 @@
 ],
 "req": "Level 12, 17 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fbec52278137844e2cd984e05554f2dbc21b11fdaa8399c185cbbf2160fcccba",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fbec52278137844e2cd984e05554f2dbc21b11fdaa8399c185cbbf2160fcccba",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/302c2d07aafcd2e3bddebbc637f43b3edacf975a92aa89a7623d570747c193a9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/302c2d07aafcd2e3bddebbc637f43b3edacf975a92aa89a7623d570747c193a9",
 "ts": 1796720192.3404129
 },
 "Carnage Heart": {
@@ -3908,8 +3914,8 @@
 ],
 "req": "Level 8"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fae2f68bc81288a8c7014390b14c47a70b9e3293ebd22c3e3a4844ead61bdb36",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fae2f68bc81288a8c7014390b14c47a70b9e3293ebd22c3e3a4844ead61bdb36",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4adfc853c67a308d8973ecb3ab7e32dd61b63c0afbc7c54a9f266c17a174e74a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4adfc853c67a308d8973ecb3ab7e32dd61b63c0afbc7c54a9f266c17a174e74a",
 "ts": 1796720192.3404129
 },
 "Cast on Critical": {
@@ -4655,7 +4661,7 @@
 },
 "Cold Penetration": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ColdPenetrationSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -4980,9 +4986,9 @@
 "ts": 1796720192.3404129
 },
 "Conqueror's Demand": {
-"req_ts": 1797907300.4907722,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"req_ts": 1798020317.8131394,
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Contagion": {
 "color": "blue",
@@ -5211,8 +5217,8 @@
 ],
 "req": "Level 36, 52 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da4a09b4824baa9cc5be725f5d1f7921d5ce3fdb3daf266f9a30bf3ee932b6d0",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da4a09b4824baa9cc5be725f5d1f7921d5ce3fdb3daf266f9a30bf3ee932b6d0",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9d9f8773476f8c0da215c6ade9595353cd701ccd38ab36d5fa29e929e78f4b1c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9d9f8773476f8c0da215c6ade9595353cd701ccd38ab36d5fa29e929e78f4b1c",
 "ts": 1796720192.3404129
 },
 "Corrosion": {
@@ -5245,8 +5251,8 @@
 "ts": 1796720192.3404129
 },
 "Corrupting Cry": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Coward's Legacy": {
 "cls": "Belts",
@@ -5275,8 +5281,8 @@
 "props": [],
 "req": "Level 40"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2f420f0a7a0cabc3a3e993434465cf148db1de68c0d0fcccdd2183d5d73c0ad4",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2f420f0a7a0cabc3a3e993434465cf148db1de68c0d0fcccdd2183d5d73c0ad4",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d982e6417039f4348d8b6f5567233426e0f25ac3a64c622943b296cd60d5190a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d982e6417039f4348d8b6f5567233426e0f25ac3a64c622943b296cd60d5190a",
 "ts": 1796720192.3404129
 },
 "Crackling Barrier": {
@@ -5329,8 +5335,8 @@
 "props": [],
 "req": "Level 60"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d0a4d26606a52ac7d06040fb4dde42c1a1a9d9faa143967f18adc040de9e9563",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d0a4d26606a52ac7d06040fb4dde42c1a1a9d9faa143967f18adc040de9e9563",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/44316433e44da1c3c1f579993e6b3801809b90f4b2612f72e4a012f39a58a0f8",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/44316433e44da1c3c1f579993e6b3801809b90f4b2612f72e4a012f39a58a0f8",
 "ts": 1797113687.5594585
 },
 "Crater": {
@@ -5470,7 +5476,7 @@
 },
 "Crescendo III": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ExtendedCombo.webp",
 "ts": 1796720192.3404129
 },
@@ -5588,8 +5594,8 @@
 "ts": 1797313275.5872715
 },
 "Culmination I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Culmination II": {
 "color": "green",
@@ -5713,8 +5719,8 @@
 ],
 "req": "Level 58, 51 Str, 51 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c2d4bd90df367c067543509e125cac5365bf4347ba0fca3c083eb5ae7910009d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c2d4bd90df367c067543509e125cac5365bf4347ba0fca3c083eb5ae7910009d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d57971cc6854accf0889cbffb0d6897a50f7d2183d66d0033d6702c3e9b5094a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d57971cc6854accf0889cbffb0d6897a50f7d2183d66d0033d6702c3e9b5094a",
 "ts": 1796980684.186416
 },
 "Dark Effigy": {
@@ -5848,11 +5854,11 @@
 "cls": "Sceptres",
 "explicits": [
 "(30-50)% increased Spirit",
-"Minions have (15-30)% reduced maximum Life",
+"Minions have (30-15)% reduced maximum Life",
 "Gain Unholy Might for 10 seconds when your Minions Revive",
 "Your Minions Gain Unholy Might for 10 seconds when they Revive",
-"Minions Revive (15-25)% faster",
-"All Damage dealt by Minions Contributes to Freeze Buildup"
+"All Damage dealt by Minions Contributes to Freeze Buildup",
+"Minions Revive (15-25)% faster"
 ],
 "flavour": "There are some whom even Hinekora spurns. Those wretched souls who have long since hardened their hearts to all plights outside their own... they are returned to the world of the living. Twisted. Tormented. Left to wander forevermore.",
 "implicits": [
@@ -5865,8 +5871,8 @@
 ],
 "req": "Level 36, 65 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/90deabf55584769a1f79609515d5b781e375b2508dbc7bd014ae012d48093cce",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/90deabf55584769a1f79609515d5b781e375b2508dbc7bd014ae012d48093cce",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a162ad7a99e04b026f5a926f0356de0b514b0cc1e5cead2f5d61ae2c27bbfedd",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a162ad7a99e04b026f5a926f0356de0b514b0cc1e5cead2f5d61ae2c27bbfedd",
 "ts": 1796980684.186416
 },
 "Deathblow": {
@@ -5897,8 +5903,8 @@
 ],
 "req": "Level 33, 24 Str, 24 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4528507a39c18e0fa25dc95a8da850d5d414bb9b13ad34293540d9cfa16d0a8a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4528507a39c18e0fa25dc95a8da850d5d414bb9b13ad34293540d9cfa16d0a8a",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ed1f63fbc36d4026c417ce003b3f764d75fa12a7d663d867a0be9999bb7b42a9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ed1f63fbc36d4026c417ce003b3f764d75fa12a7d663d867a0be9999bb7b42a9",
 "ts": 1796720192.3404129
 },
 "Decay": {
@@ -5995,8 +6001,8 @@
 ],
 "req": "Level 70, 67 Str, 67 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9625747a73fd9473695996191d8e824ca27d070a7683a5918b2afa1a84ea28b9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9625747a73fd9473695996191d8e824ca27d070a7683a5918b2afa1a84ea28b9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/59e7b4ec26fa235ce45aa55b0d6d99177cec5f61f315f184f89418e937e019a2",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/59e7b4ec26fa235ce45aa55b0d6d99177cec5f61f315f184f89418e937e019a2",
 "ts": 1796720192.3404129
 },
 "Defensive Stance": {
@@ -6413,8 +6419,8 @@
 ],
 "req": "Level 16, 22 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/facbe3505f0144b5723036ef72f7e69ff833034ad7bd31d81c947549ccee1577",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/facbe3505f0144b5723036ef72f7e69ff833034ad7bd31d81c947549ccee1577",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1930abbe49be674c81288fbb5d9609d2742bd42e1fc08a34f33ff63be21ebff3",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1930abbe49be674c81288fbb5d9609d2742bd42e1fc08a34f33ff63be21ebff3",
 "ts": 1796720192.3404129
 },
 "Domhan's Despair": {
@@ -6449,8 +6455,8 @@
 ],
 "req": "Level 37, 34 Str, 34 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/716b9aa19ededc95fc5bbbe09f160c54e763004716b699a53d8f6bacb7fa99b3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/716b9aa19ededc95fc5bbbe09f160c54e763004716b699a53d8f6bacb7fa99b3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bd0ad1b0da2f73b9dde61a84ca689e743a54d6b1ff954ad2c938f1b58e4bf2a5",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bd0ad1b0da2f73b9dde61a84ca689e743a54d6b1ff954ad2c938f1b58e4bf2a5",
 "ts": 1796720192.3404129
 },
 "Double Barrel I": {
@@ -6484,8 +6490,8 @@
 "ts": 1797313275.5872715
 },
 "Double Barrel I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Double Barrel II": {
 "color": "red",
@@ -6575,8 +6581,8 @@
 ],
 "req": "Level 42"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1d7faf1a65949b654031abe5c1bfbf3260b1886de06f5b97f1a59b24e04b0a96",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1d7faf1a65949b654031abe5c1bfbf3260b1886de06f5b97f1a59b24e04b0a96",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a2e2f5d39818daca0301d3c350302e1f53456f802ad58c430172b78590cf870a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a2e2f5d39818daca0301d3c350302e1f53456f802ad58c430172b78590cf870a",
 "ts": 1796980684.186416
 },
 "Dreamer's Knell": {
@@ -6717,8 +6723,8 @@
 ],
 "req": "Level 61, 45 Str, 45 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9c82f91af6edafc3d75015d1d293c8e926259eb31c4f3d8d2fa44f410a6df7b6",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9c82f91af6edafc3d75015d1d293c8e926259eb31c4f3d8d2fa44f410a6df7b6",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b14e79c9f57a639c99ad6ab85231ea1964bb7c24cc6e01b0b4efc7eac4567db7",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b14e79c9f57a639c99ad6ab85231ea1964bb7c24cc6e01b0b4efc7eac4567db7",
 "ts": 1796980684.186416
 },
 "Dustbloom": {
@@ -6750,14 +6756,14 @@
 ],
 "req": "Level 26, 43 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/73035933b77d0e57d4fcefa8db004c4fbdabd6e80ccd8bc31d1ffcc95857130f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/73035933b77d0e57d4fcefa8db004c4fbdabd6e80ccd8bc31d1ffcc95857130f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/17cd1145aafa413a4d57d9fa4b016a504563543a4639277b7ea763a7dbbfc533",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/17cd1145aafa413a4d57d9fa4b016a504563543a4639277b7ea763a7dbbfc533",
 "ts": 1796720192.3404129
 },
 "Earthen Pillars": {
-"gem_page_ts": 1797313466.339284,
+"gem_page_ts": 1798020317.8131394,
 "req_ts": 1797307334.2238138,
-"ts": 1797907300.4907722
+"ts": 1798020317.8131394
 },
 "Earthquake": {
 "color": "red",
@@ -6953,8 +6959,9 @@
 ],
 "req": "Level 90, 84 Str, 84 Dex"
 },
-"tip_from": "page",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/99443ca465c285772574358e42b6ba068969b0be3c730cdcffc19de2df3eaf0f",
 "tip_page_ts": 1797907300.4907722,
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/99443ca465c285772574358e42b6ba068969b0be3c730cdcffc19de2df3eaf0f",
 "ts": 1797404146.7606387
 },
 "Echoing Strikes": {
@@ -7051,8 +7058,8 @@
 ],
 "req": "Level 27, 33 Str, 24 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6ddbd21e4d9edc073ffd61266874bef2cec33ca4e2ecfbc24f290a107b573fcb",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6ddbd21e4d9edc073ffd61266874bef2cec33ca4e2ecfbc24f290a107b573fcb",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/df4d04b0477e14679e1638967d4edc07c6f21a035fc24032d694652ed6aa9d07",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/df4d04b0477e14679e1638967d4edc07c6f21a035fc24032d694652ed6aa9d07",
 "ts": 1796980684.186416
 },
 "Edyrn's Tusks": {
@@ -7081,8 +7088,8 @@
 ],
 "req": "Level 11, 21 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4e22074042ffd5d907aa51693a788c9bacd1c0e282f03528b83b4937bab2e1d0",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4e22074042ffd5d907aa51693a788c9bacd1c0e282f03528b83b4937bab2e1d0",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/14fe2da63f41f5730bdfe66f43bfbc6eae650dd3c49e299600d0c63bdce7f1c6",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/14fe2da63f41f5730bdfe66f43bfbc6eae650dd3c49e299600d0c63bdce7f1c6",
 "ts": 1796720192.3404129
 },
 "Electrocute": {
@@ -7189,7 +7196,7 @@
 },
 "Elemental Armament III": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/WeaponElementalDamageSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -7431,8 +7438,8 @@
 ],
 "req": "Level 27, 24 Str, 33 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/988e7d608bef577992c9e9a3b7ba8d70d036ec8b00b623cfb39f45a80efc1a23",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/988e7d608bef577992c9e9a3b7ba8d70d036ec8b00b623cfb39f45a80efc1a23",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/767f2863b243316378bf330aa038ed3656c3149971c2341733633c82614dc13e",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/767f2863b243316378bf330aa038ed3656c3149971c2341733633c82614dc13e",
 "ts": 1796980684.186416
 },
 "Ember Fusillade": {
@@ -7544,19 +7551,19 @@
 ],
 "req": "Level 54, 67 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fdae492133323f9ee643a1ce31ef6cb2d03acb8e28d63fa4a91fe5ccf9ff7be2",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fdae492133323f9ee643a1ce31ef6cb2d03acb8e28d63fa4a91fe5ccf9ff7be2",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/413feb70d6a66145c2eabe1ad008777179d556c0873bee7efc40d804abf96df0",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/413feb70d6a66145c2eabe1ad008777179d556c0873bee7efc40d804abf96df0",
 "ts": 1796720192.3404129
 },
 "Empowered Sparks I": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/EmpoweredSparks.webp",
 "ts": 1796720192.3404129
 },
 "Empowered Sparks II": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/EmpoweredSparks.webp",
 "ts": 1796720192.3404129
 },
@@ -7679,8 +7686,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/73357d3ef6e5773f84f664be37a230c95b3d0bb2e8419d9618404568ace3e823",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/73357d3ef6e5773f84f664be37a230c95b3d0bb2e8419d9618404568ace3e823",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/de17d47cfb81eea421ba0d613451ba2ffe84ad7562edeaaf5a1525f19dafa5a2",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/de17d47cfb81eea421ba0d613451ba2ffe84ad7562edeaaf5a1525f19dafa5a2",
 "ts": 1796720192.3404129
 },
 "Engage": {
@@ -7798,9 +7805,9 @@
 "ts": 1796815639.9925888
 },
 "Ervig's Ruin": {
-"req_ts": 1797907300.4907722,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"req_ts": 1798020317.8131394,
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Escalating Totems": {
 "color": "red",
@@ -7956,7 +7963,7 @@
 },
 "Eternal Flame III": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/EternalFlameSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -8011,7 +8018,7 @@
 },
 "Everlasting Gaze": {
 "cls": "Amulets",
-"req_ts": 1797907300.4907722,
+"req_ts": 1798020317.8131394,
 "tip": {
 "base": "Azure Amulet",
 "cls": "Amulets",
@@ -8033,9 +8040,9 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/11f9fa48e972726a6dc185a6efff41cfe81e667d9b1f808735512d9809e83ccf",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/11f9fa48e972726a6dc185a6efff41cfe81e667d9b1f808735512d9809e83ccf",
-"ts": 1797907300.4907722
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c441e3941d4b682ab2f3476bc7ebf20571025784ce10edfb314afec2862d8259",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c441e3941d4b682ab2f3476bc7ebf20571025784ce10edfb314afec2862d8259",
+"ts": 1798020317.8131394
 },
 "Eviscerate": {
 "color": null,
@@ -8272,8 +8279,8 @@
 "ts": 1796720192.3404129
 },
 "Explosive Concoction Mini Flasks": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Explosive Grenade": {
 "color": null,
@@ -8565,8 +8572,8 @@
 ],
 "req": "Level 12, 19 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/483fab2ed270a09d2bef226b67696549a60e6e221fcc3d97cb6401a20fe5e580",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/483fab2ed270a09d2bef226b67696549a60e6e221fcc3d97cb6401a20fe5e580",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/09600bf715c4fb37a781f2178225a7be561b81059e45f079a74cb65c58dc5ea4",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/09600bf715c4fb37a781f2178225a7be561b81059e45f079a74cb65c58dc5ea4",
 "ts": 1796720192.3404129
 },
 "Fairgraves' Curse": {
@@ -8602,8 +8609,8 @@
 ],
 "req": "Level 45, 80 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/897ff6f4827f4df17538f4632d5bcfe423b625fd4b3a5a65fc544516f807721a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/897ff6f4827f4df17538f4632d5bcfe423b625fd4b3a5a65fc544516f807721a",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/96e6fa79d843d8a38558c00af6cb2b1b33794f35ffc44478487c256e40dab95c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/96e6fa79d843d8a38558c00af6cb2b1b33794f35ffc44478487c256e40dab95c",
 "ts": 1796871904.6693826
 },
 "Falling Thunder": {
@@ -8653,7 +8660,7 @@
 },
 "Fan the Flames": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/FanTheFlames.webp",
 "ts": 1796720192.3404129
 },
@@ -8716,8 +8723,8 @@
 ],
 "req": "Level 42"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0983e7b4868749d883262b6029a2be982852b09631b53c6dc2b25ef8d0412a6f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0983e7b4868749d883262b6029a2be982852b09631b53c6dc2b25ef8d0412a6f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5c0216065a900f7278cfb09d8fa7d67b0e6f24e0f2ab776c529600b00f6641d2",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5c0216065a900f7278cfb09d8fa7d67b0e6f24e0f2ab776c529600b00f6641d2",
 "ts": 1796980684.186416
 },
 "Feral Invocation": {
@@ -8836,8 +8843,8 @@
 ],
 "req": "Level 54, 42 Dex, 42 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2925afabaeda1dff4708fd01d88029fd4442114a938bd3ddb249e8bbf7e2b553",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2925afabaeda1dff4708fd01d88029fd4442114a938bd3ddb249e8bbf7e2b553",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b8113413b5372e79828d966ce50c1429116a3c58c1f09593a0451b1e54296912",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b8113413b5372e79828d966ce50c1429116a3c58c1f09593a0451b1e54296912",
 "ts": 1796980684.186416
 },
 "Find Weakness": {
@@ -8901,7 +8908,7 @@
 "ts": 1796815639.9925888
 },
 "Fire Penetration": {
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "seed/SkillIcons/Fire Penetration",
 "ts": 1796720192.3404129
 },
@@ -9348,8 +9355,8 @@
 ],
 "req": "Level 70, 67 Dex, 67 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8b5c90c9e745b32d8c1ab6ff40d1929b51e1cd74adf85ed24dedaeba7a780930",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8b5c90c9e745b32d8c1ab6ff40d1929b51e1cd74adf85ed24dedaeba7a780930",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3e70f50e5c965ff593952f8d7ab6ae30cfcd12152cea9ecf46be7d57fb27f0d5",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3e70f50e5c965ff593952f8d7ab6ae30cfcd12152cea9ecf46be7d57fb27f0d5",
 "ts": 1796720192.3404129
 },
 "Fortress II": {
@@ -9407,8 +9414,8 @@
 ],
 "req": "Level 4, 10 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e0054e4f6a681615c6166d368747e5ddbb14530aba1dde72cb72cd3d462902bc",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e0054e4f6a681615c6166d368747e5ddbb14530aba1dde72cb72cd3d462902bc",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0faaf4ed70a66ee2c26095c4335bda50b99ba00a5688503c96dbb428c0f65176",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0faaf4ed70a66ee2c26095c4335bda50b99ba00a5688503c96dbb428c0f65176",
 "ts": 1796720192.3404129
 },
 "Fragmentation Rounds": {
@@ -9640,13 +9647,13 @@
 },
 "Fresh Clip I": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/DamagePerBoltReloadedRecentlySupport.webp",
 "ts": 1796720192.3404129
 },
 "Fresh Clip II": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/DamagePerBoltReloadedRecentlySupport.webp",
 "ts": 1796720192.3404129
 },
@@ -10085,7 +10092,7 @@
 "explicits": [
 "Adds (503-589) to (647-713) Fire Damage",
 "Bear Skills Convert 80% of Physical Damage to Fire Damage",
-"(15-20)% reduced Attack Speed",
+"(20-15)% reduced Attack Speed",
 "+(30-40) to Strength",
 "Skills which require Glory generate (2-5) Glory every 2 seconds",
 "Enemies in your Presence have Exposure"
@@ -10106,8 +10113,8 @@
 ],
 "req": "Level 72, 94 Str, 67 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1556ba424a581fe44aab2feb73bb31a988502a8fff707c5478d966e0c4aeae74",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1556ba424a581fe44aab2feb73bb31a988502a8fff707c5478d966e0c4aeae74",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/617875f3c39b0e57b5be2a55acc05fa8c3415d7150c0da9791dba9e8f7849abe",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/617875f3c39b0e57b5be2a55acc05fa8c3415d7150c0da9791dba9e8f7849abe",
 "ts": 1796720192.3404129
 },
 "Fury of the Mountain": {
@@ -10240,7 +10247,7 @@
 },
 "Galvanic Shards": {
 "color": null,
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/BurstShotStormblast.webp",
 "ts": 1796720192.3404129
 },
@@ -10493,8 +10500,8 @@
 "req": "Level 10, 13 Str, 13 Dex"
 },
 "tip_from": "page",
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Gathering Storm": {
 "color": null,
@@ -10780,8 +10787,8 @@
 "+(10-20) to Dexterity",
 "+(10-20)% to Fire Resistance",
 "20% reduced Light Radius",
-"Enemies in your Presence are Blinded",
-"Evasion Rating is doubled while Sprinting"
+"Evasion Rating is doubled while Sprinting",
+"Enemies in your Presence are Blinded"
 ],
 "flavour": "\"It was in this forsaken land that thieves, murderers, and outcasts sought refuge: first from the Empire, and later from themselves.\" - Kylian Cyaxan",
 "implicits": [
@@ -10796,8 +10803,8 @@
 ],
 "req": "Level 11, 13 Dex, 13 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fd2ef647c38a1684ba7cdf971be334f26f492e09ff19417b08f083e3738f57e3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fd2ef647c38a1684ba7cdf971be334f26f492e09ff19417b08f083e3738f57e3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e85d823a33234b6950dd3203d830358685b5e9e43d83668ed2e221144151a84b",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e85d823a33234b6950dd3203d830358685b5e9e43d83668ed2e221144151a84b",
 "ts": 1796720192.3404129
 },
 "Glorious Carnage": {
@@ -10854,8 +10861,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/78a6629a3739334f137f7f86d8b8ca8fbdc5677fa2e5183a2c14e65ee264eb8e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/78a6629a3739334f137f7f86d8b8ca8fbdc5677fa2e5183a2c14e65ee264eb8e",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a758382f89302a680cebfac3e9300c8e7bdb26bd44436ba1d11ff7602e61dc78",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a758382f89302a680cebfac3e9300c8e7bdb26bd44436ba1d11ff7602e61dc78",
 "ts": 1796720192.3404129
 },
 "Gouge": {
@@ -10923,8 +10930,9 @@
 ],
 "req": "Level 25, 46 Int"
 },
-"tip_from": "page",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e63d89655f17f3bd006f1a2b4fc2436b74aa67c5cb71a546a212919c3ef10d02",
 "tip_page_ts": 1797907300.4907722,
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e63d89655f17f3bd006f1a2b4fc2436b74aa67c5cb71a546a212919c3ef10d02",
 "ts": 1797404458.7061558
 },
 "Graveturn Bell": {
@@ -10932,8 +10940,8 @@
 "req_current": false,
 "req_ts": 1797226919.7339816,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/Wands/Uniques/DeadRinger.webp",
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Greatwolf's Bane": {
 "color": "red",
@@ -10982,7 +10990,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Greentusk.webp",
 "tip": {
 "base": "Sanctuary Sword",
-"cls": "One Hand Swords",
+"cls": "Ezomyte One Hand Swords",
 "explicits": [
 "Adds (8-12) to (14-20) Physical Damage",
 "(10-15)% increased Attack Speed",
@@ -11004,8 +11012,8 @@
 ],
 "req": "Level 10, 11 Str, 15 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fce10ca43035f22506e2aafc8ba7bde698ff0f8dcb1d2a4526b0032f55917c76",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fce10ca43035f22506e2aafc8ba7bde698ff0f8dcb1d2a4526b0032f55917c76",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2d6b9a12bed99fc55e9c8c3683ec7c85a904401152ff5c526a5e681d54159f06",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2d6b9a12bed99fc55e9c8c3683ec7c85a904401152ff5c526a5e681d54159f06",
 "ts": 1796980684.186416
 },
 "Grim Bargain": {
@@ -11161,8 +11169,8 @@
 "cls": "Sceptres",
 "explicits": [
 "50% reduced Spirit",
-"Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage",
 "Gain 25% of Damage as Extra Cold Damage",
+"Allies in your Presence deal (15-23) to (28-35) added Attack Cold Damage",
 "50% of your Base Life Regeneration is granted to Allies in your Presence",
 "+(20-30) to Intelligence",
 "25% increased Light Radius",
@@ -11179,8 +11187,8 @@
 ],
 "req": "Level 65, 17 Str, 38 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bc7662b730c36db30d1476caf3c175ed8add521fd95e342ddbf319497d1aa1a3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bc7662b730c36db30d1476caf3c175ed8add521fd95e342ddbf319497d1aa1a3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ae2b5ffd0dcfa0e03575294ca77f126f577f6dfc5cab8b7dfb132bc10aace59f",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ae2b5ffd0dcfa0e03575294ca77f126f577f6dfc5cab8b7dfb132bc10aace59f",
 "ts": 1796720192.3404129
 },
 "Guiding Palm of the Heart": {
@@ -11213,8 +11221,8 @@
 ],
 "req": "Level 65, 17 Str, 38 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/dfadc5ccca2d96ab2f6338dd6281b6d503e6ea6053604292b046d14de28c25dc",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/dfadc5ccca2d96ab2f6338dd6281b6d503e6ea6053604292b046d14de28c25dc",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e28a17244047e948196cdbdd2e0d290252ad9dc35420d86bf7c8b51666ff32a3",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e28a17244047e948196cdbdd2e0d290252ad9dc35420d86bf7c8b51666ff32a3",
 "ts": 1796720192.3404129
 },
 "Guiding Palm of the Mind": {
@@ -11247,8 +11255,8 @@
 ],
 "req": "Level 65, 17 Str, 38 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cc6d2464690cf0c8969177dfd75796a7bb8cf8509b8d1f29eec7c77cd4d17c9b",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cc6d2464690cf0c8969177dfd75796a7bb8cf8509b8d1f29eec7c77cd4d17c9b",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/080dcfcdbaa85ab3e8d2591437419e5c992997bce9a23df7bcf3b1b5585d139b",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/080dcfcdbaa85ab3e8d2591437419e5c992997bce9a23df7bcf3b1b5585d139b",
 "ts": 1796720192.3404129
 },
 "Haemocrystals": {
@@ -11502,14 +11510,14 @@
 ],
 "req": "Level 26"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2df056934fa91de445482258c8be302a9e8878630e17489e304d485993cbb6f7",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2df056934fa91de445482258c8be302a9e8878630e17489e304d485993cbb6f7",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e8d09f0810e9052a47e7402ce6dc2c7b6dfe167ed35dde10c49690fab0aaf3eb",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e8d09f0810e9052a47e7402ce6dc2c7b6dfe167ed35dde10c49690fab0aaf3eb",
 "ts": 1796980684.186416
 },
 "Hand of the Lords": {
-"req_ts": 1797907300.4907722,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"req_ts": 1798020317.8131394,
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Harmonic Remnants I": {
 "color": "blue",
@@ -11592,8 +11600,8 @@
 "props": [],
 "req": "Level 50"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/10e517f9e2fa59a11f5ad06f42338881f457138d81522f2c80df3ef5a5852a2f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/10e517f9e2fa59a11f5ad06f42338881f457138d81522f2c80df3ef5a5852a2f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/308018343235579f69379a9a9ba0a0a62b9fb31fa729a4a804334cf49fd3dd4a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/308018343235579f69379a9a9ba0a0a62b9fb31fa729a4a804334cf49fd3dd4a",
 "ts": 1796720192.3404129
 },
 "Heightened Charges": {
@@ -11914,8 +11922,8 @@
 ],
 "req": "Level 27, 33 Str, 24 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/502224c1e76dd9e32d941004e59a1b42641e0e1a167d9d79137cc931b7cb1273",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/502224c1e76dd9e32d941004e59a1b42641e0e1a167d9d79137cc931b7cb1273",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bb3d657957fafac8911ceba8cc861c8a0233b98d942f494e52c7599ae133d1a2",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bb3d657957fafac8911ceba8cc861c8a0233b98d942f494e52c7599ae133d1a2",
 "ts": 1796980684.186416
 },
 "Hinekora's Sight": {
@@ -11944,8 +11952,8 @@
 ],
 "req": "Level 24"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/dc500fee9d7904304650848f5d3fd0c162d0785cc57651f98242d1f6003365a7",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/dc500fee9d7904304650848f5d3fd0c162d0785cc57651f98242d1f6003365a7",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d6add336bb3224808656013397f2701ed53c733789433a9984d0a8ea3147c099",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d6add336bb3224808656013397f2701ed53c733789433a9984d0a8ea3147c099",
 "ts": 1796720192.3404129
 },
 "Hinekora's Will": {
@@ -11976,8 +11984,8 @@
 ],
 "req": "Level 44"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6f2d7e09717c5392227d64131bd1bebde33ab6f1eeabfef60b5dcacf8cdb7a8d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6f2d7e09717c5392227d64131bd1bebde33ab6f1eeabfef60b5dcacf8cdb7a8d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1abc1fea235a1cfee7ef261c337d25544f02c596729984f1d5c5cc70529e146c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1abc1fea235a1cfee7ef261c337d25544f02c596729984f1d5c5cc70529e146c",
 "ts": 1797113687.5594585
 },
 "Holy Descent": {
@@ -12306,7 +12314,7 @@
 },
 "Icefang's Orbit": {
 "cls": "Rings",
-"req_ts": 1797907300.4907722,
+"req_ts": 1798020317.8131394,
 "tip": {
 "base": "Iron Ring",
 "cls": "Rings",
@@ -12327,9 +12335,9 @@
 ],
 "req": "Level 36"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/19ceed4e733bf1c05aa2261d784a942e46714109270e84d9e31fcec26d3e2fe5",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/19ceed4e733bf1c05aa2261d784a942e46714109270e84d9e31fcec26d3e2fe5",
-"ts": 1797907300.4907722
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/51061d41d24a12cd98b5c4097e28b0da4c890121530ccd2c83b184cc16d96804",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/51061d41d24a12cd98b5c4097e28b0da4c890121530ccd2c83b184cc16d96804",
+"ts": 1798020317.8131394
 },
 "Icetomb": {
 "cls": "Body Armours",
@@ -12361,8 +12369,8 @@
 ],
 "req": "Level 16, 17 Str, 17 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/191487a36f7f310f3b9daf741dac7cdad4b326b46732c4bdfe5f117d2887afa7",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/191487a36f7f310f3b9daf741dac7cdad4b326b46732c4bdfe5f117d2887afa7",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c1c18f8c75627b34d49f32b39773ecad343b26455b1d16b4e8f5007f8576add9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c1c18f8c75627b34d49f32b39773ecad343b26455b1d16b4e8f5007f8576add9",
 "ts": 1796720192.3404129
 },
 "Idle Hands": {
@@ -12394,8 +12402,8 @@
 ],
 "req": "Level 28, 36 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c5bbc8ed31ed5249da5c3137329f9aacce4e5c6a1dfedccd440715f42f4951b4",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c5bbc8ed31ed5249da5c3137329f9aacce4e5c6a1dfedccd440715f42f4951b4",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63e10cc496f01ecdcf8f0fbefe653b847c170904e7c43e6bc3cbdc138c5631f9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63e10cc496f01ecdcf8f0fbefe653b847c170904e7c43e6bc3cbdc138c5631f9",
 "ts": 1796720192.3404129
 },
 "Igniferis": {
@@ -12548,8 +12556,8 @@
 ],
 "req": "Level 30"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/14a94091fcdbd10e72bc357f18331ac9a93089e77b7f7076c8d873dec3b61129",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/14a94091fcdbd10e72bc357f18331ac9a93089e77b7f7076c8d873dec3b61129",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e2a9d65c4a8e0302c1fbebe5e12dc53f36c2fcf72684a381352b6801fce57ec9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e2a9d65c4a8e0302c1fbebe5e12dc53f36c2fcf72684a381352b6801fce57ec9",
 "ts": 1796720192.3404129
 },
 "Imminent Doom": {
@@ -12851,13 +12859,13 @@
 },
 "Inexorable Critical I": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/InevitableCriticalsSupport.webp",
 "ts": 1796720192.3404129
 },
 "Inexorable Critical II": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/InevitableCriticalsSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -12950,7 +12958,7 @@
 "req_current": false,
 "req_ts": 1796722045.2915716,
 "src": "seed/2DItems/Infernoclasp",
-"tip_page_ts": 1797907300.4907722,
+"tip_page_ts": 1798020317.8131394,
 "ts": 1796720192.3404129
 },
 "Infusion Inhibitor": {
@@ -12984,7 +12992,7 @@
 },
 "Inhibitor": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/InhibitorSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -13116,8 +13124,8 @@
 ],
 "req": "Level 45, 41 Str, 41 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c90b86c546a493ffffc041cdad01b25c289d892d8e3fdd93e9d94dd417edf1ab",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c90b86c546a493ffffc041cdad01b25c289d892d8e3fdd93e9d94dd417edf1ab",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63b90b2f2f495e098a5176658711e85d5f7a7794e8b6f8254035563925f7665b",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63b90b2f2f495e098a5176658711e85d5f7a7794e8b6f8254035563925f7665b",
 "ts": 1796720192.3404129
 },
 "Iter Exilium": {
@@ -13158,13 +13166,13 @@
 },
 "Jagged Ground I": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/JaggedGroundSupport.webp",
 "ts": 1796720192.3404129
 },
 "Jagged Ground II": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/JaggedGroundSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -13197,8 +13205,8 @@
 ],
 "req": "Level 54, 72 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6b77cdea156ef375e22bfb36413977cedd3fb0e156612cda4d318919c5791c7a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6b77cdea156ef375e22bfb36413977cedd3fb0e156612cda4d318919c5791c7a",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cdf5a11fa0ec7ca7dcfc99d169e10edb2d3bfcc35aaad4606f0e25d8db19fe56",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cdf5a11fa0ec7ca7dcfc99d169e10edb2d3bfcc35aaad4606f0e25d8db19fe56",
 "ts": 1796815639.9925888
 },
 "Keelhaul": {
@@ -13228,8 +13236,8 @@
 "props": [],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f1649c7727fa649ed0550ba9d9df59ab925fc32a094315eb2b7f42ed58567212",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f1649c7727fa649ed0550ba9d9df59ab925fc32a094315eb2b7f42ed58567212",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a29abfd83335fe5d745b47c9f91e21def7411d8f31051d2b72cc519413801a24",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a29abfd83335fe5d745b47c9f91e21def7411d8f31051d2b72cc519413801a24",
 "ts": 1796720192.3404129
 },
 "Keeper of the Arc": {
@@ -13258,8 +13266,8 @@
 ],
 "req": "Level 62, 36 Str, 36 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/53748df3c840cb57314ab3b728b97aee1efd8ec3de35a20d287578a8e6811e86",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/53748df3c840cb57314ab3b728b97aee1efd8ec3de35a20d287578a8e6811e86",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/54525f20574fd2db3e1efb38c2c4586633fa0e43698935b081ceee2c87bf8a1c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/54525f20574fd2db3e1efb38c2c4586633fa0e43698935b081ceee2c87bf8a1c",
 "ts": 1796720192.3404129
 },
 "Killing Palm": {
@@ -13324,8 +13332,8 @@
 ],
 "req": "Level 45, 32 Dex, 32 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6a8d180c3b9bce87e3a05ad7fcb41ad621b1ee95601658c261ec8c40713259f9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6a8d180c3b9bce87e3a05ad7fcb41ad621b1ee95601658c261ec8c40713259f9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da5adba120890fc4831b8c5c20be4b765caf15ee5cca52e64d37a3318a070633",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da5adba120890fc4831b8c5c20be4b765caf15ee5cca52e64d37a3318a070633",
 "ts": 1796720192.3404129
 },
 "Kingsguard": {
@@ -13377,9 +13385,9 @@
 "ts": 1796720192.3404129
 },
 "Legacy of Eyes of the Runefather": {
-"gem_page_ts": 1797313466.339284,
+"gem_page_ts": 1798020317.8131394,
 "req_ts": 1797307334.2238138,
-"ts": 1797907300.4907722
+"ts": 1798020317.8131394
 },
 "Legionstride": {
 "cls": "Boots",
@@ -13408,8 +13416,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f31d0fabaf35a0952e34b0342c717cf3c0474d067023ee49bd7701d27393f1a5",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f31d0fabaf35a0952e34b0342c717cf3c0474d067023ee49bd7701d27393f1a5",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/099dda3698d1d3b6c03b1e6d127e179d457b8eb99f939512068892f63bedb0f1",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/099dda3698d1d3b6c03b1e6d127e179d457b8eb99f939512068892f63bedb0f1",
 "ts": 1796720192.3404129
 },
 "Leylines": {
@@ -13470,13 +13478,13 @@
 ],
 "req": "Level 2"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/56b713ccd2639b0dac0d710ce5131f3e8c6a860c385f3d69b4a6018d76209286",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/56b713ccd2639b0dac0d710ce5131f3e8c6a860c385f3d69b4a6018d76209286",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9610083f2f2775d86b62e647ea97229bd552d5734fb35ffa7b8765f7f50900e9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9610083f2f2775d86b62e647ea97229bd552d5734fb35ffa7b8765f7f50900e9",
 "ts": 1796720192.3404129
 },
 "Lighting Penetration": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Lightning Arrow": {
 "color": "green",
@@ -13743,8 +13751,8 @@
 ],
 "req": "Level 35"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9af730dc00ae59d45be6ab5551483ce40924afe3844cdf7d05dc62f6f0923943",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9af730dc00ae59d45be6ab5551483ce40924afe3844cdf7d05dc62f6f0923943",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b0ead66dc99376c00190c0b1d60b5e4d6967af5406fcea3597d159de2e2a2174",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b0ead66dc99376c00190c0b1d60b5e4d6967af5406fcea3597d159de2e2a2174",
 "ts": 1796720192.3404129
 },
 "Liminal Coil": {
@@ -13775,8 +13783,8 @@
 ],
 "req": "Level 65, 114 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0eeff16c7319a11cc3948e6774a017fa3f2d6f95725955de7320267a9799f633",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0eeff16c7319a11cc3948e6774a017fa3f2d6f95725955de7320267a9799f633",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/011df3ff23a59ec560f885d3872b5a0f5b4889c1fddfbbe3517fc76688ec8b28",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/011df3ff23a59ec560f885d3872b5a0f5b4889c1fddfbbe3517fc76688ec8b28",
 "ts": 1796720192.3404129
 },
 "Living Bomb": {
@@ -13848,8 +13856,8 @@
 "ts": 1797313275.5872715
 },
 "Long Fuse I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Long Fuse II": {
 "color": "red",
@@ -14073,8 +14081,8 @@
 ],
 "req": "Level 65, 79 Str, 57 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/251407be9b04919c2826069fd905b793d0784731a4836c622aec49b4c56e2367",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/251407be9b04919c2826069fd905b793d0784731a4836c622aec49b4c56e2367",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/42ee509c19184a14875ad1cd7089d7239387438db60452240da62041d2080540",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/42ee509c19184a14875ad1cd7089d7239387438db60452240da62041d2080540",
 "ts": 1797113687.5594585
 },
 "Malignant Growth": {
@@ -14202,7 +14210,7 @@
 },
 "Mark for Death": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/SingleOutSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -14317,8 +14325,8 @@
 "props": [],
 "req": "Level 40"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/867d283ae24e2917c828e8356ae91d77dcbde02424815aa3dc8829fb523b4a0d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/867d283ae24e2917c828e8356ae91d77dcbde02424815aa3dc8829fb523b4a0d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/83df6b0c7edc6e7cf75864878ae564a67156d4d39871ea9e3dce92889f6fe8c7",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/83df6b0c7edc6e7cf75864878ae564a67156d4d39871ea9e3dce92889f6fe8c7",
 "ts": 1796720192.3404129
 },
 "Meginord's Pride": {
@@ -14374,8 +14382,8 @@
 "props": [],
 "req": "Level 60"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/27110d02895bf247433a05e2abce6602ecf00ac9e0de6c6c46bb516152a4c507",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/27110d02895bf247433a05e2abce6602ecf00ac9e0de6c6c46bb516152a4c507",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ac51a30280db7cf5553858a876f0ae040b5eb3eceb69001d39b591f65f2a7a0d",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ac51a30280db7cf5553858a876f0ae040b5eb3eceb69001d39b591f65f2a7a0d",
 "ts": 1796720192.3404129
 },
 "Midnight Braid": {
@@ -14403,13 +14411,13 @@
 "props": [],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5c59934c374f6ad9fc3636e9360f99f14d7a19b04535a7e8596b0d96348685ac",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5c59934c374f6ad9fc3636e9360f99f14d7a19b04535a7e8596b0d96348685ac",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e4a9f22572b47661a8c693dd7645cf30d351e465ba9baff31a3d05d420565afe",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e4a9f22572b47661a8c693dd7645cf30d351e465ba9baff31a3d05d420565afe",
 "ts": 1796720192.3404129
 },
 "Mirage Archer": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/LingeringMirageSkill.webp",
 "ts": 1796720192.3404129
 },
@@ -14694,8 +14702,8 @@
 ],
 "req": "Level 57, 81 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ff048a4712e876d49a54402484ecd18fe6668eceb055ff344ee15aa9ac2269c5",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ff048a4712e876d49a54402484ecd18fe6668eceb055ff344ee15aa9ac2269c5",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6e599fc2c12a77ce3d5040021bf3431d144a83ab331bdd7fffcb3f577204ad6a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6e599fc2c12a77ce3d5040021bf3431d144a83ab331bdd7fffcb3f577204ad6a",
 "ts": 1796720192.3404129
 },
 "Mysticism I": {
@@ -14789,8 +14797,8 @@
 ],
 "req": "Level 57, 101 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e2fc0afdea07d6de03db3e363fb4be2a6c057542bf19a220a0ea25a8234f59f8",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e2fc0afdea07d6de03db3e363fb4be2a6c057542bf19a220a0ea25a8234f59f8",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/96250c1870726f500db0fbfbb550596faa862b52c6691a5273afd5c1848dfcf2",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/96250c1870726f500db0fbfbb550596faa862b52c6691a5273afd5c1848dfcf2",
 "ts": 1796720192.3404129
 },
 "Ngamahu's Fire": {
@@ -14887,8 +14895,8 @@
 ],
 "req": "Level 42"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ea27508d4a8f290a774971039c553aa71a7a138fd408fb8a3c0f2dadc1b58c0b",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ea27508d4a8f290a774971039c553aa71a7a138fd408fb8a3c0f2dadc1b58c0b",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6711abb6c296adf4a5d5a408791e1ece7512a61dd3a861cf8db9521bd684ebb8",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6711abb6c296adf4a5d5a408791e1ece7512a61dd3a861cf8db9521bd684ebb8",
 "ts": 1796980684.186416
 },
 "Nightmare": {
@@ -14957,8 +14965,8 @@
 ],
 "req": "Level 45, 56 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d1d304a97554a7e6bea196ae1965ae191cb99e2bc30eaea4e01bd3c3f79e2ad5",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d1d304a97554a7e6bea196ae1965ae191cb99e2bc30eaea4e01bd3c3f79e2ad5",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/30fbdc7ed48ae43834b50676132b452af31fb9770e918e920a4598e9ddaaa50a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/30fbdc7ed48ae43834b50676132b452af31fb9770e918e920a4598e9ddaaa50a",
 "ts": 1796720192.3404129
 },
 "Nightwalker": {
@@ -14990,13 +14998,13 @@
 ],
 "req": "Level 5, 7 Dex, 7 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f271f881ab9aad71499cf3c2301cd66868aff86ce76f7920d66a54111876ec0a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f271f881ab9aad71499cf3c2301cd66868aff86ce76f7920d66a54111876ec0a",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ff141cdc7e96245e2cf7504d69967943153ba2850878e1f3fd1c19bf3f5f43cf",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ff141cdc7e96245e2cf7504d69967943153ba2850878e1f3fd1c19bf3f5f43cf",
 "ts": 1796980684.186416
 },
 "Nova Projectiles II": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/NovaProjectilesSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -15071,8 +15079,8 @@
 ],
 "req": "Level 33, 26 Str, 26 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e27d267b09eb35229d3c47ce2d0265ebff481d3a20e95268f04e460ecf262815",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e27d267b09eb35229d3c47ce2d0265ebff481d3a20e95268f04e460ecf262815",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/34c4a54e900e62c7634397b7a53562a4a0ff5e82c06c23cb3c7d06600720616f",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/34c4a54e900e62c7634397b7a53562a4a0ff5e82c06c23cb3c7d06600720616f",
 "ts": 1796720192.3404129
 },
 "Oil Barrage": {
@@ -15191,8 +15199,8 @@
 "props": [],
 "req": "Level 60"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0d20761007f330ed37f497312689a8761d55c0b3c3825de5a3a6b143ae6f2791",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0d20761007f330ed37f497312689a8761d55c0b3c3825de5a3a6b143ae6f2791",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f51e60749a7b510e81f1885eedf32a5e1bc610b20f80b7c2c7e07c74a5b39239",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f51e60749a7b510e81f1885eedf32a5e1bc610b20f80b7c2c7e07c74a5b39239",
 "ts": 1796720192.3404129
 },
 "Open Wound": {
@@ -15319,8 +15327,8 @@
 ],
 "req": "Level 20"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/eca7e7882f3e319383a6dd9bc56ff0e5d9c56b23668bb23759c6df37fd7c148a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/eca7e7882f3e319383a6dd9bc56ff0e5d9c56b23668bb23759c6df37fd7c148a"
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5c302dc69d7f664f6164bb2b9fef663849f91e3f4b9e8f1d305a6d3e032d7863",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5c302dc69d7f664f6164bb2b9fef663849f91e3f4b9e8f1d305a6d3e032d7863"
 },
 "Oro's Sacrifice": {
 "cls": "Two Hand Swords",
@@ -15356,8 +15364,8 @@
 ],
 "req": "Level 54, 62 Str, 44 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5da418b539fc894ae92c5b4f6ebf70cbf1ea87744bffb990f05a3d2aca650492",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5da418b539fc894ae92c5b4f6ebf70cbf1ea87744bffb990f05a3d2aca650492",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1997030ef5a8e62585e13fffe83ee163b92f081989c8cb8c6f6e017582d9cd73",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1997030ef5a8e62585e13fffe83ee163b92f081989c8cb8c6f6e017582d9cd73",
 "ts": 1796980684.186416
 },
 "Overamplification": {
@@ -15422,7 +15430,7 @@
 },
 "Overcharge": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/OverchargeSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -15527,11 +15535,11 @@
 "cls": "Sceptres",
 "explicits": [
 "100% reduced Spirit",
-"Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage",
 "Gain 27% of Damage as Extra Chaos Damage",
+"Allies in your Presence deal (13-17) to (25-37) added Attack Chaos Damage",
 "+(7-13) to all Attributes",
 "23% reduced Light Radius",
-"(-13-13)% reduced Skill Effect Duration",
+"(13--13)% reduced Skill Effect Duration",
 "Grants effect of Dreaming Gloom Shrine"
 ],
 "flavour": "\"We sometimes fail. We sometimes succeed. Who determines one from the other? I now know we can never be made One, if we are bore of differing desires. And yet, I have hope for a new truth. And I will see it... made real.\" - The Benevolent Dreamer",
@@ -15545,13 +15553,13 @@
 ],
 "req": "Level 65, 17 Str, 38 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9f80695dc6452a24fb473145fd14971298e337b27d3ec5cafa845e2cd9ea9275",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9f80695dc6452a24fb473145fd14971298e337b27d3ec5cafa845e2cd9ea9275",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e26251aced0a45787510a3e93c993acafc9c288e2ba0df6528fbf890122aad1c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e26251aced0a45787510a3e93c993acafc9c288e2ba0df6528fbf890122aad1c",
 "ts": 1796720192.3404129
 },
 "Pandemonius": {
 "cls": "Amulets",
-"req_ts": 1797907300.4907722,
+"req_ts": 1798020317.8131394,
 "tip": {
 "base": "Lapis Amulet",
 "cls": "Amulets",
@@ -15571,9 +15579,9 @@
 ],
 "req": "Level 52"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/764a480a35566f95e984f51d3dec07abf79e73fc90a040f3ff411ff08ab1ed8b",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/764a480a35566f95e984f51d3dec07abf79e73fc90a040f3ff411ff08ab1ed8b",
-"ts": 1797907300.4907722
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e09faf1901dcdf0b76ba40e08a9e8208194cf7c101464dfe93cf3469e1d23475",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e09faf1901dcdf0b76ba40e08a9e8208194cf7c101464dfe93cf3469e1d23475",
+"ts": 1798020317.8131394
 },
 "Parry": {
 "color": null,
@@ -15629,7 +15637,7 @@
 "explicits": [
 "(250-300)% increased Physical Damage",
 "(30-50)% increased Projectile Speed",
-"(20-30)% reduced Attack Speed",
+"(30-20)% reduced Attack Speed",
 "You can apply +(10-15) Maximum Impales on targets",
 "Inactive Ammunition Skills Overload a bolt every second",
 "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres"
@@ -15648,8 +15656,8 @@
 ],
 "req": "Level 65, 89 Str, 89 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/48aa78a074900df400fe03bb8a1dc4ed9c95af2115ae7044276e93973ef2711d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/48aa78a074900df400fe03bb8a1dc4ed9c95af2115ae7044276e93973ef2711d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/586e94017195e25e9bfb974be292852bd0c6c4ac67c03f84108824d0a6e8a1f5",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/586e94017195e25e9bfb974be292852bd0c6c4ac67c03f84108824d0a6e8a1f5",
 "ts": 1797113687.5594585
 },
 "Perfect Strike": {
@@ -16121,7 +16129,7 @@
 },
 "Pin I": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/PinSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -16395,8 +16403,8 @@
 ],
 "req": "Level 54, 37 Str, 37 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6f5194dcb2dd2d2b07dfd1c72da402d00df5fdf9c5aa081becf28ff2d2d78559",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6f5194dcb2dd2d2b07dfd1c72da402d00df5fdf9c5aa081becf28ff2d2d78559"
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebeb4243e74b2c985d2d3e24532451701a50047aeddc708dc602915b02644238",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebeb4243e74b2c985d2d3e24532451701a50047aeddc708dc602915b02644238"
 },
 "Poison I": {
 "color": "green",
@@ -16726,13 +16734,13 @@
 ],
 "req": "Level 33, 26 Dex, 26 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0e1b009ed2f677c801046c292d8dd15c5a3a6d6068c1547c7a389cca7f994b81",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0e1b009ed2f677c801046c292d8dd15c5a3a6d6068c1547c7a389cca7f994b81",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7a280fb625fcc2979e2ea73efcbf8ed43d11efd52dc899ff3c4ab4a086e2b7c0",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7a280fb625fcc2979e2ea73efcbf8ed43d11efd52dc899ff3c4ab4a086e2b7c0",
 "ts": 1796720192.3404129
 },
 "Practical Magic I": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/StunningMagic.webp",
 "ts": 1796720192.3404129
 },
@@ -16826,7 +16834,7 @@
 },
 "Profanity II": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ProfanitySupport.webp",
 "ts": 1796720192.3404129
 },
@@ -16874,31 +16882,31 @@
 },
 "Projectile Acceleration I": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/FasterProjectilesSupport.webp",
 "ts": 1796720192.3404129
 },
 "Projectile Acceleration II": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/FasterProjectilesSupport.webp",
 "ts": 1796720192.3404129
 },
 "Projectile Acceleration III": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/FasterProjectilesSupport.webp",
 "ts": 1796720192.3404129
 },
 "Projectile Deceleration I": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/SlowerProjectilesSupport.webp",
 "ts": 1796720192.3404129
 },
 "Projectile Deceleration II": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/SlowerProjectilesSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -17093,9 +17101,9 @@
 "cls": "Vaal Body Armours",
 "explicits": [
 "(60-80)% increased Evasion Rating",
-"Gain Deflection Rating equal to (40-60)% of Evasion Rating",
 "+(60-80) to maximum Life",
 "+(17-31)% to Chaos Resistance",
+"Gain Deflection Rating equal to (40-60)% of Evasion Rating",
 "(10-20) Life Regeneration per second",
 "Cannot be Poisoned"
 ],
@@ -17111,8 +17119,8 @@
 ],
 "req": "Level 36, 59 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f477ca550ce89c6d9065f5c661e95a9407a4778c0db6afae1352a3293d42012f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f477ca550ce89c6d9065f5c661e95a9407a4778c0db6afae1352a3293d42012f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7e41d5885182587510f6e53fc20427033cb3d2c33bd99d091cb57603cb978f3f",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7e41d5885182587510f6e53fc20427033cb3d2c33bd99d091cb57603cb978f3f",
 "ts": 1796720192.3404129
 },
 "Quench": {
@@ -17174,8 +17182,8 @@
 ],
 "req": "Level 16, 25 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3f71fd959ffc3b94712fb5cd012a5788fd693140b153db1761f248b3c3aa04a1",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3f71fd959ffc3b94712fb5cd012a5788fd693140b153db1761f248b3c3aa04a1",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0f06bb2249ca337b2d69cd4fdaa50ad38f9e5c14376125e8406621641b5d1e5b",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0f06bb2249ca337b2d69cd4fdaa50ad38f9e5c14376125e8406621641b5d1e5b",
 "ts": 1796720192.3404129
 },
 "Raging Cry": {
@@ -17476,7 +17484,7 @@
 },
 "Rapid Attacks III": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/FasterAttack.webp",
 "ts": 1796720192.3404129
 },
@@ -17603,8 +17611,8 @@
 ],
 "req": "Level 75, 107 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d15e702ab47b148ba90ba80fd6abc6c78e74003eb54f64fc43a5e22f982a8083",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d15e702ab47b148ba90ba80fd6abc6c78e74003eb54f64fc43a5e22f982a8083",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fd5704a4541b2c525b707f88d69e9341277665f367688ef81c604ef0583a78a8",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fd5704a4541b2c525b707f88d69e9341277665f367688ef81c604ef0583a78a8",
 "ts": 1796720192.3404129
 },
 "Ravenous Swarm": {
@@ -17642,9 +17650,9 @@
 "ts": 1796720192.3404129
 },
 "Reach of Night": {
-"req_ts": 1797907300.4907722,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"req_ts": 1798020317.8131394,
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Rearm I": {
 "color": "green",
@@ -17735,8 +17743,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/65fe4fb1b8138c302169c6719069711ce45b7b882b4ed17bfe441eca9722249f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/65fe4fb1b8138c302169c6719069711ce45b7b882b4ed17bfe441eca9722249f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5df87b7de4e890c6f9c52fd170bf3fa1512715ba2256d097c1ff9bebe83f80cd",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5df87b7de4e890c6f9c52fd170bf3fa1512715ba2256d097c1ff9bebe83f80cd",
 "ts": 1796720192.3404129
 },
 "Redblade Banner": {
@@ -17770,8 +17778,8 @@
 ],
 "req": "Level 33, 48 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/04461274ca948f3e96bf34791e8e5baf6506006cb1a398f98580a8a674d61efc",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/04461274ca948f3e96bf34791e8e5baf6506006cb1a398f98580a8a674d61efc",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0e2e4510c818fb8733d0f6ea9e487d325f9c8c97e2ae66d7d14108aae68d92a3",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0e2e4510c818fb8733d0f6ea9e487d325f9c8c97e2ae66d7d14108aae68d92a3",
 "ts": 1796871904.6693826
 },
 "Redemption": {
@@ -17787,7 +17795,7 @@
 "explicits": [
 "(300-400)% increased Physical Damage",
 "Hits with this Weapon have no Critical Damage Bonus",
-"(20-40)% reduced Cooldown Recovery Rate",
+"(40-20)% reduced Cooldown Recovery Rate",
 "Gain 1 Explosive Rhythm every (1-2) time you use a Grenade Skill\nRemove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
 ],
 "flavour": "\"The time has passed for diplomacy! If they will not respect House Azadi, then let them die gloriously... and loudly. We are the masters of the Death Trades!\" - Ratha Azadi",
@@ -17804,8 +17812,8 @@
 ],
 "req": "Level 65, 104 Str, 52 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63342080c2f0bad2d65b11b7c74c39543cfe7fc3cf428c01100c6bdc5d8db88c",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63342080c2f0bad2d65b11b7c74c39543cfe7fc3cf428c01100c6bdc5d8db88c",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a5f303e9f8cb6ad63586c21befff69cbfa3d046e64c034d5b533a9b1e2ab803f",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/a5f303e9f8cb6ad63586c21befff69cbfa3d046e64c034d5b533a9b1e2ab803f",
 "ts": 1796720192.3404129
 },
 "Redflare Conduit": {
@@ -17838,13 +17846,13 @@
 ],
 "req": "Level 33, 31 Dex, 31 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7485711d4310032ccfaabf8ff2105007f6df7fabf89e9e1b0260bebf1d0b4be2",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7485711d4310032ccfaabf8ff2105007f6df7fabf89e9e1b0260bebf1d0b4be2",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c309eca9ab5de75283fa1a1b6e694afab1d6aa8dd81ff5fb89c471d72ce06787",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c309eca9ab5de75283fa1a1b6e694afab1d6aa8dd81ff5fb89c471d72ce06787",
 "ts": 1796720192.3404129
 },
 "Refraction III": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/TemperedValourSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -17913,8 +17921,8 @@
 "ts": 1797313275.5872715
 },
 "Reinforced Totems I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Reinforced Totems II": {
 "color": "red",
@@ -17960,7 +17968,7 @@
 "+(175-225) to maximum Life",
 "(20-30)% increased Magnitude of Bleeding you inflict",
 "Losing Life causes you to gain that much Corrupted Blood",
-"(25-100)% reduced additional Life Loss from Corrupted Blood",
+"(100-25)% reduced additional Life Loss from Corrupted Blood",
 "When Corrupted Blood reaches half your maximum Life, remove it to gain Petrified Blood"
 ],
 "flavour": "\"My wife, her sons, the city of Sarn – all deserve death. Let their ungrateful blood flow. Let the city burn. Drink your fill of their penance. Tonight, we begin anew.\" - Emperor Romira Phrecian",
@@ -17973,8 +17981,8 @@
 ],
 "req": "Level 60"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/14ded35c90c1a6f0f06189291d8ab3c93ead0d81a4b491f3d0c76a72c480b163",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/14ded35c90c1a6f0f06189291d8ab3c93ead0d81a4b491f3d0c76a72c480b163",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9b6d03851be0f4279ce005b9c80cb9886c74d56ec11727122f2d3cd0c79b9e97",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9b6d03851be0f4279ce005b9c80cb9886c74d56ec11727122f2d3cd0c79b9e97",
 "ts": 1797113687.5594585
 },
 "Relentless Stun": {
@@ -18010,13 +18018,13 @@
 },
 "Remnant Potency I": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/InterludeSupport.webp",
 "ts": 1796720192.3404129
 },
 "Remnant Potency II": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/InterludeSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -18077,9 +18085,9 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/InterludeSupport.webp"
 },
 "Remnant Resonance Support": {
-"gem_page_ts": 1797313466.339284,
+"gem_page_ts": 1798020317.8131394,
 "req_ts": 1797307334.2238138,
-"ts": 1797907300.4907722
+"ts": 1798020317.8131394
 },
 "Remnants of Kalguur": {
 "color": null,
@@ -18257,8 +18265,8 @@
 "req_current": false,
 "req_ts": 1796722045.2915716,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/RequiemChargeSkillCrossbow.webp",
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Resilient Shades I": {
 "color": "blue",
@@ -18431,8 +18439,8 @@
 ],
 "req": "Level 8"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1413d663f36e0c0fff77f5eb6222e57e9690594fdcade458acf0a7872211ae09",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1413d663f36e0c0fff77f5eb6222e57e9690594fdcade458acf0a7872211ae09",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/32107c79d8aa1e66ffcd5dec1601128c9283d060a9046c736c2035930b084542",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/32107c79d8aa1e66ffcd5dec1601128c9283d060a9046c736c2035930b084542",
 "ts": 1796720192.3404129
 },
 "Reverie": {
@@ -18450,7 +18458,7 @@
 "-10% to Fire Resistance",
 "+(17-23)% to Chaos Resistance",
 "Cannot use Life Flasks\nNon-Unique Life Flasks apply their Effects constantly\nRecovery from Life Flasks cannot be Instant\nRecovery from your Life Flasks cannot be applied to anything other than you",
-"(60-70)% less Life Flask Recovery"
+"(70-60)% less Life Flask Recovery"
 ],
 "flavour": "\"Do not despair! Give yourself to the woods! Become empty, and the Goddess will find you. From within her roots... you shall be restored.\" - Cirel of Caer Tarth",
 "implicits": [
@@ -18465,8 +18473,8 @@
 ],
 "req": "Level 28, 26 Str, 26 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/647983886cd09bea3b18b80203b2a52dc36df904eb102abeaa11e515f691ae37",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/647983886cd09bea3b18b80203b2a52dc36df904eb102abeaa11e515f691ae37",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/291280f4b33f6a55fc86c24eac41392fbf3f94c68b4dae6b48158ae267385816",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/291280f4b33f6a55fc86c24eac41392fbf3f94c68b4dae6b48158ae267385816",
 "ts": 1796720192.3404129
 },
 "Ricochet I": {
@@ -18592,8 +18600,8 @@
 ],
 "req": "Level 65, 29 Str, 71 Dex, 50 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9f2184877a3cc039f7561cf4ac9c467c3fc6ef70457e9bf5c09c127ea71535d5",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9f2184877a3cc039f7561cf4ac9c467c3fc6ef70457e9bf5c09c127ea71535d5",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f378d3d3f3007ea2232c060e6f5e933d21481898b864355de8c1e19c85ff4f14",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f378d3d3f3007ea2232c060e6f5e933d21481898b864355de8c1e19c85ff4f14",
 "ts": 1796980684.186416
 },
 "Rising Tempest": {
@@ -18745,8 +18753,8 @@
 ],
 "req": "Level 14"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/874a8a2bdb681391e13717a8432718eb3561abfb0d785dccb0f3def15fad7488",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/874a8a2bdb681391e13717a8432718eb3561abfb0d785dccb0f3def15fad7488",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e92d5635b52f26b33689589f3cc6bc4a786a5aa0da57c5f30889a6b0f56cbcb2",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e92d5635b52f26b33689589f3cc6bc4a786a5aa0da57c5f30889a6b0f56cbcb2",
 "ts": 1796720192.3404129
 },
 "Rune of Liberation, and now grants +1 Charm Slot when socketed into a Weapon": {},
@@ -18775,13 +18783,13 @@
 ],
 "req": "Level 65, 114 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/01872f111cb38457348542cb1d6703a594dcf691e62be2b22380b56f55a79711",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/01872f111cb38457348542cb1d6703a594dcf691e62be2b22380b56f55a79711",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/afdff4669d1b75b053799ad58401bc68fb50139cd5dc06da1a2967e688072367",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/afdff4669d1b75b053799ad58401bc68fb50139cd5dc06da1a2967e688072367",
 "ts": 1796720192.3404129
 },
 "Rupture": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Ryslatha's Coil": {
 "cls": "Belts",
@@ -18802,14 +18810,14 @@
 "flavour": "All creatures have the potential for greatness or unequivocal failure.",
 "implicits": [
 "Has (1-3) Charm Slots",
-"(10-15)% reduced Charm Charges used"
+"(15-10)% reduced Charm Charges used"
 ],
 "name": "Ryslatha's Coil",
 "props": [],
 "req": "Level 31"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/977526f78abbeb151d528f383a6599758d988f0f6e76388d6ac536c26fe8b0d3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/977526f78abbeb151d528f383a6599758d988f0f6e76388d6ac536c26fe8b0d3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4376956130edd46ce37647863b0ea307b0df8af627c2424007d96b6a7caf47b1",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4376956130edd46ce37647863b0ea307b0df8af627c2424007d96b6a7caf47b1",
 "ts": 1796720192.3404129
 },
 "Sable Edge": {
@@ -18845,8 +18853,8 @@
 ],
 "req": "Level 65, 84 Str, 59 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1cf64f4f874f6d06d3ed895c40de220bd09211b7ad0548d72bedc46507b24262",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1cf64f4f874f6d06d3ed895c40de220bd09211b7ad0548d72bedc46507b24262",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da2b9e2f991e34cb7621a791aa2d9ef10b384bb7a4d0cbe792645b9f358b4543",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da2b9e2f991e34cb7621a791aa2d9ef10b384bb7a4d0cbe792645b9f358b4543",
 "ts": 1797113687.5594585
 },
 "Sacred Flame": {
@@ -18877,8 +18885,8 @@
 ],
 "req": "Level 55, 17 Str, 38 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1377a7fd56fd55577611db64bec40a1ef595eb91ea1458052cc1420b317b5fa3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1377a7fd56fd55577611db64bec40a1ef595eb91ea1458052cc1420b317b5fa3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1dc0e6e1929e355e72f01fd20574c9b453b322e6aaa2fa6df0174f5885e5ce03",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1dc0e6e1929e355e72f01fd20574c9b453b322e6aaa2fa6df0174f5885e5ce03",
 "ts": 1796720192.3404129
 },
 "Sand Scour": {
@@ -19031,15 +19039,15 @@
 },
 "Sanguar Oil": {
 "gem_page_ts": 1797471035.107792,
-"ts": 1797907300.4907722
+"ts": 1798020317.8131394
 },
 "Sanguar Resin": {
 "gem_page_ts": 1797471035.107792,
-"ts": 1797907300.4907722
+"ts": 1798020317.8131394
 },
 "Sanguar Thread": {
 "gem_page_ts": 1797471035.107792,
-"ts": 1797907300.4907722
+"ts": 1798020317.8131394
 },
 "Scrap Collector": {
 "color": null,
@@ -19103,8 +19111,8 @@
 ],
 "req": "Level 49, 87 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/baca319e768f98f6263aa272ff53be68be315800bfb032a6cb80483e5386b8db",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/baca319e768f98f6263aa272ff53be68be315800bfb032a6cb80483e5386b8db",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0177e45a768c70e26470a124b517e3228419f46605d475d878251d6f386fb331",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0177e45a768c70e26470a124b517e3228419f46605d475d878251d6f386fb331",
 "ts": 1796980684.186416
 },
 "Searing Flame I": {
@@ -19300,10 +19308,10 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Rings/Uniques/SeedOfCataclysm.webp",
 "tip": {
 "base": "Lazuli Ring",
-"cls": "Rings",
+"cls": "Vaal Rings",
 "explicits": [
-"5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently",
 "(25-40)% increased Critical Hit Chance for Spells",
+"5% reduced Critical Spell Damage Bonus per Critical Hit you've dealt with Spells Recently",
 "+(13-17)% to Chaos Resistance",
 "10% increased Mana Cost of Skills",
 "(15-30)% chance for Spell Damage with Critical Hits to be Lucky"
@@ -19318,8 +19326,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b2fa06985b9c7e44e9413b87f76190f9c2c9886dfd177f39a00a56561fde062c",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b2fa06985b9c7e44e9413b87f76190f9c2c9886dfd177f39a00a56561fde062c",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9e75d9a88020a5f686d283ce321262aff81f78d9b7a57e16a6d2a17411218f16",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9e75d9a88020a5f686d283ce321262aff81f78d9b7a57e16a6d2a17411218f16",
 "ts": 1796720192.3404129
 },
 "Seething Metal": {
@@ -19474,8 +19482,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7e562490f0602dd3566aaafe448b3fb3911b44aa97df295d9386ed260004f3e8",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7e562490f0602dd3566aaafe448b3fb3911b44aa97df295d9386ed260004f3e8",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/973054eee37c3619b240b596f4fe5e47f681cbbd201eb859e5c709044bfc0218",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/973054eee37c3619b240b596f4fe5e47f681cbbd201eb859e5c709044bfc0218",
 "ts": 1796980684.186416
 },
 "Sevira's Devotion": {
@@ -19703,8 +19711,8 @@
 ],
 "req": "Level 45, 80 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4829dd8893d5ae18f7716cebc5a3e9e7911ca250eeba49a2dce2bb194e079b8f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4829dd8893d5ae18f7716cebc5a3e9e7911ca250eeba49a2dce2bb194e079b8f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f4731a3e787d2a843cf5d8c8442a9e81d170843df3e47f44bc8d365a0e8d494e",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f4731a3e787d2a843cf5d8c8442a9e81d170843df3e47f44bc8d365a0e8d494e",
 "ts": 1796980684.186416
 },
 "Shattering Concoction": {
@@ -19850,8 +19858,8 @@
 ],
 "req": "Level 5, 9 Str, 8 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/76bb6b77fc907179e9fbae2c6406fafcc68a7173a6226ca94c3aebb46a52470d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/76bb6b77fc907179e9fbae2c6406fafcc68a7173a6226ca94c3aebb46a52470d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4a6f5b407ab38662b73b315eb9f304939cd73dcdb0cee954db7ea50ead09bd1b",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4a6f5b407ab38662b73b315eb9f304939cd73dcdb0cee954db7ea50ead09bd1b",
 "ts": 1796980684.186416
 },
 "Shock and Awe": {
@@ -19900,7 +19908,7 @@
 },
 "Shockburst Rounds": {
 "color": null,
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/RapidShotStormblast.webp",
 "ts": 1796720192.3404129
 },
@@ -20241,14 +20249,14 @@
 "implicits": [
 "Grants Skill: Level 12 Bunkerbuster",
 "Has (1-3) Charm Slots",
-"(10-15)% reduced Charm Charges used"
+"(15-10)% reduced Charm Charges used"
 ],
 "name": "Siegebreaker",
 "props": [],
 "req": "Level 50"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/72055b4a8dd076b1d394f1216c4d8b8c166eae780d8506c94d26b35a767ce5a6",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/72055b4a8dd076b1d394f1216c4d8b8c166eae780d8506c94d26b35a767ce5a6",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e53f36debb500b964ce2cedd220277e7a85874bc7cae23ab1dc9f79ea01b4767",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e53f36debb500b964ce2cedd220277e7a85874bc7cae23ab1dc9f79ea01b4767",
 "ts": 1796815639.9925888
 },
 "Sigil of Power": {
@@ -20323,8 +20331,8 @@
 "req": "",
 "req_current": true,
 "req_ts": 1797226919.7339816,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Sin's Lament": {
 "color": "blue",
@@ -20594,8 +20602,8 @@
 "ts": 1796720192.3404129
 },
 "Skeletal Snipers": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Skeletal Storm Mage": {
 "color": "blue",
@@ -21023,8 +21031,8 @@
 "props": [],
 "req": "Level 45"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebada93a6ccf0c22d5a9f9172a01dbd9b391334cc45a0e12e785a5619a481c4b",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ebada93a6ccf0c22d5a9f9172a01dbd9b391334cc45a0e12e785a5619a481c4b",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2c37dc1aef54d636d9772fc8167016dbb060db0d53111b94285266971c6f8bb9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2c37dc1aef54d636d9772fc8167016dbb060db0d53111b94285266971c6f8bb9",
 "ts": 1796980684.186416
 },
 "Solerai's Spite": {
@@ -21088,8 +21096,8 @@
 ],
 "req": "Level 51, 45 Dex, 45 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/caa1ec51dedaa1f81097fa51fe268e12f57c4bdf28cd500b123b7ae76fbd2ee9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/caa1ec51dedaa1f81097fa51fe268e12f57c4bdf28cd500b123b7ae76fbd2ee9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c63a63c6f48264fc75d7e31dd9c9ae28718b8c04196b325aa1fbbb709281c10c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c63a63c6f48264fc75d7e31dd9c9ae28718b8c04196b325aa1fbbb709281c10c",
 "ts": 1796980684.186416
 },
 "Soul Extraction": {
@@ -21224,8 +21232,8 @@
 "ts": 1796720192.3404129
 },
 "Spear of Solaris Skill": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spearfield": {
 "color": "green",
@@ -21442,8 +21450,8 @@
 ],
 "req": "Level 55"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f63081b35d5ec06e80796762f682bd67e1cf89f339ce685b898a7ff56faeed17",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f63081b35d5ec06e80796762f682bd67e1cf89f339ce685b898a7ff56faeed17",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ec6a0190d80445825f7db432ff957709ad585471632d214523728ee04429a69d",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ec6a0190d80445825f7db432ff957709ad585471632d214523728ee04429a69d",
 "ts": 1796980684.186416
 },
 "Spiral Volley": {
@@ -21485,42 +21493,42 @@
 "ts": 1796720192.3404129
 },
 "Spirit Of The Bear": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirit Of The Boar": {
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/EdyrnsTusks.webp",
 "ts": 1797113687.5594585
 },
 "Spirit Of The Cat": {
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "seed/SkillIcons/Spirit Of The Cat",
 "ts": 1796720192.3404129
 },
 "Spirit Of The Owl": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirit Of The Ox": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirit Of The Primate": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirit Of The Serpent": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirit Of The Stag": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirit Of The Wolf": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Spirits of Solerai": {
 "color": "blue",
@@ -21714,8 +21722,8 @@
 ],
 "req": "Level 45, 64 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2ff5f88fcb10401af3ad25a09d03919c8ed1f298daed7d0c416359d14b12ba03",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2ff5f88fcb10401af3ad25a09d03919c8ed1f298daed7d0c416359d14b12ba03",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/abd350a3c97909980ec846ae6d4fb88947116ac09f3c4f593e83f0d87cf26820",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/abd350a3c97909980ec846ae6d4fb88947116ac09f3c4f593e83f0d87cf26820",
 "ts": 1796980684.186416
 },
 "Stampede": {
@@ -21892,8 +21900,8 @@
 ],
 "req": "Level 8"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/60bf0111bdfb5adbc6b3ea357f6adfd5995197caf3960318df93955df14c5660",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/60bf0111bdfb5adbc6b3ea357f6adfd5995197caf3960318df93955df14c5660",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/474aad7eeac03cca3c30e109c705f39ff58d6820e9498ff7a1aa88a55f6c81d9",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/474aad7eeac03cca3c30e109c705f39ff58d6820e9498ff7a1aa88a55f6c81d9",
 "ts": 1796720192.3404129
 },
 "Storm Lance": {
@@ -22167,7 +22175,7 @@
 },
 "Stun III": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/OverpowerSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -22319,8 +22327,8 @@
 ],
 "req": "Level 59, 83 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/21cfc40ddce792ced17f7102251499362c188f838764af12be129e93ad469095",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/21cfc40ddce792ced17f7102251499362c188f838764af12be129e93ad469095"
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/99f732cefeaeadd905da590d4d98f2b0d8059a5de8d0ef7d9e37e5fcd95ce7e3",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/99f732cefeaeadd905da590d4d98f2b0d8059a5de8d0ef7d9e37e5fcd95ce7e3"
 },
 "Supercharged Slam": {
 "color": "red",
@@ -22425,8 +22433,8 @@
 ],
 "req": "Level 8"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/187e18b5b332fd45c232c5742541861024bd573f98f21f1205944ee6f2f93c3d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/187e18b5b332fd45c232c5742541861024bd573f98f21f1205944ee6f2f93c3d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6fe15a93b5a1d2657a4a4aa07efa8bd81ce45d10b7dfe8a57fde48906b669fbf",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6fe15a93b5a1d2657a4a4aa07efa8bd81ce45d10b7dfe8a57fde48906b669fbf",
 "ts": 1796720192.3404129
 },
 "Surprise Attack, and now grants Supported Skills Blind full life Enemies on Hit (previously Supported Skills Blind Enemies on Hit)": {},
@@ -22462,8 +22470,8 @@
 "ts": 1797313275.5872715
 },
 "Swift Affliction I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Swift Affliction II": {
 "color": "green",
@@ -22498,7 +22506,7 @@
 },
 "Swift Affliction III": {
 "color": "green",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/SwiftAfflictionSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -22562,8 +22570,8 @@
 ],
 "req": "Level 26, 17 Str, 38 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9a332a46b1819cb9d4d96d9945e928ebf54ea017385de767aedf88f72ebcc27a",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9a332a46b1819cb9d4d96d9945e928ebf54ea017385de767aedf88f72ebcc27a",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/04a37debb601652c382510cdc358f541edcc85ae27befbed945b6b206aacfd6f",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/04a37debb601652c382510cdc358f541edcc85ae27befbed945b6b206aacfd6f",
 "ts": 1796720192.3404129
 },
 "Tasalio's Rhythm": {
@@ -22825,8 +22833,8 @@
 ],
 "req": ""
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ae1c054ebb7bc7b9fd7d9864587228a3735483986fd5d20f664e8ced425f8d1f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/ae1c054ebb7bc7b9fd7d9864587228a3735483986fd5d20f664e8ced425f8d1f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/051d5b689568939a3f2604607039696988dc8e8b4eb6e01a86b3b068ecc05afc",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/051d5b689568939a3f2604607039696988dc8e8b4eb6e01a86b3b068ecc05afc",
 "ts": 1796720192.3404129
 },
 "The Auspex": {
@@ -22841,9 +22849,9 @@
 "cls": "Body Armours",
 "explicits": [
 "(210-240)% increased Evasion Rating",
-"Chance to Deflect is Lucky while on Low Life",
 "+(70-120) to maximum Life",
 "100% increased Attribute Requirements",
+"Chance to Deflect is Lucky while on Low Life",
 "Enemies in your Presence gain 1 Gruelling Madness each second"
 ],
 "flavour": "\"The boy is a bad omen,\" he cried. \"Ravens gather before him!\" That night, a new raven appeared, and shadowed the Auspex for the rest of his days.",
@@ -22859,16 +22867,16 @@
 ],
 "req": "Level 61, 226 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4715215a211c728c327453ba3bf6d9f54e1fa1da1d5be0d4469672fb0f0a6663",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4715215a211c728c327453ba3bf6d9f54e1fa1da1d5be0d4469672fb0f0a6663",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d0ea51685660f58f93791a05dbdd1fc8a4c2d632cbb4246fa27edc6bca0ebfd7",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d0ea51685660f58f93791a05dbdd1fc8a4c2d632cbb4246fa27edc6bca0ebfd7",
 "ts": 1796720192.3404129
 },
 "The Belly of the Beast": {
 "cls": "Body Armours",
-"req_ts": 1797907300.4907722,
+"req_ts": 1798020317.8131394,
 "tip": {
 "base": "Explorer Armour",
-"cls": "Body Armours",
+"cls": "Vaal Body Armours",
 "explicits": [
 "(100-150)% increased Armour and Evasion",
 "+(100-150) to maximum Life",
@@ -22888,9 +22896,9 @@
 ],
 "req": "Level 33, 31 Str, 31 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/be18a7c075c193a602443e6153746a9027313e34ea73e999509546c2761e8f0e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/be18a7c075c193a602443e6153746a9027313e34ea73e999509546c2761e8f0e",
-"ts": 1797907300.4907722
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7f03c187ac0963aa158a0d44a34a582caf3324a0e493766a6f7f758bc10ffadc",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7f03c187ac0963aa158a0d44a34a582caf3324a0e493766a6f7f758bc10ffadc",
+"ts": 1798020317.8131394
 },
 "The Biting Gale": {
 "cls": "Body Armours",
@@ -22920,8 +22928,8 @@
 ],
 "req": "Level 33, 54 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/64c94fe73e624b53c63898dfe6c6739822bc7de8bfdc7221985da908a36acb20",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/64c94fe73e624b53c63898dfe6c6739822bc7de8bfdc7221985da908a36acb20"
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/64357981e517a97af583f2b5d6adf31c374df22cae84333725d9bf9050b1ee53",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/64357981e517a97af583f2b5d6adf31c374df22cae84333725d9bf9050b1ee53"
 },
 "The Brass Dome": {
 "cls": "Body Armours",
@@ -22951,8 +22959,8 @@
 ],
 "req": "Level 58, 92 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2b2669d5afe00e090e6ddebb6e65130943a4c7991b2f52407793a6867dde435f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2b2669d5afe00e090e6ddebb6e65130943a4c7991b2f52407793a6867dde435f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e262a1303133aabd731d947a39a651237f14f70c0890cd086df6e5cb439c1b56",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e262a1303133aabd731d947a39a651237f14f70c0890cd086df6e5cb439c1b56",
 "ts": 1796720192.3404129
 },
 "The Celestial Brace": {
@@ -22981,8 +22989,8 @@
 ],
 "req": "Level 61, 76 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/18ab879600164e04a236ce83c639fb9a608b68ae4e6d18a55f09bdabdda5d461",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/18ab879600164e04a236ce83c639fb9a608b68ae4e6d18a55f09bdabdda5d461",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/be075c8498b2416394063ac2c55400a457fde17bb7a919b1fa461b26ed26c4c6",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/be075c8498b2416394063ac2c55400a457fde17bb7a919b1fa461b26ed26c4c6",
 "ts": 1796980684.186416
 },
 "The Dancing Mirage": {
@@ -23026,8 +23034,8 @@
 ],
 "req": "Level 54, 48 Str, 48 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f40d5ec40d46ba9caf47262b01951caf042006befbfe52e64dfaf77c8cd0584d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f40d5ec40d46ba9caf47262b01951caf042006befbfe52e64dfaf77c8cd0584d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/afc828f264ce564dc6c4725e91d7edddb0bdd34ee85a677d2569f74cea441505",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/afc828f264ce564dc6c4725e91d7edddb0bdd34ee85a677d2569f74cea441505",
 "ts": 1796871904.6693826
 },
 "The Flame of Hope": {
@@ -23063,8 +23071,8 @@
 ],
 "req": "Level 50, 89 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/32525dd43f3f654c914c4950f0a2097b0fee9ba4e44f8876afe4fe2c83867542",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/32525dd43f3f654c914c4950f0a2097b0fee9ba4e44f8876afe4fe2c83867542",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b43bf782e52cff66562da4321d273619207bbe5c7d299167b9d066a327a87055",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b43bf782e52cff66562da4321d273619207bbe5c7d299167b9d066a327a87055",
 "ts": 1796980684.186416
 },
 "The Hallowed Monarch": {
@@ -23096,8 +23104,8 @@
 ],
 "req": "Level 54, 42 Str, 42 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8acdf074604afde989e9b64d6b9df54baec0f989fc22aa672d8d27ef2dadc278",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8acdf074604afde989e9b64d6b9df54baec0f989fc22aa672d8d27ef2dadc278",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7f1396f050546b754d48c6c15583e86513e94eb890b88cfac2dc1bc1f024f4e0",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7f1396f050546b754d48c6c15583e86513e94eb890b88cfac2dc1bc1f024f4e0",
 "ts": 1796980684.186416
 },
 "The Honoured Dead": {
@@ -23128,8 +23136,8 @@
 ],
 "req": "Level 45, 36 Str, 36 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bc0b76c2c787b9d92250e8d476a10109814aae3b8915ad46a243e2ea3dda001e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bc0b76c2c787b9d92250e8d476a10109814aae3b8915ad46a243e2ea3dda001e",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0b543df2f1a98302f527a6a7f5063e2a422d859efc84add5ad797df8e5c9c445",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/0b543df2f1a98302f527a6a7f5063e2a422d859efc84add5ad797df8e5c9c445",
 "ts": 1796980684.186416
 },
 "The Infinite Pursuit": {
@@ -23160,8 +23168,8 @@
 ],
 "req": "Level 16, 23 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c967560a008f68f79b79d7b617993067fd16518d2f9f8d0f3cf2f1e54e51e4c9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c967560a008f68f79b79d7b617993067fd16518d2f9f8d0f3cf2f1e54e51e4c9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9991737415aaf504a5143dc21ca1ccbc8e1ad0df58e5f8ec0f436817633ab81d",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9991737415aaf504a5143dc21ca1ccbc8e1ad0df58e5f8ec0f436817633ab81d",
 "ts": 1796720192.3404129
 },
 "The Knight-errant": {
@@ -23191,8 +23199,8 @@
 ],
 "req": "Level 6, 7 Str, 7 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/18066bb1b65efd9a768d2156cf4a4a16ed81240c8cc4d6d44a2052c6195525cc",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/18066bb1b65efd9a768d2156cf4a4a16ed81240c8cc4d6d44a2052c6195525cc",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7befcddb2b3f5d0bd6a4ac8149151168f959e896b3ae8cc266fd964acf99990c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7befcddb2b3f5d0bd6a4ac8149151168f959e896b3ae8cc266fd964acf99990c",
 "ts": 1796720192.3404129
 },
 "The Last Lament": {
@@ -23208,7 +23216,7 @@
 "explicits": [
 "(250-300)% increased Physical Damage",
 "(10-20)% increased Attack Speed",
-"(40-60)% reduced Reload speed",
+"(60-40)% reduced Reload speed",
 "Leeches (5-10)% of Physical Damage as Life",
 "(10-20)% chance to load a bolt into all Crossbow skills on Kill",
 "Sacrifice 300 Life to not consume the last bolt when firing"
@@ -23228,8 +23236,8 @@
 ],
 "req": "Level 75, 89 Str, 89 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/096664ed00365c3fb32d9ee53bf0aa28f6ede24b028e3f181fc89a4762477d33",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/096664ed00365c3fb32d9ee53bf0aa28f6ede24b028e3f181fc89a4762477d33",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d1de82f74a038d83214257d76119616a31acb8107698e4b5ba52eac6e2606186",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d1de82f74a038d83214257d76119616a31acb8107698e4b5ba52eac6e2606186",
 "ts": 1796720192.3404129
 },
 "The Leviathan": {
@@ -23260,8 +23268,8 @@
 ],
 "req": "Level 50, 80 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e19f0b2752ac259e4fd30332c12c23c474d3bdc8bc59cbdf00bcdda1379b8f2f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e19f0b2752ac259e4fd30332c12c23c474d3bdc8bc59cbdf00bcdda1379b8f2f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4bad91a05e38ef9e2ed8bc4c22a95c9166f9bbcc3de3e97980c2647e818a0717",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/4bad91a05e38ef9e2ed8bc4c22a95c9166f9bbcc3de3e97980c2647e818a0717",
 "ts": 1796980684.186416
 },
 "The Ordained": {
@@ -23298,14 +23306,14 @@
 ],
 "req": "Level 79, 68 Str, 109 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7fb700d73068a6a143ac55a82f28aeca2179d6a17d0d39c0ef8b1957fd8f719f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7fb700d73068a6a143ac55a82f28aeca2179d6a17d0d39c0ef8b1957fd8f719f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2f896db4ee6fd6f9d960978a410bd649c961c21225377113a3119b8c1a11f9a6",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2f896db4ee6fd6f9d960978a410bd649c961c21225377113a3119b8c1a11f9a6",
 "ts": 1796720192.3404129
 },
 "The River": {
-"req_ts": 1797907300.4907722,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"req_ts": 1798020317.8131394,
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "The Sands of Time": {
 "cls": "Sceptres",
@@ -23336,8 +23344,8 @@
 ],
 "req": "Level 58, 102 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/346f2bf293e7cdffdc1c3d0d5817b32abd09f05939dfb29573c67d2fb2fbd910",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/346f2bf293e7cdffdc1c3d0d5817b32abd09f05939dfb29573c67d2fb2fbd910",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d7ea7bb9e810aba0067c4ca97f232f81f01f4b9e53c782ee049fde6e2dba9ad7",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d7ea7bb9e810aba0067c4ca97f232f81f01f4b9e53c782ee049fde6e2dba9ad7",
 "ts": 1796980684.186416
 },
 "The Sentry": {
@@ -23353,8 +23361,8 @@
 "explicits": [
 "No Physical Damage",
 "Adds (25-32) to (40-50) Fire Damage",
-"100% increased Flammability Magnitude",
 "+(20-30)% to Fire Resistance",
+"100% increased Flammability Magnitude",
 "30% increased Light Radius",
 "Ignites you inflict deal Damage 10% faster per Ignite you\nhave inflicted Recently, up to a maximum of 200%"
 ],
@@ -23371,8 +23379,8 @@
 ],
 "req": "Level 11, 18 Dex, 9 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3307e33c22034507ed5e4bb8cdbc0eceeda7390229cd8429adf2d842ca8221d9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/3307e33c22034507ed5e4bb8cdbc0eceeda7390229cd8429adf2d842ca8221d9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d9b691baaed690f297813a6f405065dda9869e3aa2216ccf0ff8f46fb9b84639",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d9b691baaed690f297813a6f405065dda9869e3aa2216ccf0ff8f46fb9b84639",
 "ts": 1796720192.3404129
 },
 "The Taming": {
@@ -23435,8 +23443,8 @@
 ],
 "req": "Level 60"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63b705670ecdc5c62612cd71424ce22d9279eb5a88bfa73970e8f8ab270ebcc9",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/63b705670ecdc5c62612cd71424ce22d9279eb5a88bfa73970e8f8ab270ebcc9",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fc91358aa1f0edbfc269cad817e2c98c875edced8375781660816bcaadd32aae",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fc91358aa1f0edbfc269cad817e2c98c875edced8375781660816bcaadd32aae",
 "ts": 1796980684.186416
 },
 "The Unborn Lich": {
@@ -23466,8 +23474,8 @@
 ],
 "req": "Level 65, 114 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e33c19c636781fc490295f19609dffda72a2c17baffc6fa08b17411d00966e1f",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e33c19c636781fc490295f19609dffda72a2c17baffc6fa08b17411d00966e1f",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b2bedd0d9f22d06c4c3d8d9ecfeb167c7b1729a44eb9f83bc8bd0eb1aafec539",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b2bedd0d9f22d06c4c3d8d9ecfeb167c7b1729a44eb9f83bc8bd0eb1aafec539",
 "ts": 1796720192.3404129
 },
 "The Wanderer": {
@@ -23481,11 +23489,11 @@
 "base": "Leather Vest",
 "cls": "Body Armours",
 "explicits": [
+"+(100-150) to Ailment Threshold",
 "20% increased Experience gain",
 "1% reduced Experience gained per 5 Player levels",
 "Ignore all Movement Penalties from Armour",
 "You cannot increase the Rarity of Items found",
-"+(100-150) to Ailment Threshold",
 "Wayfarer"
 ],
 "flavour": "\"See how men of small ambition cling to the borders of their parchment? The uncharted beyond – that is where you will find me, drawing new edges to the world.\" - Serle, c. 399 BIC",
@@ -23498,8 +23506,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f350e3a527b52ef09bbe1cfedfe89335bd200d69b0dfd89ac59b14da462b2d78",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f350e3a527b52ef09bbe1cfedfe89335bd200d69b0dfd89ac59b14da462b2d78",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8759840d36dab10049f42f10c88a0b49e99290e754434bf64254a621dc5b0dcf",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8759840d36dab10049f42f10c88a0b49e99290e754434bf64254a621dc5b0dcf",
 "ts": 1796980684.186416
 },
 "The Watcher in the Dark": {
@@ -23515,7 +23523,7 @@
 "explicits": [
 "+(100-150) to Spirit",
 "+1 to Level of all Minion Skills",
-"(10-20)% reduced Cast Speed",
+"(20-10)% reduced Cast Speed",
 "Minions deal (80-120)% increased Damage",
 "Minions explode on death, dealing (8-12)% of their maximum\nlife as Physical Damage to enemies within 2 metres"
 ],
@@ -23530,8 +23538,8 @@
 ],
 "req": "Level 65, 114 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f123ebbafef61524645b14b4451a38b5f5e94e1db8d336987905c9b0d343a201",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/f123ebbafef61524645b14b4451a38b5f5e94e1db8d336987905c9b0d343a201",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/00d6af27837828fc3652c71e1006f7215dab5ac0816932ecdc091c644a307a32",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/00d6af27837828fc3652c71e1006f7215dab5ac0816932ecdc091c644a307a32",
 "ts": 1796980684.186416
 },
 "Thrashing Vines": {
@@ -23576,7 +23584,24 @@
 },
 "Thrill of the Kill": {
 "color": "blue",
-"gem_page_ts": 1797313275.5872715,
+"gem": {
+"desc": "Gain Damage as Extra Lightning Damage.",
+"meta": [],
+"name": "Thrill of the Kill",
+"sections": [
+{
+"quality": [],
+"stats": [
+"non_skill_base_all_damage_%_to_gain_as_lightning",
+"shock_chance_+%"
+],
+"title": ""
+}
+],
+"tags": "",
+"type": "Skill"
+},
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ThrilloftheKillSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -23733,9 +23758,9 @@
 "cls": "Two Hand Maces",
 "explicits": [
 "(140-180)% increased Physical Damage",
-"Causes (150-200)% increased Stun Buildup",
 "+(2-3) to Level of all Melee Skills",
 "+(20-30) to Intelligence",
+"Causes (150-200)% increased Stun Buildup",
 "All Damage from Hits with this Weapon Contributes to Chill Magnitude",
 "Trigger Anchor Drop Skill when you Heavy Stun Rare and Unique Enemies"
 ],
@@ -23753,8 +23778,8 @@
 ],
 "req": "Level 45, 80 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/75a97f897b7502a9ea758d29556482566d8cfe6f44cb4d3fcbb25c35f680ad5c",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/75a97f897b7502a9ea758d29556482566d8cfe6f44cb4d3fcbb25c35f680ad5c",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7ce8ce26c72993124ded0873e91ae4b61af0dd50fca73e8f6d55ffc2977cf2df",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/7ce8ce26c72993124ded0873e91ae4b61af0dd50fca73e8f6d55ffc2977cf2df",
 "ts": 1796720192.3404129
 },
 "Tireless": {
@@ -23816,8 +23841,8 @@
 ],
 "req": "Level 20, 34 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fa44c456d7dacdd46363aa0fb244b09902abaf4d6bc74173a15690cc1d43f44d",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/fa44c456d7dacdd46363aa0fb244b09902abaf4d6bc74173a15690cc1d43f44d",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5d0e83707865a3e5877ae67866e187a98c6235ec215fc30a1b2f51146b8e0071",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5d0e83707865a3e5877ae67866e187a98c6235ec215fc30a1b2f51146b8e0071",
 "ts": 1796720192.3404129
 },
 "Torchoak Step": {
@@ -23847,8 +23872,8 @@
 ],
 "req": "Level 45, 60 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b08014aa51636bcd469dec64b64b7f18f75da9b114c55a21c636e182d295a32b",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/b08014aa51636bcd469dec64b64b7f18f75da9b114c55a21c636e182d295a32b",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/aea7f400c3ed67f654a78f864947b1f118b90097ec3a3c9cf065d1f1e4f4580c",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/aea7f400c3ed67f654a78f864947b1f118b90097ec3a3c9cf065d1f1e4f4580c",
 "ts": 1796980684.186416
 },
 "Tornado": {
@@ -24055,8 +24080,8 @@
 ],
 "req": "Level 27, 57 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cf07fe9deabc5bbc16fabd465e23ddd9703043280d657f8834c660f3aea10dbb",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/cf07fe9deabc5bbc16fabd465e23ddd9703043280d657f8834c660f3aea10dbb",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d9c7690476d1f52f8237b9b4cb8732b5bdefab5660c3a5d156230f3cf50d0033",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d9c7690476d1f52f8237b9b4cb8732b5bdefab5660c3a5d156230f3cf50d0033",
 "ts": 1796720192.3404129
 },
 "Treefingers": {
@@ -24072,9 +24097,9 @@
 "explicits": [
 "(30-60)% increased Armour",
 "Adds (6-10) to (12-16) Physical Damage to Attacks",
-"(20-30)% increased Stun Buildup",
 "5% reduced Attack Speed",
 "+(15-20) to Strength",
+"(20-30)% increased Stun Buildup",
 "Ignore Strength Requirements of main hand Weapon",
 "Giant's Blood"
 ],
@@ -24087,8 +24112,8 @@
 ],
 "req": "Level 11, 16 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2643c294bb84f38b7ae8f91da9258f088bdae8f334b3b42653a09a49ef66b32e",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/2643c294bb84f38b7ae8f91da9258f088bdae8f334b3b42653a09a49ef66b32e",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e8143e7eec85166eae7ab175ad98bd1dbb9a0f35b3729beab6cfbe002ac5cb34",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/e8143e7eec85166eae7ab175ad98bd1dbb9a0f35b3729beab6cfbe002ac5cb34",
 "ts": 1796720192.3404129
 },
 "Twisted Empyrean": {
@@ -24125,8 +24150,8 @@
 ],
 "req": "Level 70, 163 Str"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/aa5a4e91a5bb60ea489a0c8a224ddff83f35faf51f02feeeaa5d19c750f8feb6",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/aa5a4e91a5bb60ea489a0c8a224ddff83f35faf51f02feeeaa5d19c750f8feb6",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/732db7de19366299b5b6bd3c1d32ff2b2f8b1facd9f80d9168c6f02319c3b943",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/732db7de19366299b5b6bd3c1d32ff2b2f8b1facd9f80d9168c6f02319c3b943",
 "ts": 1796720192.3404129
 },
 "Twister": {
@@ -24252,8 +24277,8 @@
 "props": [],
 "req": "Level 24"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6c82ec233303754b7e082874cfe777b23e1f1e874e03f864b6463f210f5ebe5c",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/6c82ec233303754b7e082874cfe777b23e1f1e874e03f864b6463f210f5ebe5c",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5fe029cac55c03d5bac6f317f95c49f9de6c3b069fef7f3943a5a75969739ad5",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/5fe029cac55c03d5bac6f317f95c49f9de6c3b069fef7f3943a5a75969739ad5",
 "ts": 1796720192.3404129
 },
 "Unearth": {
@@ -24323,7 +24348,7 @@
 },
 "Upheaval II": {
 "color": "red",
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/UpheavalSupport.webp",
 "ts": 1796720192.3404129
 },
@@ -24357,8 +24382,8 @@
 "ts": 1797313275.5872715
 },
 "Upwelling I and II": {
-"gem_page_ts": 1797313275.5872715,
-"ts": 1797907300.4907722
+"gem_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Upwelling II": {
 "color": "blue",
@@ -24612,8 +24637,8 @@
 ],
 "req": "Level 36"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/514d655674c1cf68e8e32c39fcfbf237edb997dd240c3cbed3b61b6a8572a4cf",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/514d655674c1cf68e8e32c39fcfbf237edb997dd240c3cbed3b61b6a8572a4cf",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1f543f1c36484544f881bc3cb552bc8195e6036c92e166c347c7b8cb8997b6de",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1f543f1c36484544f881bc3cb552bc8195e6036c92e166c347c7b8cb8997b6de",
 "ts": 1796720192.3404129
 },
 "Vile Communion": {
@@ -24642,8 +24667,8 @@
 ],
 "req": "Level 53"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/25c01ddc2ca19c70f7e26172268ed76576f4ceb4b17a74248e62466caa3ea162",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/25c01ddc2ca19c70f7e26172268ed76576f4ceb4b17a74248e62466caa3ea162",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da5ad70c665b0f9ab1375989a8c26a014e24a964143b884e99970fe49f7afe37",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/da5ad70c665b0f9ab1375989a8c26a014e24a964143b884e99970fe49f7afe37",
 "ts": 1796980684.186416
 },
 "Vine Arrow": {
@@ -25125,7 +25150,7 @@
 "Vow of Noama": {
 "cls": "Body Armours",
 "color": null,
-"gem_page_ts": 1797313275.5872715,
+"gem_page_ts": 1798020317.8131394,
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.webp",
 "ts": 1796980684.186416
 },
@@ -25749,8 +25774,8 @@
 ],
 "req": "Level 58, 66 Str, 66 Dex"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/92ac923317c7e840a11a12575b0e122a201ccd64ad9e31d8c3f83303c38172c3",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/92ac923317c7e840a11a12575b0e122a201ccd64ad9e31d8c3f83303c38172c3",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/30661bb501f739cbe2840842e8762e0b6a0e47be273f7c8eb1856e59d9416606",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/30661bb501f739cbe2840842e8762e0b6a0e47be273f7c8eb1856e59d9416606",
 "ts": 1796980684.186416
 },
 "Windscream": {
@@ -25780,8 +25805,8 @@
 ],
 "req": "Level 33, 45 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d32ec9dc8f75500f547ea71c0505d7965d1ea85973b371ce9adfbd537cc941e7",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/d32ec9dc8f75500f547ea71c0505d7965d1ea85973b371ce9adfbd537cc941e7",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c95662827876b0ccd9d632441a5fdbd06a69f15baff44d42ce3b4f4c13fa814e",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/c95662827876b0ccd9d632441a5fdbd06a69f15baff44d42ce3b4f4c13fa814e",
 "ts": 1796720192.3404129
 },
 "Wing Blast": {
@@ -25844,7 +25869,7 @@
 "Hits with this Weapon Impale Frozen Enemies 5 times",
 "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
 "Freezes targets with Opening Blows",
-"(40-50)% less Freeze Duration on Enemies"
+"(50-40)% less Freeze Duration on Enemies"
 ],
 "flavour": "His blade found the space between her ribs, and with a final thrust, he pierced her heart... yet no deathrattle followed. Instead, Beira only cackled. The dagger turned an icy white, and its wielder watched in horror as a paralytic frost crept its way up his arm.",
 "implicits": [],
@@ -25859,8 +25884,8 @@
 ],
 "req": "Level 1"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8ab87a65553a3b11a8da275750167ae5fc46a592abad150462d89eb0f688ba55",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/8ab87a65553a3b11a8da275750167ae5fc46a592abad150462d89eb0f688ba55",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/eef8745224df13bcf67f0accf39e5c704df302ff31bbf4008e0ed65562912a3a",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/eef8745224df13bcf67f0accf39e5c704df302ff31bbf4008e0ed65562912a3a",
 "ts": 1796980684.186416
 },
 "Withering Touch": {
@@ -26016,16 +26041,16 @@
 ],
 "req": "Level 52"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9308a2ca55f215a0885f526adcff9e4167122bb236ba0973d812e074d364ce72",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/9308a2ca55f215a0885f526adcff9e4167122bb236ba0973d812e074d364ce72",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bf90888aebe5675569f8b28acefd4a4855fa51083ed27d63d31b67e02c6fbf57",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/bf90888aebe5675569f8b28acefd4a4855fa51083ed27d63d31b67e02c6fbf57",
 "ts": 1796720192.3404129
 },
 "Zalatl's Ire": {
 "req": "",
 "req_current": false,
 "req_ts": 1797226919.7339816,
-"tip_page_ts": 1797907300.4907722,
-"ts": 1797907300.4907722
+"tip_page_ts": 1798020317.8131394,
+"ts": 1798020317.8131394
 },
 "Zerphi's Serape": {
 "cls": "Body Armours",
@@ -26041,7 +26066,7 @@
 "(210-270)% increased Evasion and Energy Shield",
 "Lose 1% of maximum Life per second while you have a Soul",
 "Life Regeneration can Overflow Maximum Life",
-"(0-50)% less Life Regeneration Rate",
+"(50-0)% less Life Regeneration Rate",
 "(2-4)% increased Life Regeneration rate per Soul",
 "Soul Eater"
 ],
@@ -26058,8 +26083,8 @@
 ],
 "req": "Level 61, 62 Dex, 62 Int"
 },
-"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/859011bfaa141467cfa9361debaac0027703d63f99ed063a0dd84824ccc57254",
-"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/859011bfaa141467cfa9361debaac0027703d63f99ed063a0dd84824ccc57254",
+"tip_from": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1760f72540602de1c6e877e44c2c07bfb37d7b7e0e731b888de9861fdf68fb01",
+"tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/1760f72540602de1c6e877e44c2c07bfb37d7b7e0e731b888de9861fdf68fb01",
 "ts": 1796720192.3404129
 }
 }
