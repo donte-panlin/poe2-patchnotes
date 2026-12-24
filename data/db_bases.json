@@ -1,5 +1,5 @@
 {
-"built": 1797623227.8543396,
+"built": 1798137942.6200957,
 "classes": {
 "Claws": [
 {
@@ -2816,8 +2816,6 @@
 "level": 6,
 "req": "Level 6, 12 Int",
 "props": [
-"Throw Time: 0.80 Sec",
-"Detonation Type: Proximity",
 "Spirit: 100"
 ],
 "implicits": [
@@ -2838,8 +2836,6 @@
 "level": 12,
 "req": "Level 12, 24 Int",
 "props": [
-"Throw Time: 0.80 Sec",
-"Detonation Type: Manual",
 "Spirit: 100"
 ],
 "implicits": [
@@ -2860,8 +2856,6 @@
 "level": 16,
 "req": "Level 16, 12 Str, 25 Int",
 "props": [
-"Throw Time: 0.80 Sec",
-"Detonation Type: Proximity",
 "Spirit: 100"
 ],
 "implicits": [
@@ -7561,7 +7555,9 @@
 "Physical Damage: 9-16",
 "Critical Hit Chance: 5%",
 "Attacks per Second: 1.6",
-"Reload Time: 0.85"
+"Reload Time: 0.85",
+"Throw Time: 0.75 Sec",
+"Detonation Type: Proximity"
 ],
 "implicits": [
 "(20-30)% increased Bolt Speed"
@@ -7588,7 +7584,9 @@
 "Physical Damage: 11-25",
 "Critical Hit Chance: 5%",
 "Attacks per Second: 1.45",
-"Reload Time: 0.75"
+"Reload Time: 0.75",
+"Throw Time: 0.80 Sec",
+"Detonation Type: Proximity"
 ],
 "implicits": [],
 "tags": [
@@ -7613,7 +7611,9 @@
 "Physical Damage: 9-28",
 "Critical Hit Chance: 5%",
 "Attacks per Second: 1.6",
-"Reload Time: 0.6"
+"Reload Time: 0.6",
+"Throw Time: 0.80 Sec",
+"Detonation Type: Manual"
 ],
 "implicits": [
 "Loads an additional bolt"
@@ -7641,7 +7641,7 @@
 "Critical Hit Chance: 5%",
 "Attacks per Second: 1.55",
 "Reload Time: 0.8",
-"Throw Time: 0.75 Sec",
+"Throw Time: 0.80 Sec",
 "Detonation Type: Proximity"
 ],
 "implicits": [
@@ -7671,7 +7671,7 @@
 "Attacks per Second: 1.65",
 "Reload Time: 0.7",
 "Throw Time: 0.80 Sec",
-"Detonation Type: Proximity"
+"Detonation Type: Manual"
 ],
 "implicits": [
 "(15-10)% reduced Movement Speed Penalty from using Skills while moving"
@@ -7700,7 +7700,7 @@
 "Attacks per Second: 1.55",
 "Reload Time: 0.75",
 "Throw Time: 0.80 Sec",
-"Detonation Type: Manual"
+"Detonation Type: Proximity"
 ],
 "implicits": [
 "Grenade Skills Fire 1 additional Projectiles"
@@ -7729,7 +7729,7 @@
 "Attacks per Second: 1.55",
 "Reload Time: 1",
 "Throw Time: 0.80 Sec",
-"Detonation Type: Proximity"
+"Detonation Type: Manual"
 ],
 "implicits": [
 "(15-25)% increased Cooldown Recovery Rate"
@@ -7759,7 +7759,7 @@
 "Attacks per Second: 1.5",
 "Reload Time: 0.85",
 "Throw Time: 0.80 Sec",
-"Detonation Type: Manual"
+"Detonation Type: Proximity"
 ],
 "implicits": [
 "20% more Ignite duration"
@@ -7838,7 +7838,7 @@
 "Attacks per Second: 1.55",
 "Reload Time: 0.85",
 "Throw Time: 0.80 Sec",
-"Detonation Type: Proximity"
+"Detonation Type: Manual"
 ],
 "implicits": [
 "Bolts Pierce 1 additional targets"
@@ -7891,7 +7891,7 @@
 "Attacks per Second: 1.5",
 "Reload Time: 0.9",
 "Throw Time: 0.80 Sec",
-"Detonation Type: Manual"
+"Detonation Type: Proximity"
 ],
 "implicits": [
 "+1 to Ballista Totem Limit"
@@ -8644,7 +8644,7 @@
 ],
 "implicits": [
 "Grants Skill: Shrapnel Trap",
-"Skills which Throw Traps have +1 Cooldown Uses"
+"Skills which Throw Traps have +1 Cooldown uses"
 ],
 "tags": [
 "oriath_basetype",
@@ -8915,7 +8915,7 @@
 ],
 "implicits": [
 "Grants Skill: Shrapnel Trap",
-"Skills which Throw Traps have +1 Cooldown Uses"
+"Skills which Throw Traps have +1 Cooldown uses"
 ],
 "tags": [
 "oriath_basetype",
@@ -14513,7 +14513,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex13.webp",
 "drop": 61,
 "level": 61,
-"req": "Level 61, 113 Dex",
+"req": "Level 61, 105 Dex",
 "props": [
 "Evasion Rating: 425",
 "Base Movement Speed: -0.03"
@@ -14536,7 +14536,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr13.webp",
 "drop": 61,
 "level": 61,
-"req": "Level 61, 113 Str",
+"req": "Level 61, 105 Str",
 "props": [
 "Armour: 467",
 "Base Movement Speed: -0.05"
@@ -14559,7 +14559,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt13.webp",
 "drop": 61,
 "level": 61,
-"req": "Level 61, 113 Int",
+"req": "Level 61, 105 Int",
 "props": [
 "Energy Shield: 131",
 "Base Movement Speed: -0.03"
@@ -14582,7 +14582,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex11.webp",
 "drop": 61,
 "level": 61,
-"req": "Level 61, 62 Str, 62 Dex",
+"req": "Level 61, 58 Str, 58 Dex",
 "props": [
 "Armour: 257",
 "Evasion Rating: 234",
@@ -14606,7 +14606,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt11.webp",
 "drop": 61,
 "level": 61,
-"req": "Level 61, 62 Dex, 62 Int",
+"req": "Level 61, 58 Dex, 58 Int",
 "props": [
 "Evasion Rating: 234",
 "Energy Shield: 72",
@@ -14630,7 +14630,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr11.webp",
 "drop": 61,
 "level": 61,
-"req": "Level 61, 62 Str, 62 Int",
+"req": "Level 61, 58 Str, 58 Int",
 "props": [
 "Armour: 257",
 "Energy Shield: 72",
@@ -14975,7 +14975,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt14.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 121 Int",
+"req": "Level 67, 116 Int",
 "props": [
 "Energy Shield: 138",
 "Base Movement Speed: -0.03"
@@ -14997,7 +14997,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex14.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 121 Dex",
+"req": "Level 67, 116 Dex",
 "props": [
 "Evasion Rating: 451",
 "Base Movement Speed: -0.03"
@@ -15019,7 +15019,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr14.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 121 Str",
+"req": "Level 67, 116 Str",
 "props": [
 "Armour: 496",
 "Base Movement Speed: -0.05"
@@ -15041,7 +15041,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr12.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 67 Str, 67 Int",
+"req": "Level 67, 65 Str, 65 Int",
 "props": [
 "Armour: 273",
 "Energy Shield: 76",
@@ -15064,7 +15064,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12a.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 67 Str, 67 Dex",
+"req": "Level 67, 65 Str, 65 Dex",
 "props": [
 "Armour: 273",
 "Evasion Rating: 248",
@@ -15087,7 +15087,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12b.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 67 Str, 67 Dex",
+"req": "Level 67, 65 Str, 65 Dex",
 "props": [
 "Armour: 273",
 "Evasion Rating: 248",
@@ -15110,7 +15110,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex12c.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 67 Str, 67 Dex",
+"req": "Level 67, 65 Str, 65 Dex",
 "props": [
 "Armour: 273",
 "Evasion Rating: 248",
@@ -15133,7 +15133,7 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt12.webp",
 "drop": 67,
 "level": 67,
-"req": "Level 67, 67 Dex, 67 Int",
+"req": "Level 67, 65 Dex, 65 Int",
 "props": [
 "Evasion Rating: 248",
 "Energy Shield: 76",
@@ -21921,6 +21921,40 @@
 ],
 "path": "Metadata/Items/Amulets/FourAmuletB1c",
 "icon": "data:image/webp;base64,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"
+},
+{
+"name": "Enriched Bloodstone Amulet",
+"href": "Enriched_Bloodstone_Amulet",
+"src": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/RogueExileAmulet2.webp",
+"drop": 65,
+"level": 65,
+"req": "Level 65",
+"props": [],
+"implicits": [
+"(5-7)% increased maximum Life"
+],
+"tags": [
+"amulet"
+],
+"path": "Metadata/Items/Amulets/FourAmuletVampire2",
+"icon": "data:image/webp;base64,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"
+},
+{
+"name": "Enriched Crimson Amulet",
+"href": "Enriched_Crimson_Amulet",
+"src": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/RogueExileAmulet1.webp",
+"drop": 65,
+"level": 65,
+"req": "Level 65",
+"props": [],
+"implicits": [
+"Regenerate (1.5-3)% of maximum Life per second"
+],
+"tags": [
+"amulet"
+],
+"path": "Metadata/Items/Amulets/FourAmuletVampire1",
+"icon": "data:image/webp;base64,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"
 }
 ],
 "Rings": [
@@ -23378,6 +23412,27 @@
 [
 "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerUnique1"
 ]
+],
+[
+"Runeforged Glass Shank",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium1"
+]
+],
+[
+"Runeforged Crone Knife",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium2"
+]
+],
+[
+"Runeforged Bloodletting Dagger",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium8"
+]
 ]
 ],
 "Wands": [
@@ -23451,6 +23506,29 @@
 "not_for_sale",
 [
 "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordDemigod"
+]
+],
+[
+"Runeforged Shortsword",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1a",
+"Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1b"
+]
+],
+[
+"Runeforged Shortsword",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1a",
+"Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1b"
+]
+],
+[
+"Runeforged Sanctuary Sword",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium3"
 ]
 ]
 ],
@@ -23860,7 +23938,16 @@
 "Runeforged Arced Blade",
 "unique-only / runeforged",
 [
-"Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6"
+"Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6",
+"Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6b"
+]
+],
+[
+"Runeforged Arced Blade",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6",
+"Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6b"
 ]
 ]
 ],
@@ -24130,6 +24217,13 @@
 "unique-only / runeforged",
 [
 "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium7"
+]
+],
+[
+"Runeforged Piercing Crossbow",
+"unique-only / runeforged",
+[
+"Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium10"
 ]
 ],
 [
@@ -24851,6 +24945,13 @@
 [
 "Metadata/Items/Armours/Shields/FourShieldDex12VerisiumUnique1"
 ]
+],
+[
+"Runemastered Laminate Buckler",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Shields/FourShieldDex9VerisiumUnique1"
+]
 ]
 ],
 "Crest_Shields": [
@@ -25020,6 +25121,13 @@
 "unique-only / runeforged",
 [
 "Metadata/Items/Armours/Shields/FourShieldStrInt2EndgameVerisiumUnique1"
+]
+],
+[
+"Runemastered Deified Crest Shield",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Shields/FourShieldStrInt11VerisiumUnique1"
 ]
 ]
 ],
@@ -26389,7 +26497,8 @@
 "Runemastered Leather Vest",
 "unique-only / runeforged",
 [
-"Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique1"
+"Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique1",
+"Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique2"
 ]
 ],
 [
@@ -26617,6 +26726,13 @@
 ]
 ],
 [
+"Runemastered Maji Platemail",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/BodyArmours/FourBodyStrDexVerisium1Unique1"
+]
+],
+[
 "Runemastered Pilgrim Vestments",
 "unique-only / runeforged",
 [
@@ -26763,7 +26879,7 @@
 ]
 ],
 [
-"Runemastered Torment Jacket",
+"Runemastered Reckoner Jacket",
 "unique-only / runeforged",
 [
 "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1"
@@ -26802,6 +26918,42 @@
 "unique-only / runeforged",
 [
 "Metadata/Items/Armours/BodyArmours/FourBodyDexIntUnique1VerisiumUnique1"
+]
+],
+[
+"Runemastered Chieftain Cuirass",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/BodyArmours/FourBodyStr10VerisiumUnique1"
+]
+],
+[
+"Runemastered Leather Vest",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique1",
+"Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique2"
+]
+],
+[
+"Runemastered Lamellar Mail",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/BodyArmours/FourBodyStrDex9VerisiumUnique1"
+]
+],
+[
+"Runemastered Gladiator Armour",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/BodyArmours/FourBodyStrDex10VerisiumUnique1"
+]
+],
+[
+"Runemastered Ascetic Garb",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/BodyArmours/FourBodyDexInt8VerisiumUnique1"
 ]
 ],
 [
@@ -27879,6 +28031,34 @@
 [
 "Metadata/Items/Armours/Helmets/FourHelmetDexInt8VerisiumUnique1"
 ]
+],
+[
+"Runemastered Goliath Greathelm",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Helmets/FourHelmetStr10VerisiumUnique1"
+]
+],
+[
+"Runemastered Closed Helm",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Helmets/FourHelmetStrDex6VerisiumUnique1"
+]
+],
+[
+"Runemastered Lavish Crown",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Helmets/FourHelmetStrInt7VerisiumUnique1"
+]
+],
+[
+"Runemastered Shaded Mask",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Helmets/FourHelmetDexInt7VerisiumUnique1"
+]
 ]
 ],
 "Gloves": [
@@ -28658,7 +28838,8 @@
 "Runemastered Spiral Wraps",
 "unique-only / runeforged",
 [
-"Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique1"
+"Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique1",
+"Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique2"
 ]
 ],
 [
@@ -28687,6 +28868,21 @@
 "unique-only / runeforged",
 [
 "Metadata/Items/Armours/Gloves/FourGlovesStrDexInt1VerisiumUnique1"
+]
+],
+[
+"Runemastered Destroyer Mitts",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Gloves/FourGlovesStr8VerisiumUnique1"
+]
+],
+[
+"Runemastered Spiral Wraps",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique1",
+"Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique2"
 ]
 ],
 [
@@ -29426,6 +29622,41 @@
 "unique-only / runeforged",
 [
 "Metadata/Items/Armours/Boots/FourBootsStrDexInt1VerisiumUnique1"
+]
+],
+[
+"Runemastered Reefsteel Greaves",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Boots/FourBootsStr6VerisiumUnique1"
+]
+],
+[
+"Runemastered Monument Greaves",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Boots/FourBootsStr7VerisiumUnique1"
+]
+],
+[
+"Runemastered Featherweight Boots",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Boots/FourBootsDexUnique1VerisiumUnique1"
+]
+],
+[
+"Runemastered Bold Sabatons",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Boots/FourBootsStrDex6VerisiumUnique1"
+]
+],
+[
+"Runemastered Frayed Shoes",
+"unique-only / runeforged",
+[
+"Metadata/Items/Armours/Boots/FourBootsDexInt1VerisiumUnique1"
 ]
 ],
 [
