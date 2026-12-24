@@ -19049,6 +19049,32 @@
 "gem_page_ts": 1797471035.107792,
 "ts": 1798020317.8131394
 },
+"Scattered Fragments": {
+"gem": {
+"desc": "Supports Skills which create Fragments, causing those Fragments to be ejected with highly variable angle and speed to spread over a wider area.",
+"meta": [
+"Tier: 5 (Item Level 55)",
+"Category: Scattered Fragments",
+"Support Requirements: +5 Dex"
+],
+"name": "Scattered Fragments",
+"sections": [
+{
+"quality": [],
+"stats": [
+"Supported Skills have 30% more Projectile speed",
+"Each Fragment fired by Supported Skills has random\nProjectile speed and angle variation"
+],
+"title": ""
+}
+],
+"tags": "Projectile",
+"type": "Support"
+},
+"gem_page_ts": 1798075798.0601695,
+"src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ScatteredFragmentsSupport.webp",
+"ts": 1798075798.0601695
+},
 "Scrap Collector": {
 "color": null,
 "gem": {
@@ -22574,6 +22600,10 @@
 "tip_url": "https://cdn.poe2db.tw/cache2/us/Poe_Data_UniqueItems_hover/04a37debb601652c382510cdc358f541edcc85ae27befbed945b6b206aacfd6f",
 "ts": 1796720192.3404129
 },
+"Target": {
+"gem_page_ts": 1798075798.0601695,
+"ts": 1798075798.0601695
+},
 "Tasalio's Rhythm": {
 "color": "green",
 "gem": {
@@ -24013,6 +24043,32 @@
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/RangerPoisonBloomSkill.webp",
 "ts": 1796720192.3404129
 },
+"Toxic Residue": {
+"gem": {
+"desc": "Supports Skills that create Poisonous gas clouds, causing them to apply a Poison coating to Projectiles fired by you or your Allies that pass through the cloud. Coated Projectiles Poison on Hit.",
+"meta": [
+"Tier: 3 (Item Level 33)",
+"Category: Toxic Residue",
+"Cost Multiplier: 120%",
+"Support Requirements: +5 Dex"
+],
+"name": "Toxic Residue",
+"sections": [
+{
+"quality": [],
+"stats": [
+"Projectiles that have passed through gas clouds created by Supported Skills Poison on Hit, with 15% more Magnitude"
+],
+"title": ""
+}
+],
+"tags": "Projectile, Chaos",
+"type": "Support"
+},
+"gem_page_ts": 1798075798.0601695,
+"src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ToxicResidueSupport.webp",
+"ts": 1798075798.0601695
+},
 "Trail of Caltrops": {
 "color": "green",
 "gem": {
@@ -25314,6 +25370,10 @@
 "gem_page_ts": 1797313275.5872715,
 "src": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/MonkFreezingBackflip.webp",
 "ts": 1796720192.3404129
+},
+"Weapon Mastery": {
+"gem_page_ts": 1798075798.0601695,
+"ts": 1798075798.0601695
 },
 "Weaver's Trap": {
 "color": null,
