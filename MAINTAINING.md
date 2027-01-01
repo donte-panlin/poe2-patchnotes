@@ -40,8 +40,8 @@ On the **Actions** tab, open **Update patch notes page** and click **Run workflo
 - `build/working.py` builds `docs/working-on.html` from GGG's news posts titled "What We Are Working On" (newest is the page, older ones become collapsed sections). A new or edited post triggers a rebuild and an alert.
 - **Database** (the gold button on the right of the page tabs, and in the bar that stays on top when you scroll): three pages, `docs/database.html` (Base Items), `docs/database-gems.html` and `docs/database-ascendancies.html`.
   - `build/database.py` pulls the data from poe2db into `data/db_bases.json`, `data/db_gems.json` and `data/db_ascendancies.json`. There are two kinds of update:
-    - **Quick check, every run** (under a minute): reads only poe2db's list pages, and picks up new, removed or changed entries.
-    - **Full refresh, once a day**, and 6 hours after GGG updates the patch notes (so poe2db has updated too): reads every entry again. Each run gets about 30 minutes (`DB_BUDGET`); if that is not enough, the next runs carry on. If poe2db can't be reached, the old data stays and it tries again 6 hours later.
+    - **Full refresh**, 6 hours after GGG updates the patch notes (so poe2db has updated too), and every 3 days when there are no patches: reads every entry again. Each run gets about 30 minutes (`DB_BUDGET`); if that is not enough, the next runs carry on. If poe2db can't be reached, the old data stays and it tries again 6 hours later.
+    - **Quick check** (under a minute), only in the first 6 hours after a patch: reads just poe2db's list pages, so new entries show up early.
   - **Safety check:** if poe2db suddenly lists over 20% fewer entries in a group (usually because its page layout changed), our old data stays, and the run is marked failed so GitHub emails you. This was added after a poe2db redesign silently removed all support gems on 29 December 2026.
   - poe2db no longer shows weapon categories for support gems. The known ones are kept in `data/support_cats.json`; new supports appear under Lineage or Other Supports until you add them there.
   - `build/dbpages.py` renders the three pages from that data on every rebuild.

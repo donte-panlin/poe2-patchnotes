@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["build/**", "docs/**", "data/**", ".github/workflows/**"]
   schedule:
-    - cron: "17 * * * *"     # every hour at :17; GitHub skips many of these, so in practice it is every few hours
+    - cron: "17 */3 * * *"   # every 3 hours (UTC); GitHub skips some of these, so in practice about 3 a day
   workflow_dispatch:          # "Run workflow" button on the Actions tab
     inputs:
       force:

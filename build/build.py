@@ -213,15 +213,17 @@ if os.path.exists(ann_p):
             json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 
 # Database pages, two kinds of update:
-# - quick check, every run: poe2db's list pages only (about 40). New, removed or changed entries are picked up.
-# - full refresh, once a day, and 6 hours after GGG updates the patch notes (so poe2db has had time to update):
-#   every entry is read again. Each run gets about 30 minutes (DB_BUDGET); if that isn't enough, the next runs
+# - full refresh, 6 hours after GGG updates the patch notes (so poe2db has had time to update), and every 3 days
+#   when there are no patches: every entry is read again.
+# - quick check, only in those first 6 hours after a patch: poe2db's list pages (about 40), so new entries show
+#   up early. Runs with no new patch notes don't touch poe2db's database pages at all.
+#   Each full-refresh run gets about 30 minutes (DB_BUDGET); if that isn't enough, the next runs
 #   carry on where it stopped.
 DB_DELAY = 6 * 3600
 if changed and 'digest' in state:
     state['db_since'] = time.time() + DB_DELAY   # data read before this moment is out of date
     state['db_pending'] = True
-elif not state.get('db_pending') and time.time() - state.get('db_built', 0) >= DAY:
+elif not state.get('db_pending') and time.time() - state.get('db_built', 0) >= 3 * DAY:
     state['db_since'] = time.time()
     state['db_pending'] = True
 db_due = bool(state.get('db_pending')) and time.time() >= state.get('db_since', 0) \
@@ -234,7 +236,7 @@ def db_problem(e):
     if getattr(e, 'returncode', 0) == 4 and os.environ.get('GITHUB_ENV'):
         open(os.environ['GITHUB_ENV'], 'a').write('DB_LAYOUT_CHANGED=1\n')
 db_changed = False
-if not db_due:
+if state.get('db_pending') and time.time() < state.get('db_since', 0):
     before = db_files()
     try:
         subprocess.run([sys.executable, os.path.join(B, 'database.py')], timeout=20 * 60, check=True,
