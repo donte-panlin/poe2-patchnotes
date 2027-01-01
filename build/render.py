@@ -899,7 +899,7 @@ DBTABS = [('database.html', 'Base Items', 'db-bases'), ('database-gems.html', 'G
 DB = PAGE.startswith('db-')
 pages = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if k == PAGE else '', E(l)) for h, l, k in PAGES)
 # the Database sits apart, on the right; on its own pages its tabs (Base Items / Gems / Ascendancies) show below
-pages += '<span class="pg-sp"></span><a class="pgdb%s" href="database.html">🗄 Database</a>' % (' on' if DB else '')
+pages += '<span class="pg-sp"></span><a class="pgdb%s" href="database.html">🗄️ Database</a>' % (' on' if DB else '')
 if DB:
     pages += '<div class="dbtabs">%s</div>' % ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on"' if k == PAGE else '', E(l))
                                                       for h, l, k in DBTABS)
@@ -936,8 +936,7 @@ else:
         'STATS': ''.join(stat(v, l) for l, v in model['stats']),
         'LEGEND': model['legend'], 'FILTERS': '', 'FOOTER': model['footer'],
     }
-fill['BARLINK'] = ('<a class="pglink" href="working-on.html" title="Planned changes GGG announced (not live yet)">🛠 '
-                   '<span class="full">What GGG Is Working On</span><span class="short">Working On</span> ›</a>'
+fill['BARLINK'] = ('<a class="pglink db" href="database.html" title="Every base item, gem and ascendancy">🗄️ Database</a>'
                    if PAGE == 'patch' else
                    '<a class="pglink" href="index.html" title="The official patch notes">📜 '
                    '<span class="full">Patch Notes</span><span class="short">Patch Notes</span> ›</a>')

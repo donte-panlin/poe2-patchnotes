@@ -209,6 +209,8 @@ a.tile{display:block;text-decoration:none;color:inherit}
   background:linear-gradient(180deg,#173246,#0f2232);border:1px solid #2d6386;box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .pglink:hover{filter:brightness(1.25);color:#fff}
 .pglink .short{display:none}
+.pglink.db{color:#f3dfb6;border-color:#8a6a3a;background:linear-gradient(180deg,#3c2c14,#1a1208)}
+@media (min-width:861px){.pglink.db{order:5}}  /* far right, like the Database tab in the header */
 .vf{display:flex;gap:4px}
 .vf button{background:#0a0f14;border:1px solid var(--line);color:var(--dim);font:700 10.5px var(--sans);letter-spacing:1px;padding:7px 9px;cursor:pointer}
 .vf button.on{color:var(--hi);border-color:var(--gold2);background:#1a2028}
@@ -426,11 +428,11 @@ svg.atree .snd{cursor:pointer}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <nav class="pgs"><a href="index.html">Patch Notes</a><a href="working-on.html">What GGG Is Working On</a><span class="pg-sp"></span><a class="pgdb on" href="database.html">🗄 Database</a><div class="dbtabs"><a href="database.html" class="on">Base Items</a><a href="database-gems.html">Gems</a><a href="database-ascendancies.html">Ascendancies</a></div></nav>
+  <nav class="pgs"><a href="index.html">Patch Notes</a><a href="working-on.html">What GGG Is Working On</a><span class="pg-sp"></span><a class="pgdb on" href="database.html">🗄️ Database</a><div class="dbtabs"><a href="database.html" class="on">Base Items</a><a href="database-gems.html">Gems</a><a href="database-ascendancies.html">Ascendancies</a></div></nav>
   <div class="kicker">Database</div>
   <div class="ver word">Base Items</div>
   <div class="subt">Every base item type, by class, sorted by level</div>
-  <div class="date">31 December 2026 · Path of Exile 2 · data from poe2db · page rebuilt 31 Dec 2026, 23:46 UTC</div>
+  <div class="date">31 December 2026 · Path of Exile 2 · data from poe2db · page rebuilt 1 Jan 2027, 05:21 UTC</div>
   <div class="intro"><p>Every base type of every equipment class, plus flasks, charms and jewels, with its official properties, requirements and implicit modifiers. Each table is sorted by <b>drop level</b> (the item level a base starts dropping at), which for gear is also the level needed to equip it.</p><p>Left out: bases that exist only for a unique item, Runeforged / Runemastered versions, demigod and other items poe2db marks as not obtainable as drops, items and weapons made by skills, and empty template bases. A few bases only come from specific content; poe2db's base lists don't say which, so they are included.</p></div>
   <div class="stats"><div class="stat"><b>1042</b><span>Base types</span></div><div class="stat"><b>35</b><span>Item classes</span></div><div class="stat"><b>883</b><span>Left out</span></div></div>
   <div class="legend"><b>Base DPS</b> = average damage x attacks per second, before any modifiers, runes or quality. Click a name to open it on poe2wiki.</div>

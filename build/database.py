@@ -29,6 +29,8 @@ NOW = time.time()
 DAY = 86400
 # DB_SINCE (unix time): data read before it is out of date (the build sets it to when the patch notes last
 # changed). Unset = a manual run: everything is read again (gem tooltips younger than 6 days are kept).
+# DB_SINCE=1 = the quick check: only poe2db's list pages are read (base stats are on them), and details are
+# fetched just for entries that are new or changed there.
 # DB_BUDGET (seconds): once it is used up, entries that already have data keep it, and the script exits
 # with code 3 so the build knows to carry on next time. Unset = no limit.
 SINCE = float(os.environ.get('DB_SINCE') or 0)
@@ -127,9 +129,25 @@ def jload(name, default):
 
 def jsave(name, obj, **kw):
     p = os.path.join(DATA, name)
+    old = jload(name, None)
+    if SINCE == 1 and old is not None:   # quick check: leave the file alone if only the time differs
+        strip = lambda d: {k: v for k, v in d.items() if k != 'built'}
+        if strip(old) == strip(json.loads(json.dumps(obj))):
+            print('unchanged', name, flush=True)
+            return
     json.dump(obj, open(p + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False, **kw)
     os.replace(p + '.tmp', p)
     print('wrote', p, os.path.getsize(p) // 1024, 'KB', flush=True)
+
+
+class LayoutChanged(Exception):
+    pass
+
+
+def check_size(what, new, old):
+    """A half-loaded or redesigned poe2db page must not empty the Database: stop, and the old data stays."""
+    if new < old * 0.8:
+        raise LayoutChanged('%s: poe2db now lists %d, we have %d; keeping our data' % (what, new, old))
 
 
 # ------------------------------------------------------------------ base items
@@ -197,6 +215,7 @@ def scrape_bases():
         doc = page(slug)
         seg = pane(doc, slug.replace('_', '') + 'Item')
         if not seg:
+            check_size(slug, 0, len(old.get('classes', {}).get(slug.replace('_', ' '), [])))
             print('!! no item list on', slug)
             continue
         listed = re.search(r'<h5 class="card-header">[^<]*?/(\d+)', seg)
@@ -227,6 +246,7 @@ def scrape_bases():
                          'props': props, 'implicits': imps, 'tags': f['tags'], 'path': f['paths'][0] if f['paths'] else '',
                          'icon': old_icons.get(src) or img_uri(src, 56)})
         out[slug.replace('_', ' ')] = clean_rows(slug, rows, skipped)
+        check_size(slug, len(rows), len(old.get('classes', {}).get(slug.replace('_', ' '), [])))
         print('%-16s listed %s, kept %d, left out %d' % (slug, listed.group(1) if listed else '?', len(rows),
                                                          len(skipped.get(slug, []))), flush=True)
         jsave('db_cache.json', cache, indent=0, sort_keys=True)
@@ -271,6 +291,23 @@ def gem_groups(doc, pid):
     return out
 
 
+def support_groups(doc):
+    """Every support gem from poe2db's Support Gems List. That page no longer shows weapon categories, so those
+    come from data/support_cats.json; same output as gem_groups ('Name' = no category)."""
+    known = jload('support_cats.json', {'cats': {}, 'left_out': []})
+    rows = {}
+    for col in pane(doc, 'SupportGemsList').split('<div class="col">')[1:]:
+        m = re.search(r'<a class="(\w+)" data-hover="([^"]+)" href="([^"]+)"><img[^>]*src="([^"]+)"', col)
+        n = re.search(r'<div class="flex-grow-1 ms-2"><div><a [^>]*>([^<]+)</a>', col)
+        if m and n:
+            c, hv, h, s = (html.unescape(x) for x in m.groups())
+            if h not in known['left_out']:
+                rows[h] = (h, html.unescape(n.group(1)).strip(), hv, c, s)
+    out = [(cat, [rows[h] for h in hrefs if h in rows]) for cat, hrefs in known['cats'].items()]
+    filed = {h for hrefs in known['cats'].values() for h in hrefs}
+    return out + [('Name', [r for h, r in rows.items() if h not in filed])]
+
+
 def scrape_gems():
     old = jload('db_gems.json', {})
     old_by = {g['href']: g for g in old.get('gems', {}).values()}
@@ -280,7 +317,7 @@ def scrape_gems():
                             ('support', 'Support_Gems', 'SupportGems')):
         doc = page(slug)
         cats = {}
-        for cat, rows in gem_groups(doc, pid):
+        for cat, rows in support_groups(doc) if kind == 'support' else gem_groups(doc, pid):
             if cat in WEAPON_CATS:
                 label = cat
             elif kind == 'support' and cat == 'Name':
@@ -300,6 +337,8 @@ def scrape_gems():
                 if href not in cats[label or '']:
                     cats[label or ''].append(href)
         lists[kind] = cats
+        check_size(slug, len({h for v in cats.values() for h in v}),
+                   len({h for v in old.get('lists', {}).get(kind, {}).values() for h in v}))
         print(slug, {k or '(no category)': len(v) for k, v in cats.items()}, flush=True)
     done = 0
     # new gems first, then the oldest tooltips
@@ -363,6 +402,7 @@ def scrape_asc():
             cur['asc'].append(n)
     old = jload('db_ascendancies.json', {}).get('trees', {})
     todo = [(c, n) for c in classes for n in c['asc']]
+    check_size('ascendancies', len(todo), len(old))
     todo.sort(key=lambda cn: old.get(cn[1], {}).get('ts', 0) if cn[1] in old else -1)   # new, then oldest
     for c, n in todo:
         if n in old and (not stale(old[n].get('ts', 0)) or out_of_time()):
@@ -383,12 +423,16 @@ def scrape_asc():
 
 if __name__ == '__main__':
     what = sys.argv[1:] or ['bases', 'gems', 'asc']
-    if 'bases' in what:
-        scrape_bases()
-    if 'gems' in what:
-        scrape_gems()
-    if 'asc' in what:
-        scrape_asc()
+    broken = False
+    for name, scrape in (('bases', scrape_bases), ('gems', scrape_gems), ('asc', scrape_asc)):
+        if name in what:
+            try:
+                scrape()
+            except LayoutChanged as e:   # the other parts can still update
+                print('!!', e, flush=True)
+                broken = True
+    if broken:
+        sys.exit(4)
     if INCOMPLETE:
         print('ran out of time: the rest is read on the next run')
         sys.exit(3)

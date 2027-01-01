@@ -38,14 +38,18 @@ On the **Actions** tab, open **Update patch notes page** and click **Run workflo
 - `data/` holds caches committed by the workflow: icons, item slots, requirements, and buff/nerf tags (keyed by the line's text, so they survive edits elsewhere in the post). Thanks to these, each run only asks poe2db about names it hasn't resolved yet.
 - The output is `docs/index.html`: one self-contained file, which also works offline if you download it.
 - `build/working.py` builds `docs/working-on.html` from GGG's news posts titled "What We Are Working On" (newest is the page, older ones become collapsed sections). A new or edited post triggers a rebuild and an alert.
-- **Database** (the gold button on the right of the page tabs): three pages, `docs/database.html` (Base Items), `docs/database-gems.html` and `docs/database-ascendancies.html`.
-  - `build/database.py` pulls the data from poe2db into `data/db_bases.json`, `data/db_gems.json` and `data/db_ascendancies.json`. The build only runs it after GGG updates the patch notes (a new hotfix or an edit), starting 6 hours later so poe2db has updated too. Each run gets about 30 minutes (`DB_BUDGET`); if that is not enough, the next 3-hourly runs carry on until everything has been read again. If poe2db can't be reached, the old data stays and it tries again a day later. A full local pull takes a few hours: `python build/database.py`.
+- **Database** (the gold button on the right of the page tabs, and in the bar that stays on top when you scroll): three pages, `docs/database.html` (Base Items), `docs/database-gems.html` and `docs/database-ascendancies.html`.
+  - `build/database.py` pulls the data from poe2db into `data/db_bases.json`, `data/db_gems.json` and `data/db_ascendancies.json`. There are two kinds of update:
+    - **Quick check, every run** (under a minute): reads only poe2db's list pages, and picks up new, removed or changed entries.
+    - **Full refresh, once a day**, and 6 hours after GGG updates the patch notes (so poe2db has updated too): reads every entry again. Each run gets about 30 minutes (`DB_BUDGET`); if that is not enough, the next runs carry on. If poe2db can't be reached, the old data stays and it tries again 6 hours later.
+  - **Safety check:** if poe2db suddenly lists over 20% fewer entries in a group (usually because its page layout changed), our old data stays, and the run is marked failed so GitHub emails you. This was added after a poe2db redesign silently removed all support gems on 29 December 2026.
+  - poe2db no longer shows weapon categories for support gems. The known ones are kept in `data/support_cats.json`; new supports appear under Lineage or Other Supports until you add them there.
   - `build/dbpages.py` renders the three pages from that data on every rebuild.
   - Each base's own poe2db page is read once and kept in `data/db_cache.json` (game path, tags, drop level). That's how bases that aren't normal drops are left out: tagged `not_for_sale`, a game path ending in `Unique<n>` (only the base of one unique), or `Verisium` (Runeforged / Runemastered).
   - To refresh by hand: `python build/database.py` (or just `bases`, `gems` or `asc`), then `python build/dbpages.py`.
 
 ## Good to know
-- **Ascendancy trees.** The interactive trees (Knight, Master at Arms, Assassin, Infiltrator) come from poe2db's official 1.0 data: tree art, node positions, icons, tooltips and granted skills. They're stored in `data/ascendancies.json` and are **not** refreshed by the 3-hourly build. If GGG changes an ascendancy, or a new one arrives, re-pull it on your PC and push:
+- **Ascendancy trees.** The interactive trees (Knight, Master at Arms, Assassin, Infiltrator) come from poe2db's official 1.0 data: tree art, node positions, icons, tooltips and granted skills. They're stored in `data/ascendancies.json` and are **not** refreshed by the scheduled build. If GGG changes an ascendancy, or a new one arrives, re-pull it on your PC and push:
   ```powershell
   python build/ascendancies.py Knight Master_at_Arms Assassin Infiltrator
   ```

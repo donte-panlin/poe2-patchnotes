@@ -212,21 +212,45 @@ if os.path.exists(ann_p):
             state['announced'] = ah
             json.dump(state, open(state_p, 'w', encoding='utf-8'), indent=1)
 
-# Database pages: poe2db data is only read again after GGG updates the patch notes (a new hotfix or an edit).
-# The refresh starts 6 hours after the change was seen, so poe2db has had time to update its own data. Each run
-# gets about 30 minutes (DB_BUDGET); if that isn't enough, the next 3-hourly runs carry on where it stopped.
+# Database pages, two kinds of update:
+# - quick check, every run: poe2db's list pages only (about 40). New, removed or changed entries are picked up.
+# - full refresh, once a day, and 6 hours after GGG updates the patch notes (so poe2db has had time to update):
+#   every entry is read again. Each run gets about 30 minutes (DB_BUDGET); if that isn't enough, the next runs
+#   carry on where it stopped.
 DB_DELAY = 6 * 3600
 if changed and 'digest' in state:
     state['db_since'] = time.time() + DB_DELAY   # data read before this moment is out of date
     state['db_pending'] = True
+elif not state.get('db_pending') and time.time() - state.get('db_built', 0) >= DAY:
+    state['db_since'] = time.time()
+    state['db_pending'] = True
 db_due = bool(state.get('db_pending')) and time.time() >= state.get('db_since', 0) \
     and time.time() >= state.get('db_retry', 0)
 
-if not (changed or wchanged or stale or db_due or FORCE):
+def db_files():
+    return [open(os.path.join(DATA, f), 'rb').read() for f in ('db_bases.json', 'db_gems.json', 'db_ascendancies.json')]
+def db_problem(e):
+    """poe2db's pages no longer read right: the workflow's last step fails the run, so GitHub emails the owner."""
+    if getattr(e, 'returncode', 0) == 4 and os.environ.get('GITHUB_ENV'):
+        open(os.environ['GITHUB_ENV'], 'a').write('DB_LAYOUT_CHANGED=1\n')
+db_changed = False
+if not db_due:
+    before = db_files()
+    try:
+        subprocess.run([sys.executable, os.path.join(B, 'database.py')], timeout=20 * 60, check=True,
+                       env=dict(os.environ, DB_SINCE='1'))
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+        db_problem(e)
+        log('database quick check failed; keeping the data we have, trying again next run:', e)
+    db_changed = db_files() != before
+    log('database quick check:', 'something changed' if db_changed else 'up to date')
+
+if not (changed or wchanged or stale or db_due or db_changed or FORCE):
     log('No change since the last build; nothing to do.')
     sys.exit(0)
 log('rebuilding:', 'patch notes changed' if changed else 'working-on post changed' if wchanged else
-    'daily refresh' if stale else 'database refresh' if db_due else 'forced')
+    'daily refresh' if stale else 'database refresh' if db_due else
+    'database changed' if db_changed else 'forced')
 
 # ----------------------------------------------------------- 2. build page
 shutil.rmtree(WORK, ignore_errors=True)
@@ -285,8 +309,9 @@ if db_due:
         else:
             raise subprocess.CalledProcessError(r.returncode, r.args)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
-        state['db_retry'] = time.time() + DAY   # poe2db down or changed: try again tomorrow, not every 3 hours
-        log('database refresh failed; keeping the data we have, retrying tomorrow:', e)
+        db_problem(e)
+        state['db_retry'] = time.time() + 6 * 3600   # poe2db down or changed: wait a bit before the next full refresh
+        log('database refresh failed; keeping the data we have, retrying in 6 hours:', e)
 try:
     run('dbpages.py')
 except subprocess.CalledProcessError as e:

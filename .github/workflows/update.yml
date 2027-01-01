@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["build/**", "docs/**", "data/**", ".github/workflows/**"]
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours (UTC), at :17 to avoid the busy top of the hour
+    - cron: "17 * * * *"     # every hour at :17; GitHub skips many of these, so in practice it is every few hours
   workflow_dispatch:          # "Run workflow" button on the Actions tab
     inputs:
       force:
@@ -29,7 +29,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75        # a Database refresh after a game update is capped at about 30-45 minutes per run
+    timeout-minutes: 75        # a full Database refresh is capped at about 30-45 minutes per run
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -80,3 +80,9 @@ jobs:
       - id: deploy
         if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         uses: actions/deploy-pages@v4
+
+      - name: Database needs attention
+        if: env.DB_LAYOUT_CHANGED == '1'   # after publishing, so the site still updates
+        run: |
+          echo "::error::poe2db lists far fewer entries than we have (its pages probably changed). The old data was kept; build/database.py needs a fix. See the Build page step."
+          exit 1
